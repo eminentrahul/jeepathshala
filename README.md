@@ -4,7 +4,7 @@
 
 ## 🌐 Live site
 
-- **Primary:** https://jeepathshala.netlify.app/
+- **Primary:** https://jeepathshala-jee.netlify.app/
 - **Mirror:** https://eminentrahul.github.io/jeepathshala/
 
 Free forever. No sign-up. Your progress is saved on your own device.
