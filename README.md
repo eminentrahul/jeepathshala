@@ -15,7 +15,7 @@ Free forever. No sign-up. Your progress is saved on your own device.
 - **Syllabus Map** — 61 Physics, Chemistry and Maths chapters with weightage, difficulty, prerequisites and status tracking
 - **Learn** — intuition-first concepts with English/Hinglish explanations, formulas, derivations, common traps, NCERT focus and graduated solved examples
 - **Visual Lab** — 6 interactive simulations: projectile motion, SHM, optics, graph/calculus explorer, periodic trends, gas laws
-- **Practice Arena** — 99 original JEE-style questions (MCQ + integer) with a hint ladder, per-question timer, bookmarks and an automatic Mistake Notebook
+- **Practice Arena** — 199 original JEE-style questions (MCQ + integer) with a hint ladder, per-question timer, bookmarks and an automatic Mistake Notebook
 - **Test Centre** — chapter, subject and custom tests, plus a full 75-question JEE Main-pattern mock (+4/−1, question palette, result analysis, mistake review)
 - **Revision Engine** — spaced-repetition flashcards, searchable Formula Vault, interactive Periodic Table, named reactions, constants
 - **Planner** — target-date study plan from your hours per day, weekly timetable, backlog recovery
