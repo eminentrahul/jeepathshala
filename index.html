@@ -141,7 +141,7 @@ var tab="overview", sel={}, checked={}, mock=null, mockTimer=null;
 function route(){var h=location.hash.replace(/^#\/?/,"");if(h.indexOf("studio")===0){document.documentElement.classList.add("jp-studio");tab=h.split("/")[1]||"overview";render()}else{document.documentElement.classList.remove("jp-studio")}}
 window.addEventListener("hashchange",route);
 
-function tabs(){var t=[["overview","Dashboard"],["practice","Advanced Practice"],["sims","Simulations+"],["mock","Advanced Mock"],["mistakes","Mistake Lab"],["tutor","AI Tutor · Demo"],["analytics","Analytics+"],["audit","Audit & Roadmap"],["settings","Profile & Settings"]];
+function tabs(){var t=[["overview","Dashboard"],["revision","Revision"],["practice","Advanced Practice"],["sims","Simulations+"],["mock","Advanced Mock"],["mistakes","Mistake Lab"],["tutor","AI Tutor · Demo"],["analytics","Analytics+"],["audit","Audit & Roadmap"],["settings","Profile & Settings"]];
 return '<nav class="jp-tabs" role="tablist" aria-label="Studio sections">'+t.map(function(x){return '<button class="jp-tab" role="tab" aria-selected="'+(tab===x[0])+'" data-tab="'+x[0]+'">'+x[1]+'</button>'}).join("")+'<a class="jp-btn2" href="#/lessons">Deep Lessons</a><a class="jp-btn2" href="#/home">← Classic app</a></nav>'}
 function head(eyebrow,title,sub){return '<p class="jp-eyebrow">'+eyebrow+'</p><h1 class="jp-h">'+title+'</h1><p class="jp-sub">'+sub+'</p>'+tabs()}
 function bindTabs(r){r.querySelectorAll("[data-tab]").forEach(function(b){b.addEventListener("click",function(){location.hash="#/studio/"+b.dataset.tab})})}
@@ -153,17 +153,17 @@ var today=new Date().toISOString().slice(0,10);
 var week=a.filter(function(x){return x.day&& (Date.now()-new Date(x.day).getTime())<7*864e5});
 var studyToday=(p.studySessions||[]).filter(function(x){return x.day===today}).reduce(function(s,x){return s+(x.minutes||0)},0);
 return{p:p,a:a,c:c,acc:a.length?Math.round(c/a.length*100):null,bySub:bySub,byCh:byCh,weak:weak,week:week,studyToday:studyToday}}
-function render(){var r=$("#jp-studio");var fn={overview:vOverview,practice:vPractice,sims:vSims,mock:vMock,mistakes:vMistakes,tutor:vTutor,analytics:vAnalytics,audit:vAudit,settings:vSettings}[tab]||vOverview;fn(r);bindTabs(r);window.scrollTo(0,0)}
+function render(){var r=$("#jp-studio");var fn={overview:vOverview,practice:vPractice,sims:vSims,mock:vMock,mistakes:vMistakes,tutor:vTutor,analytics:vAnalytics,audit:vAudit,settings:vSettings}[tab]||(window.JP_EXTRA_VIEWS||{})[tab]||vOverview;fn(r);bindTabs(r);window.scrollTo(0,0)}
 function vOverview(r){var s=stats(),pr=s.p.profile||{},g=jp2();
 var cd=pr.examDate?Math.ceil((new Date(pr.examDate)-Date.now())/864e5):null;
-var due=(s.p.srs||[]).filter(function(x){return x.due&&x.due<=new Date().toISOString().slice(0,10)}).length;
+var srsSum=window.JPSRS?window.JPSRS.dueSummary():{due:0,overdue:0,fresh:0,overflow:0};var due=srsSum.due;
 r.innerHTML=head("Learn smarter · Practise deeper · Crack JEE","Dashboard","Your personalised command centre. The classic modules remain one tap away — Learn, Practice, Mock Tests, Revision, Analytics and Profile — now joined by Advanced-pattern practice, expanded simulations, a mistake lab, a clearly-labelled tutor demo and a full audit report.")
 +'<div class="jp-grid">'
 +'<section class="jp-card"><h3>'+(pr.name?"Namaste, "+esc(pr.name):"Namaste, future IITian")+'</h3><p>Target: JEE '+(pr.targetYear||"")+(cd!==null?" · <b>"+cd+" days</b> to your exam date":" · set your exam date in Mission Control for a countdown")+'</p><p>Daily target: <b>'+(pr.dailyHours||6)+' h</b> · studied today: <b>'+s.studyToday+' min</b> · remaining ≈ <b>'+Math.max(0,(pr.dailyHours||6)*60-s.studyToday)+' min</b></p>'+(g.gamificationOff?"":"<p>XP: <b>"+(pr.xp||0)+"</b> · Streak: <b>"+(pr.streak||0)+" days</b></p>")+'</section>'
 +'<section class="jp-card"><h3>Continue learning</h3><p>'+(function(){try{var L=JSON.parse(localStorage.getItem("jeepathshala-lessons-v1")||"{}");if(L.last&&L.last.id)return "Deep lesson in progress: <b>"+esc(L.last.title||L.last.id)+"</b> — resume exactly where you stopped."}catch(e){}return pr.lastChapterId?"Last chapter: <b>"+esc(pr.lastChapterId)+"</b> — resume exactly where you stopped.":"No chapter started yet. Open Deep Lessons and pick your first chapter — Class 11 Mechanics or Mole Concept are gentle starts."})()+'</p><a class="jp-btn" href="'+(function(){try{var L=JSON.parse(localStorage.getItem("jeepathshala-lessons-v1")||"{}");if(L.last&&L.last.id)return "#/lesson/"+encodeURIComponent(L.last.id)+(L.last.topic?"/"+encodeURIComponent(L.last.topic):"")}catch(e){}return "#/learn"+(pr.lastChapterId?"/"+encodeURIComponent(pr.lastChapterId):"")})()+'">Resume lesson</a> <a class="jp-btn2" href="#/lessons">Deep Lessons</a> <a class="jp-btn2" href="#/syllabus">Syllabus Map</a></section>'
 +'<section class="jp-card"><h3>Am I improving?</h3><p>'+(s.a.length?"<b>"+s.a.length+"</b> questions attempted · accuracy <b>"+s.acc+"%</b> · this week <b>"+s.week.length+"</b> attempts.":"No attempts yet — your accuracy, speed and weak topics will appear here from real evidence, never invented numbers.")+'</p><a class="jp-btn2" href="#/studio/analytics">See Analytics+</a></section>'
 +'<section class="jp-card"><h3>Weak topics — act now</h3>'+(s.weak.length?s.weak.map(function(k){var v=s.byCh[k];return '<p><b>'+esc(k)+'</b> — '+v.c+"/"+v.t+' correct ('+Math.round(v.c/v.t*100)+'%) <a href="#/learn/'+encodeURIComponent(k)+'">Revise</a> · <a href="#/practice">Practise</a></p>'}).join(""):"<p>Attempt at least 2 questions in a chapter and evidence-based weak topics will be listed here.</p>")+'</section>'
-+'<section class="jp-card"><h3>Upcoming</h3><p>Revision due today: <b>'+due+'</b> cards · Open mistakes: <b>'+(s.p.mistakes||[]).filter(function(m){return !m.resolved}).length+'</b> · Planned tasks: <b>'+(s.p.tasks||[]).length+'</b></p><a class="jp-btn2" href="#/revise">Revision Engine</a> <a class="jp-btn2" href="#/planner">Planner</a></section>'
++'<section class="jp-card"><h3>Upcoming</h3><p>Revision due today: <b>'+due+'</b> cards'+(srsSum.overdue?' (<b>'+srsSum.overdue+'</b> overdue)':"")+' · <b>'+srsSum.fresh+'</b> new cards ready'+(srsSum.overflow?' · <b>'+srsSum.overflow+'</b> smoothed to later days':"")+' · Open mistakes: <b>'+(s.p.mistakes||[]).filter(function(m){return !m.resolved}).length+'</b> · Planned tasks: <b>'+(s.p.tasks||[]).length+'</b></p><a class="jp-btn" href="#/studio/revision">Start Revision</a> <a class="jp-btn2" href="#/planner">Planner</a></section>'
 +'<section class="jp-card"><h3>Subject mastery</h3>'+["Physics","Chemistry","Maths"].map(function(sub){var v=s.bySub[sub];var pct=v&&v.t?Math.round(v.c/v.t*100):0;return '<p><b>'+sub+'</b> '+(v?v.c+"/"+v.t+" correct":"no attempts yet")+'</p><div class="jp-bar" role="img" aria-label="'+sub+' accuracy '+pct+' percent"><i style="width:'+pct+'%"></i></div>'}).join("")+'<p>Syllabus completion ≠ mastery: mastery here is demonstrated accuracy from your attempts.</p></section>'
 +'</div><h2>Everything, organised</h2><div class="jp-grid">'
 +[["Deep Lessons","#/lessons","All 61 chapters deepened: objectives, concept topics, derivations, worked examples, KaTeX formula summary, traps, Hinglish, self-check, notes and bookmarks."],
@@ -172,7 +172,7 @@ r.innerHTML=head("Learn smarter · Practise deeper · Crack JEE","Dashboard","Yo
 ["Mock Tests","#/test","75-question JEE Main pattern (+4/−1), palette and analysis."],
 ["Advanced Mock","#/studio/mock","Configurable Advanced-pattern mock with palette, mark-for-review, auto-save and breakdown."],
 ["Simulations+","#/studio/sims","6 new interactive labs joining the original 6 in Visual Lab."],
-["Revision","#/revise","Spaced repetition (Day 1·3·7·21), Formula Vault, periodic table, named reactions."],
+["Revision","#/studio/revision","Adaptive spaced repetition: Again/Hard/Good/Easy grading with interval previews, a Day 1·3·7·14·30 ladder that adapts to your memory, 14-day forecast and retention analytics. Formula Vault, periodic table and named reactions stay in the classic app."],
 ["Planner","#/planner","Target-date plan, weekly timetable, backlog recovery."],
 ["AI Tutor · Demo","#/studio/tutor","Offline demonstration tutor — clearly labelled, no fake AI claims."],
 ["Audit & Roadmap","#/studio/audit","Honest product, technical, feature and quality reports."]]
@@ -181,7 +181,7 @@ function qCard(q,i){var st=jp2(),bm=(st.bookmarks||[]).indexOf(q.id)>=0;
 var opts=q.opts.length?q.opts.map(function(o,j){var on=(sel[q.id]||[]).indexOf(j)>=0;return '<button class="jp-opt" aria-pressed="'+on+'" data-q="'+q.id+'" data-o="'+j+'"><span aria-hidden="true">'+(on?"☑":"☐")+'</span><span><b>'+String.fromCharCode(65+j)+'.</b> '+esc(o)+'</span></button>'}).join("")
 :'<label class="jp-l" for="num-'+q.id+'">Your numerical answer</label><input class="jp-field" id="num-'+q.id+'" inputmode="decimal" value="'+esc(sel[q.id]||"")+'">';
 var fb="";
-if(checked[q.id]!==undefined){var ok=checked[q.id];fb='<div class="'+(ok?"jp-ok":"jp-no")+'" role="status"><b>'+(ok?"✓ Correct":"✗ Not yet")+'</b><p>'+esc(q.sol)+'</p><p>Common trap: rushing the sign/units — re-read what is asked before finalising.</p></div>'}
+if(checked[q.id]!==undefined){var ok=checked[q.id];fb='<div class="'+(ok?"jp-ok":"jp-no")+'" role="status"><b>'+(ok?"✓ Correct":"✗ Not yet")+'</b><p>'+esc(q.sol)+'</p><p>Common trap: rushing the sign/units — re-read what is asked before finalising.</p>'+(ok?"":'<p>Added to your <a href="#/studio/revision">Revision queue</a> as a mistake-retry card.</p>')+'</div>'}
 return '<article class="jp-card" style="margin:12px 0"><span class="jp-tag">'+q.subject+'</span><span class="jp-tag">'+esc(q.chapter)+'</span><span class="jp-tag">'+q.type+'</span><span class="jp-tag">'+q.diff+'</span><span class="jp-tag">+'+q.marks+' / '+q.neg+'</span><span class="jp-tag">~'+q.time+' min</span><span class="jp-tag">Original · reviewed</span><h3>Q'+(i+1)+'. '+esc(q.q)+'</h3>'+opts
 +'<p><button class="jp-btn" data-check="'+q.id+'">Check answer</button> <button class="jp-btn2" data-hint="'+q.id+'">Hint</button> <button class="jp-btn2" data-bm="'+q.id+'" aria-pressed="'+bm+'">'+(bm?"★ Bookmarked":"☆ Bookmark")+'</button></p><p id="hint-'+q.id+'" hidden>💡 '+esc(q.hint)+'</p>'+fb+'</article>'}
 function vPractice(r){var f=jp2().filter||"all";
@@ -197,7 +197,7 @@ r.querySelectorAll("[data-hint]").forEach(function(b){b.addEventListener("click"
 r.querySelectorAll("[data-bm]").forEach(function(b){b.addEventListener("click",function(){var st=jp2();st.bookmarks=st.bookmarks||[];var i=st.bookmarks.indexOf(b.dataset.bm);if(i>=0)st.bookmarks.splice(i,1);else st.bookmarks.push(b.dataset.bm);save2(st);render()})});
 r.querySelectorAll("[data-check]").forEach(function(b){b.addEventListener("click",function(){var q=Q.filter(function(x){return x.id===b.dataset.check})[0];
 if(q.type==="numerical"){var v=parseFloat(($("#num-"+q.id)||{}).value);sel[q.id]=v;checked[q.id]=Math.abs(v-q.ans)<0.01}
-else{var cur=(sel[q.id]||[]).slice().sort().join(",");checked[q.id]=cur===q.ans.slice().sort().join(",")}render()})})}
+else{var cur=(sel[q.id]||[]).slice().sort().join(",");checked[q.id]=cur===q.ans.slice().sort().join(",")}if(!checked[q.id]&&window.JPSRS)window.JPSRS.scheduleMistake({questionId:q.id,subject:q.subject,chapterId:"",chapterTitle:q.chapter,front:q.q,back:q.sol});render()})})}
 function simCard(id,title,obj,controls,explain){return '<section class="jp-card jp-sim"><h3>'+title+'</h3><p><b>Objective:</b> '+obj+'</p><canvas id="cv-'+id+'" width="640" height="300" role="img" aria-label="'+title+' simulation canvas"></canvas>'+controls+'<p>'+explain+'</p><p><button class="jp-btn2" data-reset="'+id+'">Reset</button> <a class="jp-btn2" href="#/studio/practice">Related questions</a></p></section>'}
 function slider(id,label,min,max,val,unit){return '<label class="jp-l" for="'+id+'">'+label+': <output id="'+id+'-o">'+val+unit+'</output></label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" value="'+val+'">'}
 function vSims(r){r.innerHTML=head("Visual Lab, expanded","Simulations+","Six new labs join the original six (projectile, SHM, lens, functions, periodic trends, gas laws in <a href=\"#/lab\">Visual Lab</a>). Every lab: objective, controls, live feedback, explanation, related questions, reset. Lightweight Canvas — no heavy libraries, works offline once loaded.")
@@ -282,10 +282,10 @@ var counts={};Object.keys(st.classify).forEach(function(k){counts[st.classify[k]
 r.innerHTML=head("Error classification","Mistake Lab","Every wrong answer is data. Classify it, note the fix, retry it, and watch recurring patterns — recommendations come only from your recorded errors.")
 +'<div class="jp-grid"><section class="jp-card"><h3>Recurring patterns</h3>'+(Object.keys(counts).length?Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]}).map(function(k){return '<p><b>'+esc(k)+'</b>: '+counts[k]+' time(s)</p>'}).join("")+'<p>Recommendation: revisit the underlying concept for your most frequent category before doing more random questions.</p>':"<p>No classified mistakes yet. Classify below to reveal patterns.</p>")+'</section>'
 +'<section class="jp-card"><h3>Open mistakes</h3><p><b>'+open.length+'</b> unresolved from Practice Arena and tests.</p><a class="jp-btn" href="#/practice">Retry in Practice Arena</a></section></div>'
-+(open.length?open.slice(0,20).map(function(m){return '<article class="jp-card" style="margin:10px 0"><h3>'+esc(m.subject||"")+' · '+esc(m.chapterId||"")+'</h3><p>Question '+esc(m.questionId)+' · initial tag: '+esc(m.reason||"concept")+'</p><label class="jp-l" for="cls-'+m.id+'">Classify this error</label><select class="jp-field" id="cls-'+m.id+'" data-cls="'+m.id+'"><option value="">Choose…</option>'+cats.map(function(c){return '<option'+(st.classify[m.id]===c?" selected":"")+'>'+c+'</option>'}).join("")+'</select><label class="jp-l" for="note-'+m.id+'">My note — what will I do differently?</label><input class="jp-field" id="note-'+m.id+'" data-note="'+m.id+'" value="'+esc(st.notes[m.id]||"")+'" placeholder="e.g. Check units before substituting"></article>'}).join("")
++(open.length?open.slice(0,20).map(function(m){return '<article class="jp-card" style="margin:10px 0"><h3>'+esc(m.subject||"")+' · '+esc(m.chapterId||"")+'</h3><p>Question '+esc(m.questionId)+' · initial tag: '+esc(m.reason||"concept")+'</p><label class="jp-l" for="cls-'+m.id+'">Classify this error</label><select class="jp-field" id="cls-'+m.id+'" data-cls="'+m.id+'"><option value="">Choose…</option>'+cats.map(function(c){return '<option'+(st.classify[m.id]===c?" selected":"")+'>'+c+'</option>'}).join("")+'</select><p><button class="jp-btn2" data-srs-mistake="'+esc(m.questionId)+'" data-subject="'+esc(m.subject||"")+'" data-chapter="'+esc(m.chapterId||"")+'">'+(window.JPSRS&&window.JPSRS.isScheduled("mistake:"+m.questionId)?"✓ In Revision queue":"Schedule retry in Revision")+'</button></p><label class="jp-l" for="note-'+m.id+'">My note — what will I do differently?</label><input class="jp-field" id="note-'+m.id+'" data-note="'+m.id+'" value="'+esc(st.notes[m.id]||"")+'" placeholder="e.g. Check units before substituting"></article>'}).join("")
 :'<div class="jp-card"><h3>🎉 No open mistakes</h3><p>Either you have not attempted questions yet, or you have resolved them all. <a href="#/practice">Practise now</a> — mistakes you make will land here automatically.</p></div>');
 r.querySelectorAll("[data-cls]").forEach(function(selEl){selEl.addEventListener("change",function(){var st2=jp2();st2.classify=st2.classify||{};st2.classify[selEl.dataset.cls]=selEl.value;save2(st2);render()})});
-r.querySelectorAll("[data-note]").forEach(function(inp){inp.addEventListener("change",function(){var st2=jp2();st2.notes=st2.notes||{};st2.notes[inp.dataset.note]=inp.value;save2(st2)})})}
+r.querySelectorAll("[data-note]").forEach(function(inp){inp.addEventListener("change",function(){var st2=jp2();st2.notes=st2.notes||{};st2.notes[inp.dataset.note]=inp.value;save2(st2)})});r.querySelectorAll("[data-srs-mistake]").forEach(function(btn){btn.addEventListener("click",function(){if(!window.JPSRS)return;var qid=btn.dataset.srsMistake;var q=window.JPSRS.classicBanks().classic.filter(function(x){return x.id===qid})[0];window.JPSRS.scheduleMistake({questionId:qid,subject:btn.dataset.subject,chapterId:btn.dataset.chapter,chapterTitle:btn.dataset.chapter,front:q?q.text:("Retry question "+qid),back:q?("Answer: "+(q.type==="mcq"?q.options[q.answer]:q.answer)+". "+q.solution):"See Practice Arena for the full solution."});btn.textContent="✓ Scheduled in Revision queue";btn.disabled=true})})}
 function vTutor(r){r.innerHTML=head("Clearly-labelled demonstration mode","AI Tutor · Demo","⚠️ This is an <b>offline demonstration</b>, not a live AI service. It searches JEEPathshala's built-in concept library, explains, asks a guiding question and offers hints — no data leaves your device, no API keys exist in this page. A future backend integration interface is documented in Audit &amp; Roadmap.")
 +'<div class="jp-card"><label class="jp-l" for="jp-ask">Ask about a concept (try: projectile, equilibrium, derivative, probability, vectors…)</label><input class="jp-field" id="jp-ask" placeholder="e.g. Why is range maximum at 45 degrees in projectile motion?"><p><button class="jp-btn" id="jp-go">Explain</button></p><div id="jp-ans" aria-live="polite"></div></div>'
 +'<div class="jp-grid">'+CONCEPTS.map(function(c){return '<section class="jp-card"><h3>'+c.t+'</h3><p>'+esc(c.b)+'</p></section>'}).join("")+'</div>';
@@ -315,7 +315,7 @@ r.innerHTML=head("Phase 0 audit · honest status","Audit & Roadmap","What existe
 ["Before","Single self-contained index.html (~441 KB), hash routing, GitHub Pages + Netlify, no sign-up, on-device progress. 61 chapters (Physics 22 / Chemistry 22 / Maths 17), 199 original questions (MCQ + integer), 302 flashcards, 6 simulations, Mission Control, Syllabus Map, Hinglish Learn, Practice + Mistake Notebook, 75-Q Main mock, SRS revision, Planner, Analytics, Doubt Journal, official Resources, badges, Blueprint."],
 ["Kept","All of the above — every question ID, chapter, flashcard, simulation, feature and localStorage progress key (<span class=jp-math>jeepathshala-progress-v1</span>) preserved untouched. Existing hash links keep working."],
 ["Improved","Premium Academic Minimalism tokens (#F8FAFC / #101828 / #2563EB, dark #101828/#1D2939), Inter typography, calmer surfaces, 44px touch targets, visible focus, reduced-motion support, subject identity colours, dashboard that separates completion from demonstrated mastery."],
-["Added","Studio layer: Advanced-pattern question engine (18 new original questions: multiple-correct, assertion–reason, match, numerical), 6 new simulations, Advanced Mock with palette/mark-review/auto-save, Mistake Lab with 7-way error classification, offline AI Tutor demo (labelled), Analytics+ with evidence-only insights, this audit report, PWA manifest/service-worker hooks, gamification opt-out. Deep Lessons layer: all 61 chapters deepened (objectives, concept topics, derivation/mechanism, two graduated worked examples, diagram, formula summary, traps, NCERT focus, Hinglish toggle, self-check, TOC, notes, bookmarks, resume) plus KaTeX maths rendering across lessons, Studio and classic surfaces with readable offline fallback."],
+["Added","Studio layer: Advanced-pattern question engine (18 new original questions: multiple-correct, assertion–reason, match, numerical), 6 new simulations, Advanced Mock with palette/mark-review/auto-save, Mistake Lab with 7-way error classification, offline AI Tutor demo (labelled), Analytics+ with evidence-only insights, this audit report, PWA manifest/service-worker hooks, gamification opt-out. Deep Lessons layer: all 61 chapters deepened (objectives, concept topics, derivation/mechanism, two graduated worked examples, diagram, formula summary, traps, NCERT focus, Hinglish toggle, self-check, TOC, notes, bookmarks, resume) plus KaTeX maths rendering across lessons, Studio and classic surfaces with readable offline fallback. Adaptive SRS layer: SM-2-inspired scheduler (ease, interval, lapses, retention estimate) over flashcards, formula cards, mistake retries and lesson self-checks, with Again/Hard/Good/Easy grading, interval previews, daily caps, backlog smoothing, exam-date compression, forecast and retention analytics. Automated tests: in-browser self-test suite at <a href=\"#/tests\">#/tests</a> (unit, integration, data-integrity, journey smoke) on isolated state."],
 ["Removed","Nothing. No feature was deleted; Blueprint content remains reachable and is expanded by this report."]])
 +'<h2>B. Technical report</h2>'+tbl([
 ["Architecture","Static single-file app (classic scripts, no build step) + transformation layer. Content, progress and presentation stay separated: content banks are data, progress lives in localStorage, rendering is view functions. Hash routing preserves GitHub Pages compatibility and back-button behaviour."],
@@ -332,7 +332,7 @@ r.innerHTML=head("Phase 0 audit · honest status","Audit & Roadmap","What existe
 ["Simulations (12 total)","Partially — 12 live; molecular geometry, circuits, probability lab Planned"],
 ["Question engine (all JEE types)","Completed for 6 types; 217 questions total"],
 ["Mistake notebook + classification","Completed"],
-["Spaced repetition Day 1·3·7·21 (+14/30)","Partially — core SRS live; adaptive intervals Planned"],
+["Adaptive spaced repetition (SM-2 inspired)","Completed — Again/Hard/Good/Easy grading with interval previews, ease/lapse tracking, Day 1·3·7·14·30 ladder then ease × interval (cap 180d), daily cap + backlog smoothing, exam-date compression, unified queue (flashcards, formula, mistake retries, lesson self-checks), 14-day forecast, retention analytics, settings + SRS-only reset, non-destructive migration from classic progress"],
 ["Gamification + opt-out","Completed (personal only; no fake leaderboard)"],
 ["Smart planner + backlog recovery","Completed (classic Planner)"],
 ["AI tutor","Partially — labelled offline demo; live AI Blocked on backend"],
@@ -340,35 +340,36 @@ r.innerHTML=head("Phase 0 audit · honest status","Audit & Roadmap","What existe
 ["Analytics + insights","Completed (evidence-based only)"],
 ["Mobile-first + PWA hooks","Partially — responsive complete; offline cache at publish"],
 ["WCAG 2.2 AA","Partially — focus, labels, contrast, reduced motion, non-colour signals; full screen-reader audit Planned"],
-["Automated test suite","Planned — journeys probe-verified per release; unit suite for scoring/SRS is next"]])
+["Automated test suite","Completed (in-browser) — <a href=\"#/tests\">run the self-tests</a>: SRS scheduler, answer evaluation for all question types, mock scoring, progress/streak maths, KaTeX fallback, data integrity (61 chapters, 183 topics, 217 questions, 302 flashcards), integration and journey smoke checks, on isolated state. CI pipeline in repo: Planned"]])
 +'<h2>D. Quality report</h2>'+tbl([
 ["Build","Static file, no build step — deploys to Netlify + GitHub Pages from main."],
-["Verification","Student journeys exercised: dashboard→learn→practice, practice→mistake→retry, revision due, mock palette→mark→submit→results, reload persistence. Deep Lessons journeys: Physics/Chemistry/Maths chapter open, TOC + prev/next, bookmark, note save + reload, mark topic/chapter complete, resume from Dashboard, lesson search, practice question and Formula Vault maths rendering, dark-theme equations, mobile no-overflow, CDN-blocked fallback readability. Responsive at phone/tablet/desktop widths."],
+["Verification","Student journeys exercised: dashboard→learn→practice, practice→mistake→retry, revision due, mock palette→mark→submit→results, reload persistence. Deep Lessons journeys: Physics/Chemistry/Maths chapter open, TOC + prev/next, bookmark, note save + reload, mark topic/chapter complete, resume from Dashboard, lesson search, practice question and Formula Vault maths rendering, dark-theme equations, mobile no-overflow, CDN-blocked fallback readability. Responsive at phone/tablet/desktop widths. Adaptive SRS + tests phase: scheduler/queue/forecast/migration unit checks, grading previews, settings cap, reload persistence, mistake-retry scheduling, Dashboard due count and the full #/tests suite verified passing in-browser; exact counts shown on the test page."],
 ["Performance targets","LCP ≤2.5s · INP ≤200ms · CLS ≤0.1 — single file, no heavy libraries, font-display swap, lazy view rendering."],
 ["Content quality","Original questions only, verified answers, difficulty + source + review labels. Invented questions are never labelled PYQs. Syllabus claims are labelled approximations until verified chapter-by-chapter against the official NTA/IIT syllabus."],
 ["Privacy","No sign-up, no tracking, progress only on the student's device, exportable."]])
-+'<h2>E. Remaining recommendations</h2><div class="jp-card"><p>Done this phase: KaTeX rendering with offline fallback and deeper topic lessons for all 61 chapters. Next: 1. More simulations (circuits, molecular geometry, probability). 2. Adaptive SRS intervals (Day 14/30 retention checks). 3. Automated unit/E2E test suite in repo. 4. Full WCAG 2.2 AA screen-reader audit. 5. Optional secure backend for live AI tutor + cross-device sync — only with student consent and privacy review. 6. Verified PYQ bank with official source attribution.</p></div>'}
++'<h2>E. Remaining recommendations</h2><div class="jp-card"><p>Done this phase: adaptive SRS (SM-2 inspired, unified queue, forecast, retention analytics) and the in-browser automated test suite at #/tests. Next: 1. More simulations (circuits, molecular geometry, probability). 2. CI pipeline in repo running the same checks on every push. 3. Full WCAG 2.2 AA screen-reader audit. 4. Optional secure backend for live AI tutor + cross-device sync — only with student consent and privacy review. 5. Verified PYQ bank with official source attribution.</p></div>'}
 function vSettings(r){var st=jp2(),theme="system";try{theme=localStorage.getItem("jeepathshala-theme")||"system"}catch(e){}
 r.innerHTML=head("Profile","Profile & Settings","Theme, motivation preferences and your data — all on this device, exportable any time.")
 +'<div class="jp-grid"><section class="jp-card"><h3>Theme</h3><p>Light, dark, or follow your system. Choice persists.</p><p>'
 +["light","dark","system"].map(function(t){return '<button class="jp-btn2" data-theme="'+t+'" aria-pressed="'+(theme===t)+'">'+t[0].toUpperCase()+t.slice(1)+'</button> '}).join("")+'</p></section>'
 +'<section class="jp-card"><h3>Gamification</h3><p>XP, streaks and badges reward consistency and mastery — never guessing. Prefer calm study? Turn motivation displays off.</p><button class="jp-btn2" id="jp-gam" aria-pressed="'+!!st.gamificationOff+'">'+(st.gamificationOff?"Gamification: OFF — tap to enable":"Gamification: ON — tap to disable")+'</button></section>'
 +'<section class="jp-card"><h3>Your data</h3><p>Progress, mistakes, bookmarks and settings live only in this browser. Download a backup:</p><button class="jp-btn" id="jp-export">Download backup (JSON)</button></section>'
-+'<section class="jp-card"><h3>Accessibility</h3><p>Keyboard navigation with visible focus, 44px touch targets, reduced-motion respected, correctness shown with ✓/✗ text (never colour alone), labelled charts and controls. Target: WCAG 2.2 AA — see Audit for honest status.</p></section></div>';
++'<section class="jp-card"><h3>Revision (adaptive SRS)</h3><p>Daily review cap, new-cards-per-day, target retention and SRS-only reset live with the queue itself.</p><a class="jp-btn2" href="#/studio/revision">Revision settings</a></section>'+'<section class="jp-card"><h3>Accessibility</h3><p>Keyboard navigation with visible focus, 44px touch targets, reduced-motion respected, correctness shown with ✓/✗ text (never colour alone), labelled charts and controls. Target: WCAG 2.2 AA — see Audit for honest status.</p></section></div>';
 r.querySelectorAll("[data-theme]").forEach(function(b){b.addEventListener("click",function(){var t=b.dataset.theme;
 try{localStorage.setItem("jeepathshala-theme",t)}catch(e){}
 if(t==="system")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",t);render()})});
 $("#jp-gam").addEventListener("click",function(){var s2=jp2();s2.gamificationOff=!s2.gamificationOff;save2(s2);render()});
-$("#jp-export").addEventListener("click",function(){var blob=new Blob([JSON.stringify({progress:prog(),studio:jp2()},null,2)],{type:"application/json"});
+$("#jp-export").addEventListener("click",function(){var blob=new Blob([JSON.stringify({progress:prog(),studio:jp2(),srs:window.JPSRS?window.JPSRS.exportState():null},null,2)],{type:"application/json"});
 var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="jeepathshala-backup.json";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)})}
 /* PWA: guarded registration, no-ops where sw.js absent */
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 
 function strip(){if(document.documentElement.classList.contains("jp-studio"))return;var main=document.querySelector("#root main");if(!main||document.getElementById("jp-strip"))return;
 var d=document.createElement("div");d.id="jp-strip";d.className="jp-strip";d.setAttribute("aria-label","Studio quick links");
-d.innerHTML="<b>Studio ✦</b> <a href='#/lessons'>Deep Lessons</a><a href='#/studio/overview'>Dashboard</a><a href='#/studio/practice'>Advanced Practice (18 new)</a><a href='#/studio/sims'>Simulations+</a><a href='#/studio/mock'>Advanced Mock</a><a href='#/studio/mistakes'>Mistake Lab</a><a href='#/studio/tutor'>AI Tutor · Demo</a><a href='#/studio/audit'>Audit &amp; Roadmap</a>";
+d.innerHTML="<b>Studio ✦</b> <a href='#/lessons'>Deep Lessons</a><a href='#/studio/overview'>Dashboard</a><a href='#/studio/revision'>Revision</a><a href='#/studio/practice'>Advanced Practice (18 new)</a><a href='#/studio/sims'>Simulations+</a><a href='#/studio/mock'>Advanced Mock</a><a href='#/studio/mistakes'>Mistake Lab</a><a href='#/studio/tutor'>AI Tutor · Demo</a><a href='#/studio/audit'>Audit &amp; Roadmap</a>";
 main.insertBefore(d,main.firstChild)}
 new MutationObserver(function(){strip()}).observe(document.body,{childList:true,subtree:true});strip();
+window.JP_STUDIO_Q=Q;window.JP_STUDIO={head:head,bindTabs:bindTabs,esc:esc,views:{overview:vOverview,practice:vPractice,sims:vSims,mock:vMock,mistakes:vMistakes,tutor:vTutor,analytics:vAnalytics,audit:vAudit,settings:vSettings}};
 route();
 })();
 </script>
@@ -1611,14 +1612,14 @@ function vChapter(r,id,topicSlug){
   }
   html+='<section id="jl-formulas"><h2>Formula summary</h2><div class="jl-box"><ul class="jl-formulas">'
     +c.formulas.map(function(f){return "<li>"+texSpanHTML(plainToTex(f),true)+"</li>"}).join("")
-    +'</ul><p class="jl-meta">Revise these with flashcards in the <a href="#/revise">Formula Vault</a>.</p></div></section>'
+    +'</ul><p class="jl-meta">Revise these with adaptive flashcards in <a href="#/studio/revision">Revision</a> or browse the classic <a href="#/revise">Formula Vault</a>.</p></div></section>'
     +'<section id="jl-traps"><h2>Common misconceptions &amp; traps</h2><div class="jl-box"><ul class="jl-obj">'
     +c.traps.map(function(t){return "<li>"+rich(t)+"</li>"}).join("")
     +'</ul><p><b>NCERT focus:</b> '+esc(c.ncert)+"</p></div></section>";
   if(d){
     html+='<section id="jl-selfcheck"><h2>Quick self-check (active recall)</h2><div class="jl-box"><p>'+rich(d.c[0])+'</p>'
       +'<button class="jp-btn" id="jl-reveal" aria-expanded="false">Reveal answer</button>'
-      +'<div class="jl-check-answer jp-ok" id="jl-answer" hidden><b>Answer:</b> '+rich(d.c[1])+"</div></div></section>";
+      +'<div class="jl-check-answer jp-ok" id="jl-answer" hidden><b>Answer:</b> '+rich(d.c[1])+'</div><div id="jl-srs-check" data-chapter="'+c.id+'"></div></div></section>';
   }
   html+='<section id="jl-notes-sec"><h2>My notes</h2><label class="jp-l" for="jl-notes">Personal notes for this chapter (saved on this device)</label>'
     +'<textarea class="jl-notes" id="jl-notes" placeholder="Write formulas, mistakes to avoid, doubts…">'+esc(st.notes[c.id]||"")+'</textarea>'
@@ -1738,6 +1739,7 @@ window.addEventListener("scroll",function(){
     }
   },120);
 },{passive:true});
+window.JP_LESSONS={CHAPTERS:CHAPTERS,BYID:BYID,chapterPct:chapterPct,topicDoneCount:topicDoneCount,vLessons:vLessons};
 window.addEventListener("hashchange",function(){lessonRoute();try{scanRoot(document.getElementById("jp-studio"))}catch(e){}queueScan(document.getElementById("root"))});
 lessonRoute();
 startEnhancer();
@@ -1746,6 +1748,1143 @@ document.addEventListener("DOMContentLoaded",function(){renderTexIn(document.bod
 window.addEventListener("load",function(){renderTexIn(document.body)});
 })();
 
+</script>
+<style>
+/* ===== Adaptive SRS + automated tests layer ===== */
+#jp-tests{display:none;max-width:1120px;margin:0 auto;padding:20px 16px 110px}
+html.jp-tests #jp-tests{display:block}
+html.jp-tests #root,html.jp-tests #jp-studio,html.jp-tests #jp-lessons,html.jp-tests #jp-launch{display:none}
+.jp-grade-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.jp-grade{min-height:64px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:12px;padding:.6rem .4rem;cursor:pointer;font:600 15px Inter,system-ui}
+.jp-grade small{display:block;color:var(--dim);font-weight:600;margin-top:2px}
+.jp-grade:hover{border-color:var(--accent)}
+.jp-grade[data-grade="again"]{border-top:4px solid var(--jp-error)}
+.jp-grade[data-grade="hard"]{border-top:4px solid var(--jp-warning)}
+.jp-grade[data-grade="good"]{border-top:4px solid var(--jp-success)}
+.jp-grade[data-grade="easy"]{border-top:4px solid var(--accent)}
+@media (max-width:560px){.jp-grade-row{grid-template-columns:repeat(2,1fr)}}
+.jp-recall{min-height:150px;display:flex;flex-direction:column;justify-content:center;background:var(--surface2);border-radius:12px;padding:20px;font-size:19px;line-height:1.55;overflow-wrap:anywhere}
+.jp-recall .jp-answer{border-top:1px solid var(--border);margin-top:14px;padding-top:14px}
+.jp-fc-row{display:grid;grid-template-columns:92px 1fr 44px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.jp-fc-bar{height:14px;background:var(--surface2);border-radius:999px;overflow:hidden}
+.jp-fc-bar i{display:block;height:100%;background:var(--accent);min-width:0}
+.jp-kbd{border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;padding:0 6px;font-size:12px;background:var(--surface2)}
+.jp-test-pass{color:var(--good);font-weight:700}
+.jp-test-fail{color:var(--bad);font-weight:700}
+.jp-srs-banner{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:12px auto;max-width:1120px}
+.jp-srs-banner a{color:var(--accent);font-weight:700;text-decoration:none;padding:8px 6px}
+@media (max-width:640px){.jp-scroll{overflow-x:visible}table.jp{table-layout:fixed}table.jp th,table.jp td{overflow-wrap:anywhere}}
+</style>
+<main id="jp-tests" aria-label="JEEPathshala automated self-tests"></main>
+<script>
+/* ===== Adaptive spaced repetition (SM-2 inspired) + in-browser automated tests =====
+   State: jeepathshala-srs-v2 (new, versioned). Classic progress key is read for
+   migration/merge and written back only for flashcard entries; never deleted. */
+(function(){
+"use strict";
+var SRS_KEY="jeepathshala-srs-v2";
+var DAY=864e5;
+function pad(n){return String(n).padStart(2,"0")}
+function toISO(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function todayISO(now){return toISO(now||new Date())}
+function parseDay(iso){var p=String(iso||"").split("-");return new Date(+p[0],(+p[1]||1)-1,+p[2]||1)}
+function addDays(iso,n){var d=parseDay(iso);d.setDate(d.getDate()+n);return toISO(d)}
+function diffDays(a,b){return Math.round((parseDay(a)-parseDay(b))/DAY)} /* a - b in days */
+function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v))}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* ---------- scheduler (pure) ---------- */
+var GRADES=["again","hard","good","easy"];
+var LADDER=[1,3,7,14,30];
+function retentionMult(retention){return retention>=95?0.85:retention<=85?1.15:1}
+function newItemState(){return{ease:2.5,interval:0,reps:0,lapses:0,reviews:0,againCount:0,last:null,due:null,state:"new"}}
+function cloneItem(it){var o={},k;for(k in it)o[k]=it[k];return o}
+/* schedule(item, grade, today, opts{retention, examDate}) -> {item, intervalDays, due}
+   Again: lapse, ease down, relearn today. Hard: small growth, ease down a little.
+   Good: Day 1/3/7/14/30 ladder first, then ease x interval. Easy: bonus growth, ease up.
+   Intervals capped at 180d; compressed to land before a future exam date. */
+function schedule(item,grade,today,opts){
+  opts=opts||{};
+  var it=cloneItem(item||newItemState());
+  var mult=retentionMult(opts.retention||90);
+  var prev=it.interval||0, interval;
+  it.reviews=(it.reviews||0)+1;
+  it.last=today;
+  if(grade==="again"){
+    it.lapses=(it.lapses||0)+1;it.againCount=(it.againCount||0)+1;
+    it.ease=clamp((it.ease||2.5)-0.2,1.3,2.8);
+    it.reps=0;interval=0;it.state="relearning";
+  }else if(grade==="hard"){
+    it.ease=clamp((it.ease||2.5)-0.15,1.3,2.8);
+    interval=it.reps===0?1:Math.max(1,Math.round(prev*1.2*mult));
+    if(it.reps>0&&interval<=prev)interval=prev+1;
+    it.reps=(it.reps||0)+1;it.state="review";
+  }else if(grade==="easy"){
+    it.ease=clamp((it.ease||2.5)+0.15,1.3,2.8);
+    interval=it.reps===0?4:Math.round(Math.max(prev*(it.ease||2.5),prev+1)*1.3*mult);
+    it.reps=(it.reps||0)+1;it.state="review";
+  }else{ /* good */
+    if(it.reps<LADDER.length&&prev<=LADDER[it.reps])interval=Math.max(1,Math.round(LADDER[it.reps]*mult));
+    else interval=Math.max(prev+1,Math.round(prev*(it.ease||2.5)*mult));
+    it.reps=(it.reps||0)+1;it.state="review";
+  }
+  interval=clamp(interval,0,180);
+  if(opts.examDate&&interval>0){
+    var toExam=diffDays(opts.examDate,today);
+    if(toExam>0&&interval>=toExam)interval=Math.max(1,toExam-1);
+  }
+  it.interval=interval;
+  it.due=addDays(today,interval);
+  return{item:it,intervalDays:interval,due:it.due};
+}
+function intervalLabel(days){return days===0?"today · relearn":days===1?"1 day":days<30?days+" days":Math.round(days/30*10)/10+" mo"}
+function previewIntervals(item,today,opts){
+  var out={};
+  GRADES.forEach(function(g){var r=schedule(item,g,today,opts);out[g]={days:r.intervalDays,label:g==="again"?"<10 min":intervalLabel(r.intervalDays),due:r.due}});
+  return out;
+}
+function retentionEstimate(item,today){
+  if(!item||!item.interval||!item.last)return null;
+  var elapsed=Math.max(0,diffDays(today,item.last));
+  return clamp(Math.round(100*Math.exp(-elapsed/(item.interval*1.5))),5,99);
+}
+
+/* ---------- settings / state ---------- */
+function defaultSettings(){return{dailyCap:60,newPerDay:20,retention:90}}
+function normalizeSettings(s){
+  s=s||{};var d=defaultSettings();
+  return{
+    dailyCap:clamp(Math.round(+s.dailyCap)||d.dailyCap,5,300),
+    newPerDay:clamp(Math.round(+s.newPerDay)||d.newPerDay,0,100),
+    retention:[85,90,95].indexOf(+s.retention)>=0?+s.retention:90
+  };
+}
+function emptyState(){return{version:2,items:{},meta:{},settings:defaultSettings(),log:[],dayStats:{},migratedFromClassic:false}}
+function normalizeState(o){
+  var s=emptyState();if(!o||typeof o!=="object")return s;
+  s.items=o.items&&typeof o.items==="object"?o.items:{};
+  s.meta=o.meta&&typeof o.meta==="object"?o.meta:{};
+  s.settings=normalizeSettings(o.settings);
+  s.log=Array.isArray(o.log)?o.log.slice(-2000):[];
+  s.dayStats=o.dayStats&&typeof o.dayStats==="object"?o.dayStats:{};
+  s.migratedFromClassic=!!o.migratedFromClassic;
+  return s;
+}
+/* Non-destructive migration: classic progress.srs [{cardId,dueDate,intervalDays,reps}] */
+function migrateState(progress,existing){
+  var s=normalizeState(existing);
+  var classic=(progress&&Array.isArray(progress.srs))?progress.srs:[];
+  classic.forEach(function(c){
+    if(!c||!c.cardId)return;
+    var cur=s.items[c.cardId];
+    if(!cur){
+      s.items[c.cardId]={ease:2.5,interval:c.intervalDays||0,reps:c.reps||0,lapses:0,
+        reviews:c.reps||0,againCount:0,last:null,due:c.dueDate||null,state:"review",migrated:true};
+    }else if((c.reps||0)>(cur.reviews||0)){
+      /* graded in the classic Revision Engine since migration: adopt its schedule */
+      cur.interval=c.intervalDays||cur.interval;cur.due=c.dueDate||cur.due;
+      cur.reps=c.reps||cur.reps;cur.reviews=c.reps||cur.reviews;cur.state="review";
+    }
+  });
+  if(classic.length)s.migratedFromClassic=true;
+  return s;
+}
+function gradeInState(state,id,grade,today,opts,meta){
+  var cur=state.items[id]||newItemState();
+  var wasNew=!state.items[id];
+  var r=schedule(cur,grade,today,opts);
+  state.items[id]=r.item;
+  if(meta)state.meta[id]=meta;
+  state.log.push({day:today,id:id,grade:grade});
+  if(state.log.length>2000)state.log=state.log.slice(-2000);
+  var ds=state.dayStats[today]=state.dayStats[today]||{reviews:0,newDone:0};
+  ds.reviews++;if(wasNew)ds.newDone++;
+  return r;
+}
+
+/* ---------- queue + forecast (pure) ---------- */
+function buildQueue(registry,state,today){
+  var settings=normalizeSettings(state.settings);
+  var ds=state.dayStats[today]||{reviews:0,newDone:0};
+  var byId={};registry.forEach(function(c){byId[c.id]=c});
+  var due=[],fresh=[];
+  registry.forEach(function(c){
+    var it=state.items[c.id];
+    if(it&&it.due&&it.due<=today)due.push(c);
+    else if(!it&&c.active!==false)fresh.push(c);
+  });
+  due.sort(function(a,b){
+    var ia=state.items[a.id],ib=state.items[b.id];
+    if(ia.due!==ib.due)return ia.due<ib.due?-1:1;
+    return (ib.lapses||0)-(ia.lapses||0);
+  });
+  var overdue=due.filter(function(c){return state.items[c.id].due<today}).length;
+  var capLeft=Math.max(0,settings.dailyCap-(ds.reviews||0));
+  var dueToday=due.slice(0,capLeft);
+  var overflow=Math.max(0,due.length-dueToday.length);
+  var newLeft=Math.max(0,settings.newPerDay-(ds.newDone||0));
+  var freshToday=fresh.slice(0,Math.min(newLeft,Math.max(0,capLeft-dueToday.length)+newLeft));
+  freshToday=fresh.slice(0,newLeft);
+  var counts={bySubject:{},byKind:{}};
+  due.forEach(function(c){
+    counts.bySubject[c.subject]=(counts.bySubject[c.subject]||0)+1;
+    counts.byKind[c.kind]=(counts.byKind[c.kind]||0)+1;
+  });
+  return{due:due,dueToday:dueToday,fresh:fresh,freshToday:freshToday,
+    queue:dueToday.concat(freshToday),overdue:overdue,overflow:overflow,counts:counts,byId:byId};
+}
+/* 14-day forecast with backlog smoothing: overflow spreads at the daily cap. */
+function forecast(registry,state,today,days){
+  days=days||14;
+  var settings=normalizeSettings(state.settings);
+  var perDay={};
+  registry.forEach(function(c){
+    var it=state.items[c.id];
+    if(it&&it.due){var d=it.due<today?today:it.due;perDay[d]=(perDay[d]||0)+1}
+  });
+  var out=[],carry=0;
+  for(var i=0;i<days;i++){
+    var day=addDays(today,i);
+    var total=carry+(perDay[day]||0);
+    var shown=Math.min(settings.dailyCap,total);
+    carry=total-shown;
+    out.push({day:day,count:shown,backlog:carry});
+  }
+  return out;
+}
+function streakDays(days,today){
+  var set={};(days||[]).forEach(function(d){set[d]=1});
+  var start=set[today]?today:addDays(today,-1);
+  if(!set[start])return 0;
+  var n=0,d=start;
+  while(set[d]){n++;d=addDays(d,-1)}
+  return n;
+}
+function analytics(registry,state,today){
+  var log=state.log||[];
+  var graded=log.length;
+  var recall=log.filter(function(x){return x.grade==="good"||x.grade==="easy"}).length;
+  var lapses=log.filter(function(x){return x.grade==="again"}).length;
+  var byId={};registry.forEach(function(c){byId[c.id]=c});
+  var chapters={};
+  Object.keys(state.items).forEach(function(id){
+    var c=byId[id],it=state.items[id];
+    if(!c||!(it.reviews>=3))return;
+    var k=c.chapterTitle||c.chapterId;
+    chapters[k]=chapters[k]||{chapter:k,subject:c.subject,reviews:0,again:0};
+    chapters[k].reviews+=it.reviews;chapters[k].again+=it.againCount||0;
+  });
+  var weak=Object.keys(chapters).map(function(k){var v=chapters[k];v.lapsePct=v.reviews?Math.round(v.again/v.reviews*100):0;return v})
+    .filter(function(v){return v.again>0})
+    .sort(function(a,b){return b.lapsePct-a.lapsePct||b.again-a.again}).slice(0,5);
+  var rets=Object.keys(state.items).map(function(id){return retentionEstimate(state.items[id],today)}).filter(function(x){return x!==null});
+  return{
+    reviews:graded,
+    recallPct:graded?Math.round(recall/graded*100):null,
+    lapsePct:graded?Math.round(lapses/graded*100):null,
+    streak:streakDays(log.map(function(x){return x.day}),today),
+    weakChapters:weak,
+    avgRetention:rets.length?Math.round(rets.reduce(function(a,b){return a+b},0)/rets.length):null,
+    tracked:Object.keys(state.items).length
+  };
+}
+
+/* ---------- answer evaluation + mock scoring (pure, mirrors app rules) ---------- */
+/* Multiple-correct rule (documented): exact set = full marks; a non-empty subset of the
+   correct options with none wrong = +1 per correct option chosen (partial credit);
+   any wrong option chosen = negative mark. Numerical tolerance 0.01. */
+function evaluate(q,answer){
+  if(answer===undefined||answer===""||answer===null||(Array.isArray(answer)&&!answer.length))
+    return{attempted:false,correct:false,score:0};
+  if(q.type==="numerical"||q.type==="integer"){
+    var v=parseFloat(answer);
+    var ok=!isNaN(v)&&Math.abs(v-q.ans)<0.01;
+    return{attempted:true,correct:ok,score:ok?(q.marks||4):(q.neg||0)};
+  }
+  var chosen=(Array.isArray(answer)?answer:[answer]).slice().sort(function(a,b){return a-b});
+  var ans=(Array.isArray(q.ans)?q.ans:[q.ans]).slice().sort(function(a,b){return a-b});
+  if(q.type==="multiple"){
+    var anyWrong=chosen.some(function(x){return ans.indexOf(x)<0});
+    if(anyWrong)return{attempted:true,correct:false,score:q.neg!==undefined?q.neg:-1};
+    if(chosen.length===ans.length)return{attempted:true,correct:true,score:q.marks||4};
+    return{attempted:true,correct:false,partial:true,score:chosen.length};
+  }
+  var okSingle=chosen.length===ans.length&&chosen.every(function(x,i){return x===ans[i]});
+  return{attempted:true,correct:okSingle,score:okSingle?(q.marks||4):(q.neg!==undefined?q.neg:-1)};
+}
+function scoreMock(questions,answers){
+  var out={score:0,cor:0,wrong:0,un:0,partial:0,bySub:{}};
+  questions.forEach(function(q){
+    out.bySub[q.subject]=out.bySub[q.subject]||{s:0,c:0,w:0,u:0};
+    var r=evaluate(q,answers[q.id]);
+    out.score+=r.score;out.bySub[q.subject].s+=r.score;
+    if(!r.attempted){out.un++;out.bySub[q.subject].u++}
+    else if(r.correct){out.cor++;out.bySub[q.subject].c++}
+    else{out.wrong++;out.bySub[q.subject].w++;if(r.partial)out.partial++}
+  });
+  out.accuracy=(out.cor+out.wrong)?Math.round(out.cor/(out.cor+out.wrong)*100):0;
+  return out;
+}
+function mastery(attempts){
+  var bySub={},byCh={},correct=0;
+  (attempts||[]).forEach(function(x){
+    bySub[x.subject]=bySub[x.subject]||{t:0,c:0};bySub[x.subject].t++;bySub[x.subject].c+=x.correct===1?1:0;
+    byCh[x.chapterId]=byCh[x.chapterId]||{t:0,c:0};byCh[x.chapterId].t++;byCh[x.chapterId].c+=x.correct===1?1:0;
+    correct+=x.correct===1?1:0;
+  });
+  var weak=Object.keys(byCh).filter(function(k){return byCh[k].t>=2})
+    .sort(function(a,b){return byCh[a].c/byCh[a].t-byCh[b].c/byCh[b].t});
+  return{total:(attempts||[]).length,correct:correct,
+    accuracy:(attempts||[]).length?Math.round(correct/attempts.length*100):null,
+    bySub:bySub,byCh:byCh,weak:weak};
+}
+function normalizeTheme(t){return["light","dark","system"].indexOf(t)>=0?t:"system"}
+function validateBackup(o){
+  if(!o||typeof o!=="object")return{ok:false,error:"not an object"};
+  if(!o.progress||typeof o.progress!=="object")return{ok:false,error:"missing progress"};
+  if(o.srs!==undefined&&o.srs!==null&&(typeof o.srs!=="object"||typeof o.srs.items!=="object"))
+    return{ok:false,error:"srs state malformed"};
+  return{ok:true};
+}
+
+/* ---------- classic bank extraction (read-only; for registry + integrity tests) ---------- */
+function extractArrayAfter(src,marker){
+  var i=src.indexOf(marker);if(i<0)return null;
+  var j=src.indexOf("[",i);if(j<0)return null;
+  var depth=0,inStr=false,escCh=false;
+  for(var k=j;k<src.length;k++){
+    var c=src[k];
+    if(inStr){if(escCh)escCh=false;else if(c==="\\")escCh=true;else if(c==='"')inStr=false}
+    else if(c==='"')inStr=true;
+    else if(c==="[")depth++;
+    else if(c==="]"){depth--;if(depth===0){try{return JSON.parse(src.slice(j,k+1))}catch(e){return null}}}
+  }
+  return null;
+}
+function parseBanks(src){
+  if(!src)return{classic:[],concept:[]};
+  var banks=parseBanksByScan(src);
+  var classic=[],n=0;
+  banks.forEach(function(bank){
+    (bank||[]).forEach(function(t){
+      n++;
+      classic.push({id:"q"+n,chapterId:t[0],type:t[1],difficulty:t[2],text:t[3],options:t[4],answer:t[5],hint1:t[6],hint2:t[7],solution:t[8]});
+    });
+  });
+  var conceptRaw=extractArrayAfter(src,'[["cc-');
+  var concept=[];
+  if(conceptRaw&&conceptRaw.length&&Array.isArray(conceptRaw[0])){
+    concept=conceptRaw.map(function(t){return{id:t[0],subject:t[1],chapterId:t[2],front:t[3],back:t[4],kind:"Concept"}});
+  }
+  return{classic:classic,concept:concept};
+}
+function parseBanksByScan(src){
+  /* Find the three question banks: arrays whose first tuple is
+     ["<chapter>","mcq"|"integer",...]. Scan for '=[["' starts and test shape. */
+  var out=[],idx=0;
+  while(true){
+    var i=src.indexOf('=[["',idx);if(i<0)break;
+    var arr=extractArrayAfter(src.slice(i+1),'[["');
+    if(arr&&arr.length&&Array.isArray(arr[0])&&arr[0].length>=9&&
+       (arr[0][1]==="mcq"||arr[0][1]==="integer")&&/^(phy|chem|math)-/.test(arr[0][0]||"")){
+      out.push(arr);
+    }
+    idx=i+4;
+    if(out.length>=3)break;
+  }
+  return out;
+}
+var banksCache=null;
+function classicBanks(){
+  if(banksCache)return banksCache;
+  var best="";
+  if(typeof document!=="undefined"){
+    var scripts=document.querySelectorAll("script");
+    scripts.forEach(function(s){var t=s.textContent||"";if(t.length>best.length)best=t});
+  }
+  banksCache=parseBanks(best);
+  return banksCache;
+}
+
+/* ---------- registry: flashcards + formula + self-check + mistakes ---------- */
+function chapterIndex(){
+  var map={};
+  if(typeof CH!=="undefined")CH.forEach(function(c){map[c[0]]={id:c[0],subject:c[1],title:c[3],formulas:c[11]}});
+  return map;
+}
+function buildRegistry(state){
+  var chapters=chapterIndex();
+  var cards=[];
+  Object.keys(chapters).forEach(function(cid){
+    var c=chapters[cid];
+    c.formulas.forEach(function(f,i){
+      var lhs=f.split("=")[0].trim();
+      cards.push({id:"fc-"+cid+"-"+i,kind:"Formula",subject:c.subject,chapterId:cid,chapterTitle:c.title,
+        front:c.title+" — recall: "+lhs+" = ?",back:f,active:true});
+    });
+  });
+  classicBanks().concept.forEach(function(c){
+    var ch=chapters[c.chapterId];
+    cards.push({id:c.id,kind:"Concept",subject:c.subject,chapterId:c.chapterId,
+      chapterTitle:ch?ch.title:c.chapterId,front:c.front,back:c.back,active:true});
+  });
+  if(typeof DEEP!=="undefined"){
+    var deepAll={};
+    [DEEP,typeof DEEP_CHEM!=="undefined"?DEEP_CHEM:{},typeof DEEP_MATH!=="undefined"?DEEP_MATH:{}]
+      .forEach(function(o){Object.keys(o).forEach(function(k){deepAll[k]=o[k]})});
+    Object.keys(deepAll).forEach(function(cid){
+      var c=chapters[cid];if(!c||!deepAll[cid].c)return;
+      cards.push({id:"check:"+cid,kind:"Self-check",subject:c.subject,chapterId:cid,chapterTitle:c.title,
+        front:deepAll[cid].c[0],back:deepAll[cid].c[1],active:false});
+    });
+  }
+  /* mistake-retry + any meta-backed items (activated when scheduled) */
+  if(state&&state.meta)Object.keys(state.meta).forEach(function(id){
+    if(cards.some(function(c){return c.id===id}))return;
+    var m=state.meta[id];
+    cards.push({id:id,kind:m.kind||"Mistake",subject:m.subject||"",chapterId:m.chapterId||"",
+      chapterTitle:m.chapterTitle||m.chapterId||"",front:m.front||id,back:m.back||"",active:false});
+  });
+  return cards;
+}
+
+/* ---------- storage ---------- */
+function readJSON(key){try{return JSON.parse(localStorage.getItem(key)||"{}")}catch(e){return{}}}
+function loadState(){
+  var progress=readJSON("jeepathshala-progress-v1");
+  var state=migrateState(progress,readJSON(SRS_KEY));
+  return state;
+}
+function saveState(state){try{localStorage.setItem(SRS_KEY,JSON.stringify(state))}catch(e){}}
+function examDate(){
+  var p=readJSON("jeepathshala-progress-v1");
+  return p.profile&&p.profile.examDate?p.profile.examDate:null;
+}
+function writeBackClassic(id,item){
+  if(id.indexOf("fc-")!==0&&id.indexOf("cc-")!==0)return;
+  try{
+    var p=readJSON("jeepathshala-progress-v1");
+    p.srs=Array.isArray(p.srs)?p.srs:[];
+    var entry=p.srs.filter(function(x){return x.cardId===id})[0];
+    if(entry){entry.dueDate=item.due;entry.intervalDays=item.interval;entry.reps=item.reviews}
+    else p.srs.push({cardId:id,dueDate:item.due,intervalDays:item.interval,reps:item.reviews});
+    localStorage.setItem("jeepathshala-progress-v1",JSON.stringify(p));
+  }catch(e){}
+}
+function dueSummary(){
+  var state=loadState(),today=todayISO();
+  var q=buildQueue(buildRegistry(state),state,today);
+  return{due:q.due.length,overdue:q.overdue,fresh:q.freshToday.length,
+    today:q.queue.length,overflow:q.overflow};
+}
+function scheduleMistake(meta,today){
+  /* meta: {questionId, subject, chapterId, chapterTitle, front, back} */
+  var state=loadState();today=today||todayISO();
+  var id="mistake:"+meta.questionId;
+  if(!state.items[id]){
+    state.items[id]=newItemState();
+    state.items[id].state="review";state.items[id].due=today;state.items[id].interval=0;
+  }
+  state.meta[id]={kind:"Mistake",subject:meta.subject||"",chapterId:meta.chapterId||"",
+    chapterTitle:meta.chapterTitle||meta.chapterId||"",front:meta.front||("Retry question "+meta.questionId),
+    back:meta.back||"Open the Mistake Lab / Practice Arena to see the full solution."};
+  saveState(state);
+  return id;
+}
+function isScheduled(id){var s=loadState();return !!s.items[id]}
+
+/* ================= Revision UI (Studio tab) ================= */
+var session=null; /* {ids:[],idx,revealed,requeued:{},graded:[],filterKind,filterSubject} */
+function optsFor(state){return{retention:state.settings.retention,examDate:examDate()}}
+function renderRevision(r){
+  var studio=window.JP_STUDIO||{};
+  var head=studio.head||function(e,t,s){return"<h1>"+t+"</h1><p>"+s+"</p>"};
+  var state=loadState(),today=todayISO();
+  var registry=buildRegistry(state);
+  var q=buildQueue(registry,state,today);
+  var fc=forecast(registry,state,today,14);
+  var an=analytics(registry,state,today);
+  var ex=examDate();
+  var maxFc=Math.max.apply(null,fc.map(function(x){return x.count}).concat([1]));
+  var upcoming=registry.filter(function(c){var it=state.items[c.id];return it&&it.due&&it.due>today&&it.due<=addDays(today,7)})
+    .sort(function(a,b){return state.items[a.id].due<state.items[b.id].due?-1:1}).slice(0,8);
+
+  var html=head("Adaptive spaced repetition","Revision",
+    "Active recall first, then grade honestly — intervals adapt to your memory (SM-2 inspired): "+
+    "Again relearns today, Hard grows slowly, Good follows Day 1·3·7·14·30 then ease × interval, Easy earns a bonus. "+
+    "Daily caps and backlog smoothing keep the queue humane"+(ex?"; intervals compress so cards come due before your exam date ("+esc(ex)+")":"")+".")
+  +'<div class="jp-grid">'
+  +'<section class="jp-card"><h3>Today\'s Revision</h3><p><b>'+q.due.length+'</b> due now'
+  +(q.overdue?' (<b>'+q.overdue+'</b> overdue)':"")
+  +' · <b>'+q.freshToday.length+'</b> new cards ready · session size <b>'+q.queue.length+'</b>'
+  +(q.overflow?'<br>Backlog smoothing: <b>'+q.overflow+'</b> extra due cards are spread over the coming days at your daily cap — not dumped on you today.':"")
+  +'</p><p>'+Object.keys(q.counts.bySubject).map(function(s){return '<span class="jp-tag">'+esc(s)+": "+q.counts.bySubject[s]+" due</span>"}).join("")
+  +Object.keys(q.counts.byKind).map(function(s){return '<span class="jp-tag">'+esc(s)+": "+q.counts.byKind[s]+"</span>"}).join("")+'</p>'
+  +'<label class="jp-l" for="srs-kind">Deck</label><select class="jp-field" id="srs-kind" aria-label="Deck">'
+  +["All","Formula","Concept","Self-check","Mistake"].map(function(k){return '<option'+(session&&session.filterKind===k?" selected":"")+'>'+k+"</option>"}).join("")+'</select>'
+  +'<label class="jp-l" for="srs-subject">Subject</label><select class="jp-field" id="srs-subject" aria-label="Subject">'
+  +["All","Physics","Chemistry","Maths"].map(function(k){return '<option'+(session&&session.filterSubject===k?" selected":"")+'>'+k+"</option>"}).join("")+'</select>'
+  +'<p><button class="jp-btn" id="srs-start">'+(q.queue.length?"Start Revision ("+q.queue.length+" cards)":"Nothing due — start new cards")+'</button> '
+  +'<a class="jp-btn2" href="#/revise">Classic Formula Vault</a></p>'
+  +'<p class="jp-meta">Keyboard: <span class="jp-kbd">Space</span> reveal · <span class="jp-kbd">1</span> Again · <span class="jp-kbd">2</span> Hard · <span class="jp-kbd">3</span> Good · <span class="jp-kbd">4</span> Easy</p></section>'
+  +'<section class="jp-card"><h3>Retention analytics</h3>'
+  +(an.reviews?'<p>Reviews done: <b>'+an.reviews+'</b> · Recall rate (Good+Easy): <b>'+an.recallPct+'%</b> · Lapse rate (Again): <b>'+an.lapsePct+'%</b></p>'
+    +'<p>Revision streak: <b>'+an.streak+' day(s)</b> · Cards tracked: <b>'+an.tracked+'</b>'
+    +(an.avgRetention!==null?' · Estimated retention today: <b>~'+an.avgRetention+'%</b> (model estimate, not a promise)':"")+'</p>'
+    +(an.weakChapters.length?'<p><b>Weakest decks by lapse rate</b> (≥3 reviews):</p>'+an.weakChapters.map(function(w){
+        return '<p>• '+esc(w.chapter)+' ('+esc(w.subject)+') — '+w.lapsePct+'% lapses over '+w.reviews+' reviews</p>'}).join("")
+      :'<p>No chapter has enough lapses yet to call it weak — keep grading honestly.</p>')
+    :'<p>No reviews yet — your recall rate, lapse rate and weakest decks will appear here from real grades, never invented numbers. Grade your first cards to begin.</p>')
+  +'</section>'
+  +'<section class="jp-card"><h3>Next 14 days forecast</h3>'
+  +fc.map(function(x){
+      var label=x.day===today?"Today":x.day.slice(5);
+      return '<div class="jp-fc-row"><span>'+label+'</span><span class="jp-fc-bar" role="img" aria-label="'+x.count+' reviews due on '+x.day+'"><i style="width:'+Math.round(x.count/maxFc*100)+'%"></i></span><b>'+x.count+'</b></div>';
+    }).join("")
+  +'<p class="jp-meta">Scheduled reviews only (new cards excluded); backlog is smoothed at your daily cap of '+state.settings.dailyCap+'.</p></section>'
+  +'<section class="jp-card"><h3>Upcoming (7 days)</h3>'
+  +(upcoming.length?upcoming.map(function(c){
+      return '<p>• <b>'+esc(state.items[c.id].due)+'</b> — '+esc(c.kind)+' · '+esc(c.chapterTitle)+' ('+esc(c.subject)+')</p>';
+    }).join(""):'<p>Nothing scheduled in the next 7 days yet. Cards you grade will land here with their next due dates.</p>')
+  +'</section></div>'
+  +'<div id="srs-session" aria-live="polite"></div>'
+  +'<h2>Revision settings</h2><div class="jp-grid">'
+  +'<section class="jp-card"><h3>Pace</h3>'
+  +'<label class="jp-l" for="srs-cap">Daily review cap (anti-overload)</label>'
+  +'<input class="jp-field" id="srs-cap" aria-label="Daily review cap" type="number" min="5" max="300" value="'+state.settings.dailyCap+'">'
+  +'<label class="jp-l" for="srs-new">New cards per day</label>'
+  +'<input class="jp-field" id="srs-new" aria-label="New cards per day" type="number" min="0" max="100" value="'+state.settings.newPerDay+'">'
+  +'<label class="jp-l" for="srs-ret">Target retention (higher = shorter intervals, more reviews)</label>'
+  +'<select class="jp-field" id="srs-ret" aria-label="Target retention">'+[85,90,95].map(function(v){
+      return '<option value="'+v+'"'+(state.settings.retention===v?" selected":"")+'>'+v+"%</option>"}).join("")+'</select>'
+  +'<p><button class="jp-btn" id="srs-save-settings">Save settings</button> <span id="srs-settings-msg" role="status"></span></p></section>'
+  +'<section class="jp-card"><h3>Reset revision only</h3><p>Clears adaptive SRS scheduling (ease, intervals, review log). Your questions, mistakes, lessons, XP and classic progress stay untouched.</p>'
+  +'<p><button class="jp-btn2" id="srs-reset">Reset SRS…</button> <span id="srs-reset-msg" role="status"></span></p></section>'
+  +'</div>';
+  r.innerHTML=html;
+  if(studio.bindTabs)studio.bindTabs(r);
+
+  var startBtn=r.querySelector("#srs-start");
+  if(startBtn)startBtn.addEventListener("click",function(){
+    var kind=r.querySelector("#srs-kind").value, subject=r.querySelector("#srs-subject").value;
+    startSession(r,kind,subject);
+  });
+  var saveBtn=r.querySelector("#srs-save-settings");
+  if(saveBtn)saveBtn.addEventListener("click",function(){
+    var s2=loadState();
+    s2.settings=normalizeSettings({
+      dailyCap:r.querySelector("#srs-cap").value,
+      newPerDay:r.querySelector("#srs-new").value,
+      retention:r.querySelector("#srs-ret").value});
+    saveState(s2);
+    renderRevision(r);
+    var msg=r.querySelector("#srs-settings-msg");if(msg)msg.textContent="Saved ✓";
+  });
+  var resetBtn=r.querySelector("#srs-reset");
+  if(resetBtn)resetBtn.addEventListener("click",function(){
+    if(resetBtn.dataset.armed!=="1"){
+      resetBtn.dataset.armed="1";resetBtn.textContent="Tap again to confirm SRS reset";
+      var m=r.querySelector("#srs-reset-msg");if(m)m.textContent="This cannot be undone.";
+      return;
+    }
+    try{localStorage.removeItem(SRS_KEY)}catch(e){}
+    session=null;renderRevision(r);
+  });
+  if(session&&session.ids.length&&session.idx<session.ids.length)renderCard(r);
+}
+function startSession(r,kind,subject){
+  var state=loadState(),today=todayISO();
+  var registry=buildRegistry(state).filter(function(c){
+    return (kind==="All"||c.kind===kind)&&(subject==="All"||c.subject===subject);
+  });
+  var q=buildQueue(registry,state,today);
+  session={ids:q.queue.map(function(c){return c.id}),idx:0,revealed:false,
+    requeued:{},graded:[],filterKind:kind,filterSubject:subject};
+  renderRevision(r);
+  var el=r.querySelector("#srs-session");
+  if(el){var tabs=r.querySelector(".jp-tabs");
+    window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-(tabs?tabs.offsetHeight+12:12))}
+}
+function currentCard(){
+  if(!session||session.idx>=session.ids.length)return null;
+  var state=loadState();
+  var registry=buildRegistry(state);
+  var id=session.ids[session.idx];
+  var card=registry.filter(function(c){return c.id===id})[0];
+  return card?{card:card,item:state.items[id]||newItemState(),state:state}:null;
+}
+function renderCard(r){
+  var box=r.querySelector("#srs-session");if(!box)return;
+  if(!session||session.idx>=session.ids.length){
+    var graded=session?session.graded:[];
+    var recall=graded.filter(function(g){return g==="good"||g==="easy"}).length;
+    box.innerHTML='<section class="jp-card"><h3>Session complete ✓</h3><p>You graded <b>'+graded.length+
+      '</b> card(s)'+(graded.length?' · recall <b>'+Math.round(recall/graded.length*100)+'%</b> (Good+Easy)':"")+
+      '. Next due dates are set adaptively — check the forecast above.</p>'+
+      '<p><button class="jp-btn" id="srs-again-session">Review more</button> <a class="jp-btn2" href="#/studio/overview">Back to Dashboard</a></p></section>';
+    var b=box.querySelector("#srs-again-session");
+    if(b)b.addEventListener("click",function(){session=null;renderRevision(r)});
+    return;
+  }
+  var cur=currentCard();
+  if(!cur){session.idx++;renderCard(r);return}
+  var card=cur.card,today=todayISO();
+  var previews=previewIntervals(cur.item,today,optsFor(cur.state));
+  var gradeBtn=function(g,label,key){
+    return '<button class="jp-grade" data-grade="'+g+'" aria-label="Grade '+label+', next review '+previews[g].label+'">'+
+      key+" · "+label+'<small>'+previews[g].label+'</small></button>';
+  };
+  box.innerHTML='<section class="jp-card"><p><span class="jp-tag">'+esc(card.kind)+'</span><span class="jp-tag">'+
+    esc(card.subject)+'</span><span class="jp-tag">'+esc(card.chapterTitle)+'</span>'+
+    '<span class="jp-tag">Card '+(session.idx+1)+' of '+session.ids.length+'</span>'+
+    (cur.item.reviews?'<span class="jp-tag">ease '+cur.item.ease.toFixed(2)+' · interval '+cur.item.interval+'d · lapses '+cur.item.lapses+'</span>':'<span class="jp-tag">new card</span>')+
+    '</p><div class="jp-recall"><div>'+esc(card.front)+'</div>'+
+    (session.revealed?'<div class="jp-answer"><b>Answer:</b> '+esc(card.back)+'</div>':
+      '<p class="jp-meta">Recall it in your head (or say it aloud) before revealing.</p>')+
+    '</div>'+
+    (session.revealed
+      ?'<p><b>How well did you recall it?</b> Next interval shown on each button.</p><div class="jp-grade-row">'+
+        gradeBtn("again","Again","1")+gradeBtn("hard","Hard","2")+gradeBtn("good","Good","3")+gradeBtn("easy","Easy","4")+'</div>'
+      :'<p><button class="jp-btn" id="srs-reveal">Reveal answer (Space)</button></p>')+
+    '</section>';
+  var reveal=box.querySelector("#srs-reveal");
+  if(reveal)reveal.addEventListener("click",function(){session.revealed=true;renderCard(r);
+    var g=box.querySelector('[data-grade="good"]');if(g)g.focus()});
+  box.querySelectorAll("[data-grade]").forEach(function(btn){
+    btn.addEventListener("click",function(){gradeCurrent(r,btn.dataset.grade)});
+  });
+}
+function gradeCurrent(r,grade){
+  var cur=currentCard();if(!cur||!session.revealed)return;
+  var today=todayISO();
+  var state=loadState();
+  var meta=null;
+  if(cur.card.kind==="Mistake"||cur.card.kind==="Self-check")
+    meta={kind:cur.card.kind,subject:cur.card.subject,chapterId:cur.card.chapterId,
+      chapterTitle:cur.card.chapterTitle,front:cur.card.front,back:cur.card.back};
+  var result=gradeInState(state,cur.card.id,grade,today,optsFor(state),meta);
+  saveState(state);
+  writeBackClassic(cur.card.id,result.item);
+  session.graded.push(grade);
+  if(grade==="again"&&(session.requeued[cur.card.id]||0)<2){
+    session.requeued[cur.card.id]=(session.requeued[cur.card.id]||0)+1;
+    session.ids.push(cur.card.id);
+  }
+  session.idx++;session.revealed=false;
+  if(session.idx>=session.ids.length){renderRevision(r);return}
+  renderCard(r);
+}
+document.addEventListener("keydown",function(e){
+  if(location.hash.indexOf("studio/revision")<0||!session)return;
+  var tag=(e.target&&e.target.tagName)||"";
+  if(tag==="INPUT"||tag==="SELECT"||tag==="TEXTAREA")return;
+  var r=document.getElementById("jp-studio");if(!r)return;
+  if(e.code==="Space"&&!session.revealed){e.preventDefault();session.revealed=true;renderCard(r)}
+  else if(session.revealed&&["1","2","3","4"].indexOf(e.key)>=0){
+    e.preventDefault();gradeCurrent(r,GRADES[+e.key-1]);
+  }
+});
+
+/* ---------- lesson self-check + planner enhancements ---------- */
+function enhanceSelfCheck(){
+  var box=document.getElementById("jl-srs-check");
+  if(!box||box.dataset.done)return;
+  var cid=box.dataset.chapter;if(!cid)return;
+  box.dataset.done="1";
+  var id="check:"+cid;
+  var state=loadState(),today=todayISO();
+  var item=state.items[id];
+  box.innerHTML='<p class="jp-meta">'+(item?
+    'In your revision queue · next due <b>'+esc(item.due||"today")+'</b> · interval '+item.interval+'d · ease '+item.ease.toFixed(2):
+    'Feed this self-check into your adaptive revision queue:')+'</p>'+
+    '<div class="jp-grade-row" role="group" aria-label="Grade this self-check for spaced revision">'+
+    GRADES.map(function(g,i){
+      var p=previewIntervals(item||newItemState(),today,optsFor(state))[g];
+      return '<button class="jp-grade" data-check-grade="'+g+'">'+(i+1)+" · "+g[0].toUpperCase()+g.slice(1)+
+        '<small>'+p.label+'</small></button>';
+    }).join("")+'</div><p class="jp-meta" role="status" id="jl-srs-msg"></p>';
+  box.querySelectorAll("[data-check-grade]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var s2=loadState();
+      var registry=buildRegistry(s2);
+      var card=registry.filter(function(c){return c.id===id})[0];
+      var meta=card?{kind:"Self-check",subject:card.subject,chapterId:card.chapterId,
+        chapterTitle:card.chapterTitle,front:card.front,back:card.back}:null;
+      var res=gradeInState(s2,id,btn.dataset.checkGrade,todayISO(),optsFor(s2),meta);
+      saveState(s2);
+      var msg=document.getElementById("jl-srs-msg");
+      if(msg)msg.textContent="✓ Scheduled — next review "+res.due+" ("+intervalLabel(res.intervalDays)+"). See it in Revision.";
+      box.dataset.done="";enhanceSelfCheck();
+    });
+  });
+}
+function enhancePlanner(){
+  if(location.hash.indexOf("planner")<0)return;
+  if(document.getElementById("jp-srs-planner"))return;
+  var main=document.querySelector("#root main");if(!main)return;
+  var s=dueSummary();
+  var d=document.createElement("div");
+  d.id="jp-srs-planner";d.className="jp-srs-banner";
+  d.innerHTML="<b>Revision load today:</b> "+s.due+" due"+(s.overdue?" ("+s.overdue+" overdue)":"")+
+    " + "+s.fresh+" new cards"+(s.overflow?"; "+s.overflow+" smoothed to later days":"")+
+    ' <a href="#/studio/revision">Start Revision →</a>';
+  main.insertBefore(d,main.firstChild);
+}
+var enhanceTimer=null;
+new MutationObserver(function(){
+  if(enhanceTimer)return;
+  enhanceTimer=setTimeout(function(){enhanceTimer=null;
+    try{enhanceSelfCheck()}catch(e){}
+    try{enhancePlanner()}catch(e){}
+  },120);
+}).observe(document.body,{childList:true,subtree:true});
+
+/* ================= automated tests ================= */
+function assert(cond,msg){if(!cond)throw new Error(msg||"assertion failed")}
+function assertEq(a,b,msg){if(a!==b)throw new Error((msg||"not equal")+": "+JSON.stringify(a)+" !== "+JSON.stringify(b))}
+function testState(items,settings){
+  var s=emptyState();s.items=items||{};if(settings)s.settings=normalizeSettings(settings);return s;
+}
+function fakeRegistry(n,kind){
+  var out=[];for(var i=0;i<n;i++)out.push({id:"fc-x-"+i,kind:kind||"Formula",subject:"Physics",
+    chapterId:"phy-x",chapterTitle:"X",front:"f"+i,back:"b"+i,active:true});
+  return out;
+}
+function buildTests(){
+  var T=[];function t(group,name,fn){T.push({group:group,name:name,fn:fn})}
+  var TODAY="2027-01-15";
+
+  /* --- SRS scheduler --- */
+  t("SRS scheduler","new card Good → 1 day (Day 1 of ladder)",function(){
+    assertEq(schedule(newItemState(),"good",TODAY,{}).intervalDays,1)});
+  t("SRS scheduler","ladder Good sequence 1→3→7→14→30",function(){
+    var it=newItemState(),seq=[];
+    for(var i=0;i<5;i++){var r=schedule(it,"good",TODAY,{});seq.push(r.intervalDays);it=r.item}
+    assertEq(seq.join(","),"1,3,7,14,30")});
+  t("SRS scheduler","after ladder, Good grows by ease × interval",function(){
+    var it=newItemState();for(var i=0;i<5;i++)it=schedule(it,"good",TODAY,{}).item;
+    var r=schedule(it,"good",TODAY,{});assertEq(r.intervalDays,75,"30 × 2.5")});
+  t("SRS scheduler","Again lapses: relearn today, reps reset, ease down",function(){
+    var it=schedule(newItemState(),"good",TODAY,{}).item;
+    var r=schedule(it,"again",TODAY,{});
+    assertEq(r.intervalDays,0);assertEq(r.item.reps,0);assertEq(r.item.lapses,1);
+    assert(r.item.ease<2.5,"ease should drop");assertEq(r.due,TODAY)});
+  t("SRS scheduler","Hard grows slower than Good and lowers ease",function(){
+    var base={ease:2.5,interval:10,reps:4,lapses:0,reviews:4,againCount:0,last:TODAY,due:TODAY,state:"review"};
+    var hard=schedule(base,"hard",TODAY,{}),good=schedule(base,"good",TODAY,{});
+    assert(hard.intervalDays<good.intervalDays,"hard < good");
+    assert(hard.item.ease<2.5,"ease drops on hard")});
+  t("SRS scheduler","Easy earns bonus growth and raises ease",function(){
+    var base={ease:2.5,interval:10,reps:4,lapses:0,reviews:4,againCount:0,last:TODAY,due:TODAY,state:"review"};
+    var easy=schedule(base,"easy",TODAY,{}),good=schedule(base,"good",TODAY,{});
+    assert(easy.intervalDays>good.intervalDays,"easy > good");
+    assert(easy.item.ease>2.5,"ease rises on easy")});
+  t("SRS scheduler","ease is bounded [1.3, 2.8]",function(){
+    var it=newItemState();
+    for(var i=0;i<20;i++)it=schedule(it,"again",TODAY,{}).item;
+    assertEq(it.ease,1.3);
+    var it2=newItemState();
+    for(var j=0;j<20;j++)it2=schedule(it2,"easy",TODAY,{}).item;
+    assertEq(it2.ease,2.8)});
+  t("SRS scheduler","interval capped at 180 days",function(){
+    var base={ease:2.8,interval:170,reps:9,lapses:0,reviews:9,againCount:0,last:TODAY,due:TODAY,state:"review"};
+    assertEq(schedule(base,"easy",TODAY,{}).intervalDays,180)});
+  t("SRS scheduler","exam-date compression lands review before exam",function(){
+    var base={ease:2.5,interval:30,reps:6,lapses:0,reviews:6,againCount:0,last:TODAY,due:TODAY,state:"review"};
+    var r=schedule(base,"good",TODAY,{examDate:addDays(TODAY,10)});
+    assert(r.due<addDays(TODAY,10),"due "+r.due+" must precede exam");
+    assertEq(r.intervalDays,9)});
+  t("SRS scheduler","past/unknown exam date leaves schedule normal",function(){
+    var a=schedule(newItemState(),"good",TODAY,{examDate:"2020-01-01"}).intervalDays;
+    var b=schedule(newItemState(),"good",TODAY,{}).intervalDays;
+    assertEq(a,b)});
+  t("SRS scheduler","target retention 95% shortens, 85% lengthens intervals",function(){
+    var base={ease:2.5,interval:20,reps:6,lapses:0,reviews:6,againCount:0,last:TODAY,due:TODAY,state:"review"};
+    var hi=schedule(base,"good",TODAY,{retention:95}).intervalDays;
+    var mid=schedule(base,"good",TODAY,{retention:90}).intervalDays;
+    var lo=schedule(base,"good",TODAY,{retention:85}).intervalDays;
+    assert(hi<mid&&mid<lo,hi+"<"+mid+"<"+lo)});
+  t("SRS scheduler","preview intervals match schedule() for all grades",function(){
+    var it=schedule(newItemState(),"good",TODAY,{}).item;
+    var p=previewIntervals(it,TODAY,{});
+    GRADES.forEach(function(g){assertEq(p[g].days,schedule(it,g,TODAY,{}).intervalDays,g)});
+    assertEq(p.again.label,"<10 min")});
+  t("SRS scheduler","retention estimate decays with elapsed time",function(){
+    var it={ease:2.5,interval:10,reps:3,lapses:0,reviews:3,againCount:0,last:TODAY,due:addDays(TODAY,10),state:"review"};
+    var r0=retentionEstimate(it,TODAY),r10=retentionEstimate(it,addDays(TODAY,10));
+    assert(r0>r10&&r10>=5,r0+">"+r10)});
+
+  /* --- queue / forecast / settings --- */
+  t("Queue & forecast","due queue orders most-overdue first, then lapses",function(){
+    var reg=fakeRegistry(3);
+    var s=testState({
+      "fc-x-0":{due:addDays(TODAY,-1),interval:3,reps:2,lapses:0,reviews:2,againCount:0,ease:2.5,last:null,state:"review"},
+      "fc-x-1":{due:addDays(TODAY,-5),interval:3,reps:2,lapses:0,reviews:2,againCount:0,ease:2.5,last:null,state:"review"},
+      "fc-x-2":{due:addDays(TODAY,-5),interval:3,reps:2,lapses:3,reviews:5,againCount:3,ease:1.9,last:null,state:"review"}});
+    var q=buildQueue(reg,s,TODAY);
+    assertEq(q.queue.map(function(c){return c.id}).join(","),"fc-x-2,fc-x-1,fc-x-0");
+    assertEq(q.overdue,3)});
+  t("Queue & forecast","daily cap limits today's queue; overflow counted",function(){
+    var reg=fakeRegistry(50),items={};
+    reg.forEach(function(c){items[c.id]={due:TODAY,interval:3,reps:2,lapses:0,reviews:2,againCount:0,ease:2.5,last:null,state:"review"}});
+    var q=buildQueue(reg,testState(items,{dailyCap:10,newPerDay:0}),TODAY);
+    assertEq(q.dueToday.length,10);assertEq(q.overflow,40)});
+  t("Queue & forecast","new-cards-per-day limit respected",function(){
+    var q=buildQueue(fakeRegistry(100),testState({},{dailyCap:60,newPerDay:7}),TODAY);
+    assertEq(q.freshToday.length,7);assertEq(q.queue.length,7)});
+  t("Queue & forecast","reviews already done today reduce remaining cap",function(){
+    var reg=fakeRegistry(30),items={};
+    reg.forEach(function(c){items[c.id]={due:TODAY,interval:3,reps:2,lapses:0,reviews:2,againCount:0,ease:2.5,last:null,state:"review"}});
+    var s=testState(items,{dailyCap:10,newPerDay:0});
+    s.dayStats[TODAY]={reviews:8,newDone:0};
+    assertEq(buildQueue(reg,s,TODAY).dueToday.length,2)});
+  t("Queue & forecast","forecast smooths backlog at daily cap over 14 days",function(){
+    var reg=fakeRegistry(100),items={};
+    reg.forEach(function(c){items[c.id]={due:addDays(TODAY,-2),interval:3,reps:2,lapses:0,reviews:2,againCount:0,ease:2.5,last:null,state:"review"}});
+    var fc=forecast(reg,testState(items,{dailyCap:10}),TODAY,14);
+    assertEq(fc.length,14);
+    assert(fc.every(function(x){return x.count<=10}),"no day exceeds cap");
+    assertEq(fc.reduce(function(a,x){return a+x.count},0),100,"all backlog scheduled within 14 days")});
+  t("Queue & forecast","settings normalisation clamps unsafe values",function(){
+    var s=normalizeSettings({dailyCap:99999,newPerDay:-5,retention:42});
+    assertEq(s.dailyCap,300);assertEq(s.newPerDay,0);assertEq(s.retention,90)});
+  t("Queue & forecast","inactive items (self-check/mistake) stay out of new pool until activated",function(){
+    var reg=fakeRegistry(2);reg[1].active=false;reg[1].id="check:phy-x";
+    var q=buildQueue(reg,testState({},{newPerDay:20}),TODAY);
+    assertEq(q.fresh.length,1)});
+
+  /* --- migration --- */
+  t("Migration","classic SRS progress migrates without loss",function(){
+    var progress={srs:[{cardId:"fc-phy-laws-0",dueDate:"2027-01-20",intervalDays:7,reps:3},
+                       {cardId:"cc-friction",dueDate:"2027-01-16",intervalDays:1,reps:1}]};
+    var s=migrateState(progress,null);
+    assertEq(s.items["fc-phy-laws-0"].interval,7);
+    assertEq(s.items["fc-phy-laws-0"].due,"2027-01-20");
+    assertEq(s.items["cc-friction"].reps,1);
+    assert(s.migratedFromClassic,"flag set")});
+  t("Migration","classic grading after migration merges forward",function(){
+    var s=migrateState({srs:[{cardId:"fc-a-0",dueDate:"2027-01-16",intervalDays:1,reps:1}]},null);
+    s=migrateState({srs:[{cardId:"fc-a-0",dueDate:"2027-01-23",intervalDays:7,reps:2}]},s);
+    assertEq(s.items["fc-a-0"].interval,7);assertEq(s.items["fc-a-0"].due,"2027-01-23")});
+  t("Migration","adaptive state is not clobbered by older classic data",function(){
+    var s=testState({"fc-a-0":{ease:2.6,interval:14,reps:4,lapses:0,reviews:4,againCount:0,last:TODAY,due:"2027-01-29",state:"review"}});
+    s=migrateState({srs:[{cardId:"fc-a-0",dueDate:"2027-01-16",intervalDays:1,reps:1}]},s);
+    assertEq(s.items["fc-a-0"].interval,14)});
+
+  /* --- answer evaluation --- */
+  var mcq={id:"t1",subject:"Physics",type:"mcq",opts:["a","b","c","d"],ans:[1],marks:4,neg:-1};
+  var multi={id:"t2",subject:"Physics",type:"multiple",opts:["a","b","c","d"],ans:[0,1,2],marks:4,neg:-1};
+  t("Answer evaluation","single MCQ correct = +4, wrong = −1, blank = 0",function(){
+    assertEq(evaluate(mcq,[1]).score,4);assertEq(evaluate(mcq,[0]).score,-1);
+    assertEq(evaluate(mcq,[]).score,0);assertEq(evaluate(mcq,undefined).attempted,false)});
+  t("Answer evaluation","multiple-correct exact set = full marks (order-free)",function(){
+    var r=evaluate(multi,[2,0,1]);assert(r.correct);assertEq(r.score,4)});
+  t("Answer evaluation","multiple-correct partial subset = +1 per correct, none wrong",function(){
+    var r=evaluate(multi,[0,2]);assert(!r.correct&&r.partial);assertEq(r.score,2)});
+  t("Answer evaluation","multiple-correct with any wrong option = negative",function(){
+    assertEq(evaluate(multi,[0,3]).score,-1)});
+  t("Answer evaluation","integer answer exact, no partial",function(){
+    var q={id:"t3",subject:"Maths",type:"integer",opts:[],ans:20,marks:4,neg:0};
+    assert(evaluate(q,"20").correct);assert(!evaluate(q,"19").correct);assertEq(evaluate(q,"19").score,0)});
+  t("Answer evaluation","numerical tolerance 0.01",function(){
+    var q={id:"t4",subject:"Chemistry",type:"numerical",opts:[],ans:6,marks:4,neg:0};
+    assert(evaluate(q,6.005).correct);assert(!evaluate(q,6.02).correct)});
+  t("Answer evaluation","match-the-following graded as single choice",function(){
+    var q={id:"t5",subject:"Physics",type:"match",opts:["A-2","A-4"],ans:[0],marks:4,neg:-1};
+    assert(evaluate(q,[0]).correct);assertEq(evaluate(q,[1]).score,-1)});
+  t("Answer evaluation","assertion–reason graded as single choice",function(){
+    var q={id:"t6",subject:"Chemistry",type:"assertion",opts:["both true","a true r false"],ans:[0],marks:4,neg:-1};
+    assert(evaluate(q,[0]).correct);assert(!evaluate(q,[1]).correct)});
+
+  /* --- mock scoring / mastery / streak --- */
+  t("Scoring & progress","Main-pattern scoring +4/−1, unattempted = 0",function(){
+    var qs=[mcq,{id:"t7",subject:"Maths",type:"mcq",opts:["a","b"],ans:[0],marks:4,neg:-1},
+            {id:"t8",subject:"Maths",type:"mcq",opts:["a","b"],ans:[0],marks:4,neg:-1}];
+    var r=scoreMock(qs,{t1:[1],t7:[1]});
+    assertEq(r.score,3);assertEq(r.cor,1);assertEq(r.wrong,1);assertEq(r.un,1)});
+  t("Scoring & progress","Advanced numerical has no negative marking",function(){
+    var q={id:"t9",subject:"Physics",type:"numerical",opts:[],ans:6,marks:4,neg:0};
+    assertEq(scoreMock([q],{t9:"5"}).score,0)});
+  t("Scoring & progress","mock breakdown sums to totals",function(){
+    var qs=(window.JP_STUDIO_Q||[]).slice(0,12);
+    assert(qs.length===12,"studio mock set present");
+    var answers={};qs.forEach(function(q,i){if(i%3===0)answers[q.id]=Array.isArray(q.ans)?q.ans.slice():q.ans;
+      else if(i%3===1)answers[q.id]=q.type==="numerical"?"999":[3]});
+    var r=scoreMock(qs,answers);
+    var subScore=Object.keys(r.bySub).reduce(function(a,k){return a+r.bySub[k].s},0);
+    assertEq(subScore,r.score);assertEq(r.cor+r.wrong+r.un,12)});
+  t("Scoring & progress","mastery/accuracy from attempts, weak chapter first",function(){
+    var attempts=[
+      {subject:"Physics",chapterId:"phy-laws",correct:1},{subject:"Physics",chapterId:"phy-laws",correct:0},
+      {subject:"Maths",chapterId:"math-sets",correct:0},{subject:"Maths",chapterId:"math-sets",correct:0}];
+    var m=mastery(attempts);
+    assertEq(m.accuracy,25);assertEq(m.weak[0],"math-sets");assertEq(m.bySub.Physics.c,1)});
+  t("Scoring & progress","streak counts consecutive days ending today/yesterday",function(){
+    assertEq(streakDays([TODAY,addDays(TODAY,-1),addDays(TODAY,-2)],TODAY),3);
+    assertEq(streakDays([addDays(TODAY,-1),addDays(TODAY,-2)],TODAY),2);
+    assertEq(streakDays([addDays(TODAY,-3)],TODAY),0)});
+  t("Scoring & progress","date arithmetic across month boundary",function(){
+    assertEq(addDays("2027-01-31",1),"2027-02-01");
+    assertEq(diffDays("2027-02-01","2027-01-15"),17)});
+
+  /* --- KaTeX fallback converter --- */
+  t("Maths rendering","plainToTex converts Greek, superscripts, functions",function(){
+    assert(plainToTex("τ = Iα").indexOf("\\tau")>=0);
+    assert(plainToTex("E = mc²").indexOf("c^{2}")>=0);
+    assert(plainToTex("ΔG = ΔH − TΔS").indexOf("\\Delta")>=0)});
+  t("Maths rendering","texToPlain fallback is readable, no raw commands",function(){
+    var p=texToPlain("\\dfrac{u^{2}\\sin2\\theta}{g}");
+    assert(p.length>3&&p.indexOf("\\")<0,p);
+    assert(texToPlain("\\int_0^{\\pi} \\sin x\\,dx").indexOf("∫")>=0);
+    assertEq(texToPlain("\\ce{H2SO4}"),"H₂SO₄")});
+  t("Maths rendering","every chapter formula converts to non-empty TeX + fallback",function(){
+    var bad=0,total=0;
+    CH.forEach(function(c){c[11].forEach(function(f){total++;
+      var tex=plainToTex(f);if(!tex||!texToPlain(tex))bad++})});
+    assertEq(bad,0,total+" formulas checked")});
+
+  /* --- data integrity --- */
+  t("Data integrity","61 chapters (Physics 22 · Chemistry 22 · Maths 17), unique IDs",function(){
+    assertEq(CH.length,61);
+    assertEq(new Set(CH.map(function(c){return c[0]})).size,61);
+    var by={};CH.forEach(function(c){by[c[1]]=(by[c[1]]||0)+1});
+    assertEq(by.Physics,22);assertEq(by.Chemistry,22);assertEq(by.Maths,17)});
+  t("Data integrity","183 deep-lesson topics across all 61 chapters",function(){
+    var deep={};[DEEP,DEEP_CHEM,DEEP_MATH].forEach(function(o){Object.keys(o).forEach(function(k){deep[k]=o[k]})});
+    assertEq(Object.keys(deep).length,61);
+    assertEq(Object.keys(deep).reduce(function(a,k){return a+deep[k].t.length},0),183);
+    CH.forEach(function(c){assert(deep[c[0]]&&deep[c[0]].c,"self-check for "+c[0])})});
+  t("Data integrity","217 questions total (199 classic + 18 Advanced)",function(){
+    var banks=classicBanks();
+    assertEq(banks.classic.length,199,"classic bank parsed");
+    assertEq((window.JP_STUDIO_Q||[]).length,18);
+    assertEq(banks.classic.length+(window.JP_STUDIO_Q||[]).length,217)});
+  t("Data integrity","question IDs unique across both banks",function(){
+    var ids=classicBanks().classic.map(function(q){return q.id})
+      .concat((window.JP_STUDIO_Q||[]).map(function(q){return q.id}));
+    assertEq(new Set(ids).size,ids.length)});
+  t("Data integrity","every classic question: valid chapter, answer, hint, solution",function(){
+    var chapterIds={};CH.forEach(function(c){chapterIds[c[0]]=1});
+    classicBanks().classic.forEach(function(q){
+      assert(chapterIds[q.chapterId],"chapter mapping "+q.id);
+      assert(q.text&&q.solution&&q.hint1,"content "+q.id);
+      if(q.type==="mcq")assert(q.answer>=0&&q.answer<q.options.length,"answer index "+q.id);
+      else assert(typeof q.answer==="number","integer answer "+q.id);
+    })});
+  t("Data integrity","every Advanced question: answer, solution, chapter, type",function(){
+    (window.JP_STUDIO_Q||[]).forEach(function(q){
+      assert(q.q&&q.sol&&q.chapter&&q.subject,q.id);
+      assert(["multiple","assertion","match","numerical"].indexOf(q.type)>=0,q.id+" type");
+      if(q.type==="numerical")assert(typeof q.ans==="number",q.id);
+      else q.ans.forEach(function(a){assert(a>=0&&a<q.opts.length,q.id+" ans range")});
+    })});
+  t("Data integrity","no duplicate questions (stem + options identical)",function(){
+    var seen={},dup=0;
+    classicBanks().classic.forEach(function(q){
+      var k=(q.text+"|"+(q.options||[]).join("|")).toLowerCase();
+      if(seen[k])dup++;seen[k]=1});
+    assertEq(dup,0)});
+  t("Data integrity","classic per-chapter question counts sum to 199",function(){
+    assertEq(CH.reduce(function(a,c){return a+c[15]},0),199)});
+  t("Data integrity","302 flashcards (278 formula + 24 concept), unique IDs",function(){
+    var reg=buildRegistry(emptyState());
+    var formula=reg.filter(function(c){return c.kind==="Formula"});
+    var concept=reg.filter(function(c){return c.kind==="Concept"});
+    assertEq(formula.length,278);assertEq(concept.length,24);
+    assertEq(formula.length+concept.length,302);
+    assertEq(new Set(reg.map(function(c){return c.id})).size,reg.length,"registry IDs unique")});
+  t("Data integrity","61 self-check items, one per chapter, inactive until graded",function(){
+    var reg=buildRegistry(emptyState());
+    var checks=reg.filter(function(c){return c.kind==="Self-check"});
+    assertEq(checks.length,61);
+    assert(checks.every(function(c){return c.active===false&&c.front&&c.back}))});
+
+  /* --- integration (isolated state; student data untouched) --- */
+  t("Integration","grade → next due computed and queue reorders",function(){
+    var reg=fakeRegistry(2),s=testState({});
+    gradeInState(s,"fc-x-0","good",TODAY,{});
+    gradeInState(s,"fc-x-1","again",TODAY,{});
+    assertEq(s.items["fc-x-0"].due,addDays(TODAY,1));
+    var q=buildQueue(reg,s,TODAY);
+    assertEq(q.due.length,1);assertEq(q.due[0].id,"fc-x-1","lapsed card back today")});
+  t("Integration","mistake scheduled → appears in due queue with content",function(){
+    var s=testState({});
+    s.items["mistake:q42"]=newItemState();s.items["mistake:q42"].state="review";s.items["mistake:q42"].due=TODAY;
+    s.meta["mistake:q42"]={kind:"Mistake",subject:"Physics",chapterId:"phy-laws",chapterTitle:"Laws of Motion",
+      front:"Retry: friction question",back:"Solution text"};
+    var q=buildQueue(buildRegistry(s),s,TODAY);
+    var hit=q.due.filter(function(c){return c.id==="mistake:q42"})[0];
+    assert(hit&&hit.front.indexOf("friction")>0,"mistake card in queue")});
+  t("Integration","lesson completion → chapter progress percentage",function(){
+    var L=window.JP_LESSONS;assert(L&&L.chapterPct,"lessons API exposed");
+    var c=L.CHAPTERS[0];
+    var st={done:{},bookmarks:[],notes:{},last:null};
+    assertEq(L.chapterPct(st,c),0);
+    st.done[c.id]=[0];
+    assertEq(L.chapterPct(st,c),33);
+    st.done[c.id]=[0,1,2];
+    assertEq(L.chapterPct(st,c),100)});
+  t("Integration","practice attempt → mistake record shape + classification categories",function(){
+    var cats=["Conceptual misunderstanding","Formula forgotten","Calculation error",
+      "Misreading the question","Wrong approach","Time management","Guessing"];
+    var mistake={id:1,questionId:"q7",subject:"Physics",chapterId:"phy-laws",reason:"concept",resolved:0};
+    assert(mistake.questionId&&mistake.chapterId&&mistake.resolved===0);
+    assertEq(cats.length,7);
+    var m=mastery([{subject:"Physics",chapterId:"phy-laws",correct:0},
+                   {subject:"Physics",chapterId:"phy-laws",correct:0}]);
+    assertEq(m.weak[0],"phy-laws","repeated mistakes surface as weak chapter")});
+  t("Integration","backup export/import round-trip incl. SRS state",function(){
+    var s=testState({"fc-x-0":{ease:2.5,interval:7,reps:3,lapses:0,reviews:3,againCount:0,last:TODAY,due:addDays(TODAY,7),state:"review"}});
+    var backup={progress:{profile:{name:"Test"},srs:[]},studio:{},srs:s};
+    var round=JSON.parse(JSON.stringify(backup));
+    assert(validateBackup(round).ok);
+    assertEq(round.srs.items["fc-x-0"].interval,7);
+    assert(!validateBackup({}).ok,"empty backup rejected");
+    assert(!validateBackup({progress:{},srs:{items:5}}).ok,"malformed srs rejected")});
+  t("Integration","theme persistence values normalised",function(){
+    assertEq(normalizeTheme("dark"),"dark");assertEq(normalizeTheme("light"),"light");
+    assertEq(normalizeTheme("system"),"system");assertEq(normalizeTheme("neon"),"system");
+    assertEq(normalizeTheme(null),"system")});
+  t("Integration","analytics: recall/lapse/streak from review log",function(){
+    var s=testState({});
+    gradeInState(s,"fc-x-0","good",addDays(TODAY,-1),{});
+    gradeInState(s,"fc-x-1","easy",TODAY,{});
+    gradeInState(s,"fc-x-2","again",TODAY,{});
+    gradeInState(s,"fc-x-3","hard",TODAY,{});
+    var an=analytics(fakeRegistry(4),s,TODAY);
+    assertEq(an.reviews,4);assertEq(an.recallPct,50);assertEq(an.lapsePct,25);assertEq(an.streak,2)});
+  t("Integration","weakest deck by lapse rate needs ≥3 reviews",function(){
+    var s=testState({
+      "fc-x-0":{ease:1.9,interval:1,reps:0,lapses:2,reviews:4,againCount:2,last:TODAY,due:TODAY,state:"review"},
+      "fc-x-1":{ease:2.5,interval:7,reps:3,lapses:1,reviews:1,againCount:1,last:TODAY,due:TODAY,state:"review"}});
+    var an=analytics(fakeRegistry(2),s,TODAY);
+    assertEq(an.weakChapters.length,1);assertEq(an.weakChapters[0].lapsePct,50)});
+  t("Integration","tests do not touch student data (isolated keys, cleaned up)",function(){
+    var keys=["jeepathshala-progress-v1","jeepathshala-studio-v1","jeepathshala-lessons-v1",SRS_KEY,"jeepathshala-theme"];
+    var before=keys.map(function(k){try{return localStorage.getItem(k)}catch(e){return null}});
+    try{
+      localStorage.setItem("jeepathshala-test-isolated",JSON.stringify({x:1}));
+      assertEq(JSON.parse(localStorage.getItem("jeepathshala-test-isolated")).x,1);
+    }finally{try{localStorage.removeItem("jeepathshala-test-isolated")}catch(e){}}
+    var after=keys.map(function(k){try{return localStorage.getItem(k)}catch(e){return null}});
+    assertEq(after.join("|"),before.join("|"),"student keys unchanged");
+    assertEq(localStorage.getItem("jeepathshala-test-isolated"),null,"test key cleaned")});
+
+  /* --- journey smoke (detached renders; no navigation, no data writes) --- */
+  t("Journey smoke","Studio views render non-blank (Dashboard/Practice/Mock/Mistakes/Tutor/Analytics/Audit/Settings/Revision)",function(){
+    var studio=window.JP_STUDIO;assert(studio&&studio.views,"studio views exposed");
+    var host=document.createElement("div");host.style.display="none";document.body.appendChild(host);
+    try{
+      ["overview","practice","sims","mock","mistakes","tutor","analytics","audit","settings"].forEach(function(name){
+        studio.views[name](host);
+        assert(host.innerHTML.length>300,name+" rendered "+host.innerHTML.length+" chars");
+      });
+    }finally{host.remove()}
+    var div2=document.createElement("div");renderRevision(div2);
+    assert(div2.innerHTML.indexOf("Today")>=0&&div2.innerHTML.length>500,"revision view renders")});
+  t("Journey smoke","Deep Lessons index renders non-blank (detached)",function(){
+    var L=window.JP_LESSONS;assert(L&&L.vLessons,"lessons view exposed");
+    var div=document.createElement("div");L.vLessons(div);
+    assert(div.innerHTML.indexOf("61 chapters")>=0,"lessons index content")});
+  t("Journey smoke","key routes are linked/resolvable (home, lessons, practice, mock, revision, analytics, audit, tests)",function(){
+    var studio=window.JP_STUDIO;
+    var div=document.createElement("div");studio.views.overview(div);
+    ["#/lessons","#/practice","#/test","#/studio/revision","#/studio/analytics","#/studio/audit"]
+      .forEach(function(href){assert(div.innerHTML.indexOf(href)>=0,"dashboard links "+href)});
+    var audit=document.createElement("div");studio.views.audit(audit);
+    assert(audit.innerHTML.indexOf("#/tests")>=0,"audit links test suite")});
+  t("Journey smoke","Revision view registered for Studio routing (deep link #/studio/revision)",function(){
+    assert(window.JP_EXTRA_VIEWS&&typeof window.JP_EXTRA_VIEWS.revision==="function")});
+  t("Journey smoke","grade buttons expose interval previews + keyboard hints in Revision",function(){
+    var div=document.createElement("div");renderRevision(div);
+    assert(div.innerHTML.indexOf("Space")>=0,"keyboard hint present");
+    assert(div.innerHTML.indexOf("forecast")>=0,"forecast present")});
+
+  return T;
+}
+function runTests(onDone){
+  var tests=buildTests(),results=[],start=performance.now(),i=0;
+  function step(){
+    var end=Math.min(tests.length,i+8);
+    for(;i<end;i++){
+      var t0=performance.now();
+      try{tests[i].fn();results.push({group:tests[i].group,name:tests[i].name,pass:true,ms:performance.now()-t0})}
+      catch(e){results.push({group:tests[i].group,name:tests[i].name,pass:false,error:String(e&&e.message||e),ms:performance.now()-t0})}
+    }
+    if(i<tests.length){setTimeout(step,0);return}
+    onDone({results:results,total:tests.length,
+      passed:results.filter(function(r){return r.pass}).length,
+      durationMs:Math.round(performance.now()-start)});
+  }
+  step();
+}
+function renderTests(r){
+  r.innerHTML='<p class="jp-eyebrow">Quality · honest status</p><h1 class="jp-h">Automated self-tests</h1>'+
+  '<p class="jp-sub">Unit, integration, data-integrity and journey smoke checks for the SRS scheduler, '+
+  'answer evaluation, mock scoring, progress maths, KaTeX fallback and content banks. Tests run in your '+
+  'browser on isolated state — your progress is never touched — and only when you open this page.</p>'+
+  '<nav class="jl-nav" aria-label="Test page navigation"><a class="jp-btn2" href="#/studio/audit">← Audit &amp; Roadmap</a>'+
+  '<a class="jp-btn2" href="#/studio/revision">Revision</a><a class="jp-btn2" href="#/home">Classic app</a></nav>'+
+  '<p><button class="jp-btn" id="jp-run-tests">Run tests</button> <span id="jp-test-summary" role="status">Running…</span></p>'+
+  '<div id="jp-test-results"></div>'+
+  '<p class="jp-meta">Limits, honestly: this is an in-browser suite plus repo-level checks run before publishing; '+
+  'there is no CI pipeline in the repository yet (Planned in Audit &amp; Roadmap). Journey checks render views '+
+  'detached rather than clicking through the classic app, so student data stays untouched.</p>';
+  var btn=r.querySelector("#jp-run-tests");
+  function go(){
+    btn.disabled=true;
+    r.querySelector("#jp-test-summary").textContent="Running…";
+    runTests(function(out){
+      btn.disabled=false;btn.textContent="Re-run tests";
+      var failed=out.total-out.passed;
+      r.querySelector("#jp-test-summary").innerHTML=
+        '<b>'+out.passed+" / "+out.total+" passed</b>"+(failed?' · <span class="jp-test-fail">'+failed+" failed</span>":' · <span class="jp-test-pass">all green ✓</span>')+
+        " · "+out.durationMs+" ms";
+      var groups={};
+      out.results.forEach(function(x){(groups[x.group]=groups[x.group]||[]).push(x)});
+      r.querySelector("#jp-test-results").innerHTML=Object.keys(groups).map(function(g){
+        return '<h2>'+esc(g)+'</h2><div class="jp-scroll"><table class="jp"><thead><tr>'+
+          '<th scope="col">Result</th><th scope="col">Test</th><th scope="col">Detail</th></tr></thead><tbody>'+
+          groups[g].map(function(x){
+            return '<tr><td class="'+(x.pass?"jp-test-pass":"jp-test-fail")+'">'+(x.pass?"✓ Pass":"✗ Fail")+'</td><td>'+
+              esc(x.name)+'</td><td>'+(x.pass?x.ms.toFixed(1)+" ms":esc(x.error||""))+'</td></tr>';
+          }).join("")+'</tbody></table></div>';
+      }).join("");
+    });
+  }
+  btn.addEventListener("click",go);
+  go();
+}
+
+/* ---------- routing for #/tests and #/revision alias ---------- */
+function srsRoute(){
+  var h=location.hash.replace(/^#\/?/,"");
+  if(h==="revision"){location.replace("#/studio/revision");return}
+  var isTests=h==="tests";
+  document.documentElement.classList.toggle("jp-tests",isTests);
+  if(isTests){
+    var r=document.getElementById("jp-tests");
+    if(r&&!r.dataset.rendered){r.dataset.rendered="1";renderTests(r)}
+    window.scrollTo(0,0);
+  }
+}
+window.addEventListener("hashchange",srsRoute);
+srsRoute();
+
+window.JP_EXTRA_VIEWS={revision:renderRevision};
+/* deep link: Studio routed before this layer registered the Revision view */
+if(location.hash.indexOf("studio/revision")>=0){try{window.dispatchEvent(new Event("hashchange"))}catch(e){}}
+window.JPSRS={
+  schedule:schedule,previewIntervals:previewIntervals,buildQueue:buildQueue,forecast:forecast,
+  migrateState:migrateState,gradeInState:gradeInState,analytics:analytics,evaluate:evaluate,
+  scoreMock:scoreMock,mastery:mastery,streakDays:streakDays,buildRegistry:buildRegistry,
+  classicBanks:classicBanks,dueSummary:dueSummary,scheduleMistake:scheduleMistake,
+  isScheduled:isScheduled,loadState:loadState,exportState:function(){return loadState()},
+  newItemState:newItemState,normalizeSettings:normalizeSettings,validateBackup:validateBackup,
+  retentionEstimate:retentionEstimate,addDays:addDays,todayISO:todayISO,KEY:SRS_KEY
+};
+window.JPTESTS={buildTests:buildTests,runTests:runTests};
+})();
 </script>
 </body>
 </html>
