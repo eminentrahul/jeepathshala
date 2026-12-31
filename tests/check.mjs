@@ -17,7 +17,7 @@ check('service worker registered', html.includes('serviceWorker'));
 check('KaTeX pinned CDN present', /katex@0\.16\.11/.test(html));
 check('KaTeX fallback present', /fallback/i.test(html));
 check('259 questions copy', html.includes('259'));
-check('24 simulations copy', html.includes('24'));
+check('28 simulations copy', html.includes('28'));
 check('Deep Lessons route', html.includes('#/lessons') || html.includes('/lessons'));
 check('Adaptive SRS key jeepathshala-srs-v2', html.includes('jeepathshala-srs-v2'));
 check('Tests route #/tests', html.includes('#/tests') || html.includes('/tests'));
