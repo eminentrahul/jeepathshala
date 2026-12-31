@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#2563EB" />
+<script>try{var _a=JSON.parse(localStorage.getItem("jeepathshala-a11y-v1")||"{}");if(_a.largeText)document.documentElement.classList.add("jp-large-text");if(_a.contrast)document.documentElement.classList.add("jp-contrast");if(_a.reduceMotion)document.documentElement.classList.add("jp-reduce-motion")}catch(e){}</script>
 <link rel="manifest" href="manifest.json" />
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
@@ -50,10 +51,10 @@ Error generating stack: `+l.message+`
 </script>
 <style>
 /* ===== Premium Academic Minimalism tokens (transformation layer) ===== */
-:root{--bg:#F8FAFC;--surface:#FFFFFF;--surface2:#EEF2F7;--text:#101828;--dim:#475467;--border:#D0D5DD;--accent:#2563EB;--on-accent:#fff;--accent2:#7C3AED;--good:#067647;--bad:#B42318;--radius:12px;--jp-success:#10B981;--jp-warning:#B54708;--jp-error:#EF4444;--jp-phy:#2563EB;--jp-chem:#0E9384;--jp-math:#7C3AED;--jp-shadow:0 1px 2px rgba(16,24,40,.06);--jp-motion:180ms cubic-bezier(.2,.8,.2,1)}
-@media (prefers-color-scheme:dark){:root{--bg:#101828;--surface:#1D2939;--surface2:#263449;--text:#F2F4F7;--dim:#C4CDD9;--border:#344054;--accent:#84ADFF;--on-accent:#0B1526;--good:#32D583;--bad:#F97066}}
-:root[data-theme=light]{--bg:#F8FAFC;--surface:#fff;--surface2:#EEF2F7;--text:#101828;--dim:#475467;--border:#D0D5DD;--accent:#2563EB;--on-accent:#fff;--good:#067647;--bad:#B42318}
-:root[data-theme=dark]{--bg:#101828;--surface:#1D2939;--surface2:#263449;--text:#F2F4F7;--dim:#C4CDD9;--border:#344054;--accent:#84ADFF;--on-accent:#0B1526;--good:#32D583;--bad:#F97066}
+:root{--bg:#F8FAFC;--surface:#FFFFFF;--surface2:#EEF2F7;--text:#101828;--dim:#475467;--border:#D0D5DD;--accent:#2563EB;--on-accent:#fff;--accent2:#7C3AED;--good:#067647;--bad:#B42318;--border-strong:#667085;--radius:12px;--jp-success:#067647;--jp-warning:#B54708;--jp-error:#B42318;--jp-phy:#2563EB;--jp-chem:#0B7268;--jp-math:#7C3AED;--jp-shadow:0 1px 2px rgba(16,24,40,.06);--jp-motion:180ms cubic-bezier(.2,.8,.2,1)}
+@media (prefers-color-scheme:dark){:root{--bg:#101828;--surface:#1D2939;--surface2:#263449;--text:#F2F4F7;--dim:#C4CDD9;--border:#344054;--border-strong:#98A2B3;--accent:#84ADFF;--on-accent:#0B1526;--good:#32D583;--bad:#F97066;--jp-success:#32D583;--jp-warning:#F79009;--jp-error:#F97066;--jp-phy:#84ADFF;--jp-chem:#2DD4BF;--jp-math:#C4B5FD}}
+:root[data-theme=light]{--bg:#F8FAFC;--surface:#fff;--surface2:#EEF2F7;--text:#101828;--dim:#475467;--border:#D0D5DD;--border-strong:#667085;--accent:#2563EB;--on-accent:#fff;--good:#067647;--bad:#B42318;--jp-success:#067647;--jp-warning:#B54708;--jp-error:#B42318;--jp-phy:#2563EB;--jp-chem:#0B7268;--jp-math:#7C3AED}
+:root[data-theme=dark]{--bg:#101828;--surface:#1D2939;--surface2:#263449;--text:#F2F4F7;--dim:#C4CDD9;--border:#344054;--border-strong:#98A2B3;--accent:#84ADFF;--on-accent:#0B1526;--good:#32D583;--bad:#F97066;--jp-success:#32D583;--jp-warning:#F79009;--jp-error:#F97066;--jp-phy:#84ADFF;--jp-chem:#2DD4BF;--jp-math:#C4B5FD}
 body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important;background:var(--bg);color:var(--text);line-height:1.55}
 .card{box-shadow:var(--jp-shadow)}
 button,a,input,select,textarea{min-height:44px}
@@ -72,14 +73,14 @@ html.jp-studio #jp-launch{display:none}
 .jp-sub{color:var(--dim);max-width:72ch}
 .jp-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
 .jp-tab{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:.5rem .95rem;font-weight:600;cursor:pointer}
-.jp-tab[aria-selected=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.jp-tab[aria-selected=true],.jp-tab[aria-current=page]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .jp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}
 .jp-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--jp-shadow)}
-.jp-card h3{margin:.2rem 0 .5rem;font-size:17px}.jp-card p{color:var(--dim);font-size:14px}
+.jp-card h3,.jp-card h2{margin:.2rem 0 .5rem;font-size:17px}.jp-card p{color:var(--dim);font-size:14px}
 .jp-btn{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent);border-radius:10px;padding:.55rem 1rem;font-weight:700;cursor:pointer;text-decoration:none}
 .jp-btn2{display:inline-flex;align-items:center;gap:6px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:.55rem 1rem;font-weight:600;cursor:pointer;text-decoration:none}
 .jp-tag{display:inline-block;font-size:11px;font-weight:700;border:1px solid var(--border);border-radius:999px;padding:2px 8px;margin:2px 4px 2px 0;color:var(--dim)}
-.jp-math{font-family:"Source Serif 4",Georgia,serif;font-style:italic;background:var(--surface2);border-radius:8px;padding:2px 8px;white-space:nowrap}
+.jp-math{font-family:"Source Serif 4",Georgia,serif;font-style:italic;background:var(--surface2);border-radius:8px;padding:2px 8px;overflow-wrap:anywhere}
 .jp-opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:.7rem .9rem;margin:.45rem 0;cursor:pointer;font-size:15px}
 .jp-opt[aria-pressed=true]{border-color:var(--accent);background:var(--surface2)}
 .jp-ok{border-left:4px solid var(--jp-success);padding:10px 14px;background:var(--surface2);border-radius:8px}
@@ -187,7 +188,7 @@ function route(){var h=location.hash.replace(/^#\/?/,"");if(h.indexOf("studio")=
 window.addEventListener("hashchange",route);
 
 function tabs(){var t=[["overview","Dashboard"],["revision","Revision"],["practice","Advanced Practice"],["sims","Simulations+"],["mock","Advanced Mock"],["mistakes","Mistake Lab"],["tutor","AI Tutor · Demo"],["analytics","Analytics+"],["audit","Audit & Roadmap"],["settings","Profile & Settings"]];
-return '<nav class="jp-tabs" role="tablist" aria-label="Studio sections">'+t.map(function(x){return '<button class="jp-tab" role="tab" aria-selected="'+(tab===x[0])+'" data-tab="'+x[0]+'">'+x[1]+'</button>'}).join("")+'<a class="jp-btn2" href="#/lessons">Deep Lessons</a><a class="jp-btn2" href="#/home">← Classic app</a></nav>'}
+return '<nav class="jp-tabs" aria-label="Studio sections">'+t.map(function(x){return '<button class="jp-tab" '+(tab===x[0]?'aria-current="page" ':'')+'data-tab="'+x[0]+'">'+x[1]+'</button>'}).join("")+'<a class="jp-btn2" href="#/lessons">Deep Lessons</a><a class="jp-btn2" href="#/home">← Classic app</a></nav>'}
 function head(eyebrow,title,sub){return '<p class="jp-eyebrow">'+eyebrow+'</p><h1 class="jp-h">'+title+'</h1><p class="jp-sub">'+sub+'</p>'+tabs()}
 function bindTabs(r){r.querySelectorAll("[data-tab]").forEach(function(b){b.addEventListener("click",function(){location.hash="#/studio/"+b.dataset.tab})})}
 function stats(){var p=prog(),a=p.attempts||[],c=a.filter(function(x){return x.correct===1}).length;
@@ -204,12 +205,12 @@ var cd=pr.examDate?Math.ceil((new Date(pr.examDate)-Date.now())/864e5):null;
 var srsSum=window.JPSRS?window.JPSRS.dueSummary():{due:0,overdue:0,fresh:0,overflow:0};var due=srsSum.due;
 r.innerHTML=head("Learn smarter · Practise deeper · Crack JEE","Dashboard","Your personalised command centre. The classic modules remain one tap away — Learn, Practice, Mock Tests, Revision, Analytics and Profile — now joined by Advanced-pattern practice, expanded simulations, a mistake lab, a clearly-labelled tutor demo and a full audit report.")
 +'<div class="jp-grid">'
-+'<section class="jp-card"><h3>'+(pr.name?"Namaste, "+esc(pr.name):"Namaste, future IITian")+'</h3><p>Target: JEE '+(pr.targetYear||"")+(cd!==null?" · <b>"+cd+" days</b> to your exam date":" · set your exam date in Mission Control for a countdown")+'</p><p>Daily target: <b>'+(pr.dailyHours||6)+' h</b> · studied today: <b>'+s.studyToday+' min</b> · remaining ≈ <b>'+Math.max(0,(pr.dailyHours||6)*60-s.studyToday)+' min</b></p>'+(g.gamificationOff?"":"<p>XP: <b>"+(pr.xp||0)+"</b> · Streak: <b>"+(pr.streak||0)+" days</b></p>")+'</section>'
-+'<section class="jp-card"><h3>Continue learning</h3><p>'+(function(){try{var L=JSON.parse(localStorage.getItem("jeepathshala-lessons-v1")||"{}");if(L.last&&L.last.id)return "Deep lesson in progress: <b>"+esc(L.last.title||L.last.id)+"</b> — resume exactly where you stopped."}catch(e){}return pr.lastChapterId?"Last chapter: <b>"+esc(pr.lastChapterId)+"</b> — resume exactly where you stopped.":"No chapter started yet. Open Deep Lessons and pick your first chapter — Class 11 Mechanics or Mole Concept are gentle starts."})()+'</p><a class="jp-btn" href="'+(function(){try{var L=JSON.parse(localStorage.getItem("jeepathshala-lessons-v1")||"{}");if(L.last&&L.last.id)return "#/lesson/"+encodeURIComponent(L.last.id)+(L.last.topic?"/"+encodeURIComponent(L.last.topic):"")}catch(e){}return "#/learn"+(pr.lastChapterId?"/"+encodeURIComponent(pr.lastChapterId):"")})()+'">Resume lesson</a> <a class="jp-btn2" href="#/lessons">Deep Lessons</a> <a class="jp-btn2" href="#/syllabus">Syllabus Map</a></section>'
-+'<section class="jp-card"><h3>Am I improving?</h3><p>'+(s.a.length?"<b>"+s.a.length+"</b> questions attempted · accuracy <b>"+s.acc+"%</b> · this week <b>"+s.week.length+"</b> attempts.":"No attempts yet — your accuracy, speed and weak topics will appear here from real evidence, never invented numbers.")+'</p><a class="jp-btn2" href="#/studio/analytics">See Analytics+</a></section>'
-+'<section class="jp-card"><h3>Weak topics — act now</h3>'+(s.weak.length?s.weak.map(function(k){var v=s.byCh[k];return '<p><b>'+esc(k)+'</b> — '+v.c+"/"+v.t+' correct ('+Math.round(v.c/v.t*100)+'%) <a href="#/learn/'+encodeURIComponent(k)+'">Revise</a> · <a href="#/practice">Practise</a></p>'}).join(""):"<p>Attempt at least 2 questions in a chapter and evidence-based weak topics will be listed here.</p>")+'</section>'
-+'<section class="jp-card"><h3>Upcoming</h3><p>Revision due today: <b>'+due+'</b> cards'+(srsSum.overdue?' (<b>'+srsSum.overdue+'</b> overdue)':"")+' · <b>'+srsSum.fresh+'</b> new cards ready'+(srsSum.overflow?' · <b>'+srsSum.overflow+'</b> smoothed to later days':"")+' · Open mistakes: <b>'+(s.p.mistakes||[]).filter(function(m){return !m.resolved}).length+'</b> · Planned tasks: <b>'+(s.p.tasks||[]).length+'</b></p><a class="jp-btn" href="#/studio/revision">Start Revision</a> <a class="jp-btn2" href="#/planner">Planner</a></section>'
-+'<section class="jp-card"><h3>Subject mastery</h3>'+["Physics","Chemistry","Maths"].map(function(sub){var v=s.bySub[sub];var pct=v&&v.t?Math.round(v.c/v.t*100):0;return '<p><b>'+sub+'</b> '+(v?v.c+"/"+v.t+" correct":"no attempts yet")+'</p><div class="jp-bar" role="img" aria-label="'+sub+' accuracy '+pct+' percent"><i style="width:'+pct+'%"></i></div>'}).join("")+'<p>Syllabus completion ≠ mastery: mastery here is demonstrated accuracy from your attempts.</p></section>'
++'<section class="jp-card"><h2>'+(pr.name?"Namaste, "+esc(pr.name):"Namaste, future IITian")+'</h2><p>Target: JEE '+(pr.targetYear||"")+(cd!==null?" · <b>"+cd+" days</b> to your exam date":" · set your exam date in Mission Control for a countdown")+'</p><p>Daily target: <b>'+(pr.dailyHours||6)+' h</b> · studied today: <b>'+s.studyToday+' min</b> · remaining ≈ <b>'+Math.max(0,(pr.dailyHours||6)*60-s.studyToday)+' min</b></p>'+(g.gamificationOff?"":"<p>XP: <b>"+(pr.xp||0)+"</b> · Streak: <b>"+(pr.streak||0)+" days</b></p>")+'</section>'
++'<section class="jp-card"><h2>Continue learning</h2><p>'+(function(){try{var L=JSON.parse(localStorage.getItem("jeepathshala-lessons-v1")||"{}");if(L.last&&L.last.id)return "Deep lesson in progress: <b>"+esc(L.last.title||L.last.id)+"</b> — resume exactly where you stopped."}catch(e){}return pr.lastChapterId?"Last chapter: <b>"+esc(pr.lastChapterId)+"</b> — resume exactly where you stopped.":"No chapter started yet. Open Deep Lessons and pick your first chapter — Class 11 Mechanics or Mole Concept are gentle starts."})()+'</p><a class="jp-btn" href="'+(function(){try{var L=JSON.parse(localStorage.getItem("jeepathshala-lessons-v1")||"{}");if(L.last&&L.last.id)return "#/lesson/"+encodeURIComponent(L.last.id)+(L.last.topic?"/"+encodeURIComponent(L.last.topic):"")}catch(e){}return "#/learn"+(pr.lastChapterId?"/"+encodeURIComponent(pr.lastChapterId):"")})()+'">Resume lesson</a> <a class="jp-btn2" href="#/lessons">Deep Lessons</a> <a class="jp-btn2" href="#/syllabus">Syllabus Map</a></section>'
++'<section class="jp-card"><h2>Am I improving?</h2><p>'+(s.a.length?"<b>"+s.a.length+"</b> questions attempted · accuracy <b>"+s.acc+"%</b> · this week <b>"+s.week.length+"</b> attempts.":"No attempts yet — your accuracy, speed and weak topics will appear here from real evidence, never invented numbers.")+'</p><a class="jp-btn2" href="#/studio/analytics">See Analytics+</a></section>'
++'<section class="jp-card"><h2>Weak topics — act now</h2>'+(s.weak.length?s.weak.map(function(k){var v=s.byCh[k];return '<p><b>'+esc(k)+'</b> — '+v.c+"/"+v.t+' correct ('+Math.round(v.c/v.t*100)+'%) <a href="#/learn/'+encodeURIComponent(k)+'">Revise</a> · <a href="#/practice">Practise</a></p>'}).join(""):"<p>Attempt at least 2 questions in a chapter and evidence-based weak topics will be listed here.</p>")+'</section>'
++'<section class="jp-card"><h2>Upcoming</h2><p>Revision due today: <b>'+due+'</b> cards'+(srsSum.overdue?' (<b>'+srsSum.overdue+'</b> overdue)':"")+' · <b>'+srsSum.fresh+'</b> new cards ready'+(srsSum.overflow?' · <b>'+srsSum.overflow+'</b> smoothed to later days':"")+' · Open mistakes: <b>'+(s.p.mistakes||[]).filter(function(m){return !m.resolved}).length+'</b> · Planned tasks: <b>'+(s.p.tasks||[]).length+'</b></p><a class="jp-btn" href="#/studio/revision">Start Revision</a> <a class="jp-btn2" href="#/planner">Planner</a></section>'
++'<section class="jp-card"><h2>Subject mastery</h2>'+["Physics","Chemistry","Maths"].map(function(sub){var v=s.bySub[sub];var pct=v&&v.t?Math.round(v.c/v.t*100):0;return '<p><b>'+sub+'</b> '+(v?v.c+"/"+v.t+" correct":"no attempts yet")+'</p><div class="jp-bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="'+sub+' accuracy"><i style="width:'+pct+'%"></i></div>'}).join("")+'<p>Syllabus completion ≠ mastery: mastery here is demonstrated accuracy from your attempts.</p></section>'
 +'</div><h2>Everything, organised</h2><div class="jp-grid">'
 +[["Deep Lessons","#/lessons","All 61 chapters deepened: objectives, concept topics, derivations, worked examples, KaTeX formula summary, traps, Hinglish, self-check, notes and bookmarks."],
 ["Practice","#/practice","199 original questions with hint ladder, bookmarks and automatic Mistake Notebook."],
@@ -221,7 +222,7 @@ r.innerHTML=head("Learn smarter · Practise deeper · Crack JEE","Dashboard","Yo
 ["Planner","#/planner","Target-date plan, weekly timetable, backlog recovery."],
 ["AI Tutor · Demo","#/studio/tutor","Offline demonstration tutor — clearly labelled, no fake AI claims."],
 ["Audit & Roadmap","#/studio/audit","Honest product, technical, feature and quality reports."]]
-.map(function(x){return '<section class="jp-card"><h3>'+x[0]+'</h3><p>'+x[2]+'</p><a class="jp-btn2" href="'+x[1]+'">Open '+x[0]+'</a></section>'}).join("")+'</div>'}
+.map(function(x){return '<section class="jp-card"><h2>'+x[0]+'</h2><p>'+x[2]+'</p><a class="jp-btn2" href="'+x[1]+'">Open '+x[0]+'</a></section>'}).join("")+'</div>'}
 function evalQ(q,answer){
 if(window.JPSRS&&window.JPSRS.evaluate)return window.JPSRS.evaluate(q,answer);
 if(answer===undefined||answer===""||(Array.isArray(answer)&&!answer.length))return{attempted:false,correct:false,score:0};
@@ -250,7 +251,7 @@ if(res!==undefined){var ok=res===true||(res&&res.correct),partial=res&&res.parti
 fb='<div class="'+(ok?"jp-ok":partial?"jp-card":"jp-no")+'" role="status"><b>'+(ok?"✓ Correct (+"+score+")":partial?"◐ Partially correct (+"+score+" of +"+q.marks+" — Advanced partial marking: +1 per correct option, none wrong)":"✗ Not yet ("+(score>0?"+":"")+score+")")+'</b><p>'+esc(q.sol)+'</p><p>Common trap: '+esc(q.trap||"rushing the sign/units — re-read what is asked before finalising.")+'</p>'+(ok?"":'<p>Added to your <a href="#/studio/revision">Revision queue</a> as a mistake-retry card.</p>')+'</div>'}
 return '<article class="jp-card" style="margin:12px 0"><span class="jp-tag">'+q.subject+'</span><span class="jp-tag">'+esc(q.chapter)+'</span>'+(q.topic?'<span class="jp-tag">'+esc(q.topic)+'</span>':"")+'<span class="jp-tag">'+q.type+'</span><span class="jp-tag">'+q.diff+'</span><span class="jp-tag">+'+q.marks+' / '+q.neg+'</span><span class="jp-tag">~'+q.time+' min</span><span class="jp-tag">'+esc(q.source||"Original")+' · '+(q.review||"reviewed")+'</span>'
 +(q.passage?'<div class="jp-card" style="margin:10px 0;background:var(--surface2)"><p>'+esc(q.passage)+'</p></div>':"")
-+'<h3>Q'+(i+1)+'. '+esc(q.q)+'</h3>'+opts
++'<h2>Q'+(i+1)+'. '+esc(q.q)+'</h2>'+opts
 +'<p><button class="jp-btn" data-check="'+q.id+'">Check answer</button> <button class="jp-btn2" data-hint="'+q.id+'">Hint</button> <button class="jp-btn2" data-bm="'+q.id+'" aria-pressed="'+bm+'">'+(bm?"★ Bookmarked":"☆ Bookmark")+'</button>'
 +(q.chapterId?' <a class="jp-btn2" href="#/lesson/'+q.chapterId+'">Deep Lesson</a>':"")+'</p><p id="hint-'+q.id+'" hidden>💡 '+esc(q.hint)+'</p>'+fb+'</article>'}
 function vPractice(r){
@@ -268,7 +269,7 @@ r.innerHTML=head("Reusable question engine","Advanced Practice","60 original Adv
 +selBox("jp-f-diff","Difficulty",[["all","All difficulties"],["Main","Main"],["Advanced","Advanced"],["Advanced+","Advanced+"]],f.diff)
 +selBox("jp-f-chapter","Chapter",[["all","All chapters"]].concat(chapters.map(function(c){return[c,c]})),f.chapter)
 +'</div><p role="status">Showing <b>'+list.length+'</b> of '+Q.length+' Advanced questions.</p>'
-+(list.length?list.map(qCard).join(""):'<div class="jp-card"><h3>No questions match these filters</h3><p>Try widening subject, type, difficulty or chapter.</p></div>');
++(list.length?list.map(qCard).join(""):'<div class="jp-card"><h2>No questions match these filters</h2><p>Try widening subject, type, difficulty or chapter.</p></div>');
 [["jp-f-subject","subject"],["jp-f-type","type"],["jp-f-diff","diff"],["jp-f-chapter","chapter"]].forEach(function(pair){
 var el=$("#"+pair[0]);if(el)el.addEventListener("change",function(){var st=jp2();st.f2=practiceFilters();st.f2[pair[1]]=el.value;save2(st);render()})});
 r.querySelectorAll("[data-o]").forEach(function(b){b.addEventListener("click",function(){var q=Q.filter(function(x){return x.id===b.dataset.q})[0];var cur=sel[q.id]||[];var j=+b.dataset.o;
@@ -432,7 +433,7 @@ html:function(){return simSelect("mo-mol","Molecule",[["ch4","CH₄ — methane"
 
 ];
 var CLASSIC_SIMS=6;
-function simCard(s){return '<section class="jp-card jp-sim" id="sim-'+s.id+'"><span class="jp-tag">'+s.subject+'</span><span class="jp-tag">'+esc(s.chapter)+'</span><h3>'+s.title+'</h3><p><b>Objective:</b> '+s.objective+'</p><p>'+esc(s.instructions)+'</p><canvas id="cv-'+s.id+'" width="640" height="300" role="img" aria-label="'+esc(s.title)+' simulation canvas"></canvas>'+s.html()+'<p class="jp-readout" data-jp-noenhance id="ro-'+s.id+'" role="status" aria-live="polite"></p><p>'+s.explain+'</p><p><button class="jp-btn2" data-reset="'+s.id+'">Reset</button> <a class="jp-btn2" href="#/lesson/'+s.chapterId+'">Deep Lesson</a> <a class="jp-btn2" href="#/studio/practice/'+s.chapterId+'">Related questions</a></p></section>'}
+function simCard(s){return '<section class="jp-card jp-sim" id="sim-'+s.id+'"><span class="jp-tag">'+s.subject+'</span><span class="jp-tag">'+esc(s.chapter)+'</span><h2>'+s.title+'</h2><p><b>Objective:</b> '+s.objective+'</p><p>'+esc(s.instructions)+'</p><canvas id="cv-'+s.id+'" width="640" height="300" role="img" aria-label="'+esc(s.title)+' simulation canvas"></canvas>'+s.html()+'<p class="jp-readout" data-jp-noenhance id="ro-'+s.id+'" role="status" aria-live="polite"></p><p>'+s.explain+'</p><p><button class="jp-btn2" data-reset="'+s.id+'">Reset</button> <a class="jp-btn2" href="#/lesson/'+s.chapterId+'">Deep Lesson</a> <a class="jp-btn2" href="#/studio/practice/'+s.chapterId+'">Related questions</a></p></section>'}
 var simFilter={subject:"all",q:""};
 function vSims(r){
 var focusId="";
@@ -447,7 +448,7 @@ var q=simFilter.q.trim().toLowerCase();
 var list=SIMS.filter(function(s){return (simFilter.subject==="all"||s.subject===simFilter.subject)
 &&(!q||(s.title+" "+s.subject+" "+s.chapter+" "+s.objective+" "+(s.keywords||"")).toLowerCase().indexOf(q)>=0)});
 $("#jp-sim-count").innerHTML="Showing <b>"+list.length+"</b> of "+SIMS.length+" Simulations+ labs ("+(SIMS.length+CLASSIC_SIMS)+" with Visual Lab).";
-return list.length?list.map(simCard).join(""):'<div class="jp-card"><h3>No simulation matches</h3><p>Try another subject or search word.</p></div>'}
+return list.length?list.map(simCard).join(""):'<div class="jp-card"><h2>No simulation matches</h2><p>Try another subject or search word.</p></div>'}
 function bindList(){
 stopSimTimers();
 var listEl=$("#jp-sim-list");listEl.innerHTML=listHTML();
@@ -462,14 +463,14 @@ $("#jp-sim-subject").addEventListener("change",function(e){simFilter.subject=e.t
 $("#jp-sim-search").addEventListener("input",function(e){simFilter.q=e.target.value;bindList()});
 bindList();
 if(focusId){var el=document.getElementById("sim-"+focusId);
-if(el){el.classList.add("jp-sim-target");var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(el){el.classList.add("jp-sim-target");var reduce=document.documentElement.classList.contains("jp-reduce-motion")||(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 setTimeout(function(){el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})},60)}}}
 function simCtx(id){var c=document.getElementById("cv-"+id);return c?c.getContext("2d"):null}
 function simColors(){var cs=getComputedStyle(document.documentElement);
-return{accent:cs.getPropertyValue("--accent")||"#2563EB",text:cs.getPropertyValue("--text")||"#101828",dim:cs.getPropertyValue("--dim")||"#475467",good:"#10B981",warn:"#F59E0B",bad:"#EF4444",chem:"#0E9384",math:"#7C3AED"}}
+var v=function(n,f){var x=cs.getPropertyValue(n);return x&&x.trim()?x.trim():f};return{accent:v("--accent","#2563EB"),text:v("--text","#101828"),dim:v("--dim","#475467"),good:v("--good","#067647"),warn:v("--jp-warning","#B54708"),bad:v("--bad","#B42318"),chem:v("--jp-chem","#0B7268"),math:v("--jp-math","#7C3AED")}}
 function simVal(id){var el=document.getElementById(id);return el?parseFloat(el.value):0}
 function simOut(id,text){var el=document.getElementById(id+"-o");if(el)el.textContent=text}
-function simReadout(id,text){var el=document.getElementById("ro-"+id);if(el)el.textContent=text}
+function simReadout(id,text){var el=document.getElementById("ro-"+id);if(el)el.textContent=text;var cv=document.getElementById("cv-"+id);if(cv){var card=document.getElementById("sim-"+id);var h=card?card.querySelector("h2,h3"):null;cv.setAttribute("aria-label",(h?h.textContent+" simulation. ":"Simulation. ")+text)}}
 function simArrow(g,x1,y1,x2,y2,color,width){g.strokeStyle=color;g.fillStyle=color;g.lineWidth=width||3;
 g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();
 var a=Math.atan2(y2-y1,x2-x1);g.beginPath();g.moveTo(x2,y2);
@@ -515,7 +516,7 @@ function drawStanding(){
   g.strokeStyle=C.dim;g.lineWidth=1.5;g.setLineDash([5,5]);
   g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y0);g.stroke();
   [1,-1].forEach(function(sgn){
-    g.strokeStyle="#94A3B8";g.lineWidth=2;g.beginPath();
+    g.strokeStyle=C.dim;g.lineWidth=2;g.beginPath();
     for(var px=0;px<=480;px+=4){var fr=px/480,yy=y0-sgn*A*Math.abs(shape(fr));
       px===0?g.moveTo(x0+px,yy):g.lineTo(x0+px,yy)}
     g.stroke()});
@@ -695,8 +696,8 @@ function drawRay(){
       " ("+Math.abs(r.m*h).toFixed(1)+" cm tall), "+Math.abs(r.v).toFixed(1)+" cm "+(r.v<0?"in front of / on the object side of":"behind / on the far side of")+" the element.");
   }
 }
-var ATOM_STYLE={H:["#E2E8F0",14,"#334155"],C:["#334155",20,"#fff"],N:["#2563EB",19,"#fff"],O:["#EF4444",18,"#fff"],
- F:["#10B981",17,"#fff"],B:["#EC4899",18,"#fff"],P:["#F59E0B",23,"#fff"],Cl:["#0E9384",23,"#fff"],S:["#EAB308",22,"#334155"]};
+var ATOM_STYLE={H:["#E2E8F0",14,"#334155"],C:["#334155",20,"#fff"],N:["#2563EB",19,"#fff"],O:["#EF4444",18,"#101828"],
+ F:["#10B981",17,"#101828"],B:["#EC4899",18,"#101828"],P:["#F59E0B",23,"#101828"],Cl:["#0E9384",23,"#101828"],S:["#EAB308",22,"#334155"]};
 function drawMolecule(){
   var g=simCtx("molecules3d");if(!g)return;
   var C=simColors();
@@ -742,7 +743,7 @@ function drawMolecule(){
     simText(g,"lone pair",X+18,Y+4,C.warn,13);
   });
   P.slice().sort(function(a,b){return a.Z-b.Z}).forEach(function(p){
-    var st=ATOM_STYLE[p.el]||["#94A3B8",18,"#fff"];
+    var st=ATOM_STYLE[p.el]||["#667085",18,"#fff"];
     var rr=st[1]*(0.9+0.08*Math.max(-1,Math.min(1,p.Z)));
     g.fillStyle=st[0];g.strokeStyle=C.dim;g.lineWidth=1.6;
     g.beginPath();g.arc(p.X,p.Y,rr,0,7);g.fill();g.stroke();
@@ -837,7 +838,7 @@ simText(g,"a = v²/r = "+(v*v/rad).toFixed(1)+" m/s² toward centre",150,285,C.t
 simReadout("circular","Centripetal acceleration a = "+(v*v/rad).toFixed(2)+" m/s². Doubling speed would quadruple it.")}
 g=simCtx("waves");if(g){var a2=simVal("wv-a"),ph=simVal("wv-p")/10;simOut("wv-a",a2);simOut("wv-p",ph.toFixed(1)+" rad");
 g.clearRect(0,0,640,300);
-[["#94A3B8",2,function(x){return 40*Math.sin(x/45)}],["#94A3B8",2,function(x){return a2*Math.sin(x/45+ph)}],[C.accent,4,function(x){return 40*Math.sin(x/45)+a2*Math.sin(x/45+ph)}]].forEach(function(s){
+[[C.dim,2,function(x){return 40*Math.sin(x/45)}],[C.dim,2,function(x){return a2*Math.sin(x/45+ph)}],[C.accent,4,function(x){return 40*Math.sin(x/45)+a2*Math.sin(x/45+ph)}]].forEach(function(s){
 g.strokeStyle=s[0];g.lineWidth=s[1];g.beginPath();for(var x=0;x<640;x+=4){var y=150-s[2](x);x===0?g.moveTo(x,y):g.lineTo(x,y)}g.stroke()});
 var kind=Math.cos(ph)>0.7?"mostly constructive — amplitudes add":Math.cos(ph)<-0.7?"mostly destructive — amplitudes subtract":"partial interference";
 simReadout("waves","Phase shift "+ph.toFixed(2)+" rad: "+kind+". Resultant amplitude ≈ "+Math.sqrt(1600+a2*a2+80*a2*Math.cos(ph)).toFixed(0)+".")}
@@ -944,7 +945,7 @@ simOut("ec-zn",lzn.toFixed(1));simOut("ec-cu",lcu.toFixed(1));
 var Ecell=1.10-(0.0591/2)*(lzn-lcu);
 g.clearRect(0,0,640,300);
 g.strokeStyle=C.dim;g.lineWidth=3;g.strokeRect(110,120,150,130);g.strokeRect(380,120,150,130);
-g.fillStyle="#94A3B8";g.fillRect(165,70,16,120);g.fillStyle="#B45309";g.fillRect(445,70,16,120);
+g.fillStyle=C.dim;g.fillRect(165,70,16,120);g.fillStyle="#B45309";g.fillRect(445,70,16,120);
 simText(g,"Zn anode (−)",105,285,C.text,16);simText(g,"Cu cathode (+)",375,285,C.text,16);
 simText(g,"E = "+Ecell.toFixed(3)+" V",255,50,C.text,22);
 g.strokeStyle=C.accent;g.beginPath();g.moveTo(173,70);g.lineTo(173,40);g.lineTo(453,40);g.lineTo(453,70);g.stroke();
@@ -999,7 +1000,7 @@ function plot(fn,color,dash){g.strokeStyle=color;g.lineWidth=3;g.setLineDash(das
 for(var px5=40;px5<=600;px5+=4){var xv2=(px5-320)/55,yv2=fn(xv2),py=190-yv2*32;
 if(py<-40||py>340){started=false;continue}started?g.lineTo(px5,py):g.moveTo(px5,py);started=true}g.stroke();g.setLineDash([])}
 g.strokeStyle=C.dim;g.lineWidth=1.5;g.beginPath();g.moveTo(40,190);g.lineTo(600,190);g.moveTo(320,10);g.lineTo(320,290);g.stroke();
-plot(function(x){return x*x},"#94A3B8",[6,6]);
+plot(function(x){return x*x},C.dim,[6,6]);
 plot(function(x){return av*(x-hv)*(x-hv)+kv},C.math);
 g.fillStyle=C.bad;g.beginPath();g.arc(320+hv*55,190-kv*32,8,0,7);g.fill();
 simText(g,"vertex ("+hv.toFixed(1)+", "+kv.toFixed(1)+")",330+hv*55,180-kv*32,C.text,16);
@@ -1028,8 +1029,8 @@ if(mock&&mock.qids&&mock.qids.length)return mock.qids.map(function(id){return Q.
 return Q.slice(0,12)}
 function vMock(r){var saved=jp2().mock;
 if(!mock){r.innerHTML=head("Mock examination system","Advanced Mock","JEE Advanced-pattern practice drawn fresh from the enlarged 60-question Advanced pool: 18 questions (6 each of Physics, Chemistry, Maths) including multiple-correct with partial marking (+1 per correct option, none wrong; negative if any wrong option), paragraph sets and numerical. +4 correct / −1 wrong (numerical: no negative), 54 minutes. Percentile/rank are never promised; any estimate would be labelled as such.")
-+(saved&&!saved.done?'<div class="jp-card"><h3>Interrupted test found</h3><p>Auto-saved progress exists. Resume exactly where you left off.</p><button class="jp-btn" id="jp-resume">Resume test</button> <button class="jp-btn2" id="jp-fresh">Start fresh</button></div>'
-:'<div class="jp-card"><h3>Before you start</h3><p>Timer, question palette, mark-for-review, clear response, save &amp; navigate, auto-save, submit confirmation and time-expiry handling are all active. Answers are never revealed during the test.</p><button class="jp-btn" id="jp-start">Start Advanced Mock</button> <a class="jp-btn2" href="#/test">Main 75-Q mock instead</a></div>');
++(saved&&!saved.done?'<div class="jp-card"><h2>Interrupted test found</h2><p>Auto-saved progress exists. Resume exactly where you left off.</p><button class="jp-btn" id="jp-resume">Resume test</button> <button class="jp-btn2" id="jp-fresh">Start fresh</button></div>'
+:'<div class="jp-card"><h2>Before you start</h2><p>Timer, question palette, mark-for-review, clear response, save &amp; navigate, auto-save, submit confirmation and time-expiry handling are all active. Answers are never revealed during the test.</p><button class="jp-btn" id="jp-start">Start Advanced Mock</button> <a class="jp-btn2" href="#/test">Main 75-Q mock instead</a></div>');
 var start=function(m){mock=m||{idx:0,answers:{},review:{},left:54*60,done:false,qids:mockSet().map(function(q){return q.id})};
 if(!mock.qids)mock.qids=Q.slice(0,12).map(function(q){return q.id});
 saveMock();render();tick()};
@@ -1044,17 +1045,17 @@ if(!res.attempted){un++;bySub[q.subject].u++}
 else if(res.correct){cor++;bySub[q.subject].c++}
 else{wrong++;bySub[q.subject].w++;if(res.partial){partial++;bySub[q.subject].p++}}});
 r.innerHTML=head("Results","Advanced Mock — Result","Score <b>"+score+" / "+(qs.length*4)+"</b> · Correct "+cor+" · Partially correct "+partial+" · Incorrect "+wrong+" · Unattempted "+un+" · Accuracy "+(cor+wrong?Math.round(cor/(cor+wrong)*100):0)+"% (of attempted). No rank or percentile is promised from an "+qs.length+"-question practice set.")
-+'<div class="jp-grid">'+Object.keys(bySub).map(function(k){var v=bySub[k];return '<section class="jp-card"><h3>'+k+'</h3><p>Score '+v.s+' · ✓ '+v.c+' · ◐ '+v.p+' · ✗ '+v.w+' · skipped '+v.u+'</p></section>'}).join("")+'</div>'
-+qs.map(function(q,i){var res=evalQ(q,mock.answers[q.id]);return '<article class="jp-card" style="margin:10px 0"><h3>Q'+(i+1)+' · '+q.subject+' · '+esc(q.chapter)+' · '+(res.attempted?(res.correct?"✓ +"+res.score:res.partial?"◐ +"+res.score+" (partial)":"✗ "+res.score):"skipped 0")+'</h3>'+(q.passage?'<p>'+esc(q.passage)+'</p>':"")+'<p>'+esc(q.q)+'</p><p><b>Solution:</b> '+esc(q.sol)+'</p></article>'}).join("")
++'<div class="jp-grid">'+Object.keys(bySub).map(function(k){var v=bySub[k];return '<section class="jp-card"><h2>'+k+'</h2><p>Score '+v.s+' · ✓ '+v.c+' · ◐ '+v.p+' · ✗ '+v.w+' · skipped '+v.u+'</p></section>'}).join("")+'</div>'
++qs.map(function(q,i){var res=evalQ(q,mock.answers[q.id]);return '<article class="jp-card" style="margin:10px 0"><h2>Q'+(i+1)+' · '+q.subject+' · '+esc(q.chapter)+' · '+(res.attempted?(res.correct?"✓ +"+res.score:res.partial?"◐ +"+res.score+" (partial)":"✗ "+res.score):"skipped 0")+'</h2>'+(q.passage?'<p>'+esc(q.passage)+'</p>':"")+'<p>'+esc(q.q)+'</p><p><b>Solution:</b> '+esc(q.sol)+'</p></article>'}).join("")
 +'<p><button class="jp-btn" id="jp-again">Take again (new set)</button> <a class="jp-btn2" href="#/studio/mistakes">Open Mistake Lab</a></p>';
 $("#jp-again").addEventListener("click",function(){mock=null;render()});return}
 mock.idx=Math.max(0,Math.min(qs.length-1,mock.idx));
 var q=qs[mock.idx],mm=String(Math.floor(mock.left/60)).padStart(2,"0"),ss=String(mock.left%60).padStart(2,"0");
-r.innerHTML=head("Advanced Mock · Question "+(mock.idx+1)+" of "+qs.length,"⏱ "+mm+":"+ss,"Palette: blue = answered, amber outline = marked for review. Progress auto-saves on this device.")
-+'<div class="jp-pal" role="navigation" aria-label="Question palette">'+qs.map(function(x,i){var a=mock.answers[x.id];var ans=a!==undefined&&a!==""&&!(Array.isArray(a)&&!a.length);return '<button data-pal="'+i+'" class="'+(ans?"ans":"")+(mock.review[x.id]?" rev":"")+'" aria-label="Question '+(i+1)+(ans?", answered":"")+(mock.review[x.id]?", marked for review":"")+'">'+(i+1)+'</button>'}).join("")+'</div>'
+r.innerHTML=head("Advanced Mock · Question "+(mock.idx+1)+" of "+qs.length,"Advanced Mock","Palette: blue = answered, amber outline = marked for review — every palette button also says its state in words. Progress auto-saves on this device.")+'<p class="jp-mock-timer"><span role="timer" id="jp-mock-timer" aria-label="Time remaining '+mm+' minutes '+ss+' seconds">⏱ '+mm+":"+ss+'</span> remaining · Question '+(mock.idx+1)+" of "+qs.length+'</p>' 
++'<div class="jp-pal" role="navigation" aria-label="Question palette">'+qs.map(function(x,i){var a=mock.answers[x.id];var ans=a!==undefined&&a!==""&&!(Array.isArray(a)&&!a.length);return '<button data-pal="'+i+'" class="'+(ans?"ans":"")+(mock.review[x.id]?" rev":"")+'" '+(i===mock.idx?'aria-current="true" ':'')+'aria-label="Question '+(i+1)+(i===mock.idx?", current question":"")+(ans?", answered":", not answered")+(mock.review[x.id]?", marked for review":"")+'">'+(i+1)+'</button>'}).join("")+'</div>'
 +'<article class="jp-card" style="margin:14px 0"><span class="jp-tag">'+q.subject+'</span><span class="jp-tag">'+esc(q.chapter)+'</span><span class="jp-tag">'+q.type+'</span><span class="jp-tag">'+q.diff+'</span><span class="jp-tag">+4 / '+q.neg+'</span>'
 +(q.passage?'<div class="jp-card" style="margin:10px 0;background:var(--surface2)"><p>'+esc(q.passage)+'</p></div>':"")
-+'<h3>'+esc(q.q)+'</h3>'
++'<h2>'+esc(q.q)+'</h2>'
 +(q.opts.length?q.opts.map(function(o,j){var on=(mock.answers[q.id]||[]).indexOf(j)>=0;return '<button class="jp-opt" aria-pressed="'+on+'" data-mo="'+j+'"><span>'+(on?"☑":"☐")+'</span><span><b>'+String.fromCharCode(65+j)+'.</b> '+esc(o)+'</span></button>'}).join("")
 :'<label class="jp-l" for="jp-mnum">Numerical answer</label><input class="jp-field" id="jp-mnum" inputmode="decimal" value="'+esc(mock.answers[q.id]||"")+'">')
 +'</article><p><button class="jp-btn2" id="jp-prev">← Previous</button> <button class="jp-btn" id="jp-next">Save &amp; Next →</button> <button class="jp-btn2" id="jp-mark" aria-pressed="'+!!mock.review[q.id]+'">'+(mock.review[q.id]?"★ Marked":"☆ Mark for review")+'</button> <button class="jp-btn2" id="jp-clear">Clear response</button> <button class="jp-btn" id="jp-submit">Submit test</button></p><div id="jp-confirm"></div>';
@@ -1067,28 +1068,34 @@ $("#jp-next").addEventListener("click",function(){capture();mock.idx=Math.min(qs
 $("#jp-mark").addEventListener("click",function(){capture();mock.review[q.id]=!mock.review[q.id];saveMock();render()});
 $("#jp-clear").addEventListener("click",function(){delete mock.answers[q.id];saveMock();render()});
 $("#jp-submit").addEventListener("click",function(){capture();var un=qs.filter(function(x){var a=mock.answers[x.id];return a===undefined||a===""||(Array.isArray(a)&&!a.length)}).length;
-$("#jp-confirm").innerHTML='<div class="jp-card" role="alertdialog" aria-label="Confirm submission"><h3>Submit now?</h3><p>'+un+' question(s) unattempted. This ends the test and shows solutions.</p><button class="jp-btn" id="jp-yes">Yes, submit</button> <button class="jp-btn2" id="jp-no">Keep solving</button></div>';
+$("#jp-confirm").innerHTML='<div class="jp-card" role="alertdialog" aria-modal="true" data-jp-enhanced="1" aria-labelledby="jp-confirm-h" aria-describedby="jp-confirm-p"><h2 id="jp-confirm-h">Submit now?</h2><p id="jp-confirm-p">'+un+' question(s) unattempted. This ends the test and shows solutions.</p><button class="jp-btn" id="jp-yes">Yes, submit</button> <button class="jp-btn2" id="jp-no">Keep solving</button></div>';var dlg=$("#jp-confirm").firstChild,noBtn=$("#jp-no");if(noBtn)noBtn.focus();dlg.addEventListener("keydown",function(e){if(e.key==="Escape"){e.preventDefault();closeConfirm()}else if(e.key==="Tab"){var f=dlg.querySelectorAll("button");var first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});function closeConfirm(){$("#jp-confirm").innerHTML="";var sb=$("#jp-submit");if(sb)sb.focus()}
 $("#jp-yes").addEventListener("click",function(){mock.done=true;saveMock();clearInterval(mockTimer);
 qs.forEach(function(x){var res=evalQ(x,mock.answers[x.id]);if(res.attempted&&!res.correct&&window.JPSRS)window.JPSRS.scheduleMistake({questionId:x.id,subject:x.subject,chapterId:x.chapterId||"",chapterTitle:x.chapter,front:x.q,back:x.sol})});
 render()});
-$("#jp-no").addEventListener("click",function(){$("#jp-confirm").innerHTML=""})})}
+$("#jp-no").addEventListener("click",closeConfirm)})}
 function saveMock(){var st=jp2();st.mock=mock;save2(st)}
 function tick(){clearInterval(mockTimer);mockTimer=setInterval(function(){if(!mock||mock.done||tab!=="mock"){clearInterval(mockTimer);return}
-mock.left--;if(mock.left<=0){mock.done=true;saveMock();clearInterval(mockTimer)}if(mock.left%10===0)saveMock();render()},1000)}
+mock.left--;
+if(mock.left<=0){mock.done=true;saveMock();clearInterval(mockTimer);render();if(window.JP_A11Y)JP_A11Y.announce("Time is up. Your Advanced Mock has been submitted — results are shown.");return}
+if(mock.left%10===0)saveMock();
+var el=document.getElementById("jp-mock-timer");
+if(el){var m2=String(Math.floor(mock.left/60)).padStart(2,"0"),s2=String(mock.left%60).padStart(2,"0");
+el.textContent="⏱ "+m2+":"+s2;el.setAttribute("aria-label","Time remaining "+m2+" minutes "+s2+" seconds")}
+if(window.JP_A11Y&&(mock.left===600||mock.left===300||mock.left===60))JP_A11Y.announce("Advanced Mock: "+(mock.left/60)+" minute"+(mock.left===60?"":"s")+" remaining.")},1000)}
 function vMistakes(r){var s=stats(),st=jp2();st.classify=st.classify||{};st.notes=st.notes||{};
 var open=(s.p.mistakes||[]).filter(function(m){return !m.resolved});
 var cats=["Conceptual misunderstanding","Formula forgotten","Calculation error","Misreading the question","Wrong approach","Time management","Guessing"];
 var counts={};Object.keys(st.classify).forEach(function(k){counts[st.classify[k]]=(counts[st.classify[k]]||0)+1});
 r.innerHTML=head("Error classification","Mistake Lab","Every wrong answer is data. Classify it, note the fix, retry it, and watch recurring patterns — recommendations come only from your recorded errors.")
-+'<div class="jp-grid"><section class="jp-card"><h3>Recurring patterns</h3>'+(Object.keys(counts).length?Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]}).map(function(k){return '<p><b>'+esc(k)+'</b>: '+counts[k]+' time(s)</p>'}).join("")+'<p>Recommendation: revisit the underlying concept for your most frequent category before doing more random questions.</p>':"<p>No classified mistakes yet. Classify below to reveal patterns.</p>")+'</section>'
-+'<section class="jp-card"><h3>Open mistakes</h3><p><b>'+open.length+'</b> unresolved from Practice Arena and tests.</p><a class="jp-btn" href="#/practice">Retry in Practice Arena</a></section></div>'
-+(open.length?open.slice(0,20).map(function(m){return '<article class="jp-card" style="margin:10px 0"><h3>'+esc(m.subject||"")+' · '+esc(m.chapterId||"")+'</h3><p>Question '+esc(m.questionId)+' · initial tag: '+esc(m.reason||"concept")+'</p><label class="jp-l" for="cls-'+m.id+'">Classify this error</label><select class="jp-field" id="cls-'+m.id+'" data-cls="'+m.id+'"><option value="">Choose…</option>'+cats.map(function(c){return '<option'+(st.classify[m.id]===c?" selected":"")+'>'+c+'</option>'}).join("")+'</select><p><button class="jp-btn2" data-srs-mistake="'+esc(m.questionId)+'" data-subject="'+esc(m.subject||"")+'" data-chapter="'+esc(m.chapterId||"")+'">'+(window.JPSRS&&window.JPSRS.isScheduled("mistake:"+m.questionId)?"✓ In Revision queue":"Schedule retry in Revision")+'</button></p><label class="jp-l" for="note-'+m.id+'">My note — what will I do differently?</label><input class="jp-field" id="note-'+m.id+'" data-note="'+m.id+'" value="'+esc(st.notes[m.id]||"")+'" placeholder="e.g. Check units before substituting"></article>'}).join("")
-:'<div class="jp-card"><h3>🎉 No open mistakes</h3><p>Either you have not attempted questions yet, or you have resolved them all. <a href="#/practice">Practise now</a> — mistakes you make will land here automatically.</p></div>');
++'<div class="jp-grid"><section class="jp-card"><h2>Recurring patterns</h2>'+(Object.keys(counts).length?Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]}).map(function(k){return '<p><b>'+esc(k)+'</b>: '+counts[k]+' time(s)</p>'}).join("")+'<p>Recommendation: revisit the underlying concept for your most frequent category before doing more random questions.</p>':"<p>No classified mistakes yet. Classify below to reveal patterns.</p>")+'</section>'
++'<section class="jp-card"><h2>Open mistakes</h2><p><b>'+open.length+'</b> unresolved from Practice Arena and tests.</p><a class="jp-btn" href="#/practice">Retry in Practice Arena</a></section></div>'
++(open.length?open.slice(0,20).map(function(m){return '<article class="jp-card" style="margin:10px 0"><h2>'+esc(m.subject||"")+' · '+esc(m.chapterId||"")+'</h2><p>Question '+esc(m.questionId)+' · initial tag: '+esc(m.reason||"concept")+'</p><label class="jp-l" for="cls-'+m.id+'">Classify this error</label><select class="jp-field" id="cls-'+m.id+'" data-cls="'+m.id+'"><option value="">Choose…</option>'+cats.map(function(c){return '<option'+(st.classify[m.id]===c?" selected":"")+'>'+c+'</option>'}).join("")+'</select><p><button class="jp-btn2" data-srs-mistake="'+esc(m.questionId)+'" data-subject="'+esc(m.subject||"")+'" data-chapter="'+esc(m.chapterId||"")+'">'+(window.JPSRS&&window.JPSRS.isScheduled("mistake:"+m.questionId)?"✓ In Revision queue":"Schedule retry in Revision")+'</button></p><label class="jp-l" for="note-'+m.id+'">My note — what will I do differently?</label><input class="jp-field" id="note-'+m.id+'" data-note="'+m.id+'" value="'+esc(st.notes[m.id]||"")+'" placeholder="e.g. Check units before substituting"></article>'}).join("")
+:'<div class="jp-card"><h2>🎉 No open mistakes</h2><p>Either you have not attempted questions yet, or you have resolved them all. <a href="#/practice">Practise now</a> — mistakes you make will land here automatically.</p></div>');
 r.querySelectorAll("[data-cls]").forEach(function(selEl){selEl.addEventListener("change",function(){var st2=jp2();st2.classify=st2.classify||{};st2.classify[selEl.dataset.cls]=selEl.value;save2(st2);render()})});
 r.querySelectorAll("[data-note]").forEach(function(inp){inp.addEventListener("change",function(){var st2=jp2();st2.notes=st2.notes||{};st2.notes[inp.dataset.note]=inp.value;save2(st2)})});r.querySelectorAll("[data-srs-mistake]").forEach(function(btn){btn.addEventListener("click",function(){if(!window.JPSRS)return;var qid=btn.dataset.srsMistake;var q=window.JPSRS.classicBanks().classic.filter(function(x){return x.id===qid})[0];window.JPSRS.scheduleMistake({questionId:qid,subject:btn.dataset.subject,chapterId:btn.dataset.chapter,chapterTitle:btn.dataset.chapter,front:q?q.text:("Retry question "+qid),back:q?("Answer: "+(q.type==="mcq"?q.options[q.answer]:q.answer)+". "+q.solution):"See Practice Arena for the full solution."});btn.textContent="✓ Scheduled in Revision queue";btn.disabled=true})})}
 function vTutor(r){r.innerHTML=head("Clearly-labelled demonstration mode","AI Tutor · Demo","⚠️ This is an <b>offline demonstration</b>, not a live AI service. It searches JEEPathshala's built-in concept library, explains, asks a guiding question and offers hints — no data leaves your device, no API keys exist in this page. A future backend integration interface is documented in Audit &amp; Roadmap.")
 +'<div class="jp-card"><label class="jp-l" for="jp-ask">Ask about a concept (try: projectile, equilibrium, derivative, probability, vectors…)</label><input class="jp-field" id="jp-ask" placeholder="e.g. Why is range maximum at 45 degrees in projectile motion?"><p><button class="jp-btn" id="jp-go">Explain</button></p><div id="jp-ans" aria-live="polite"></div></div>'
-+'<div class="jp-grid">'+CONCEPTS.map(function(c){return '<section class="jp-card"><h3>'+c.t+'</h3><p>'+esc(c.b)+'</p></section>'}).join("")+'</div>';
++'<div class="jp-grid">'+CONCEPTS.map(function(c){return '<section class="jp-card"><h2>'+c.t+'</h2><p>'+esc(c.b)+'</p></section>'}).join("")+'</div>';
 $("#jp-go").addEventListener("click",function(){var q=$("#jp-ask").value.toLowerCase();
 var hit=CONCEPTS.filter(function(c){return c.k.some(function(k){return q.indexOf(k)>=0})})[0];
 $("#jp-ans").innerHTML=hit?'<div class="jp-ok"><p><span class="jp-tag">Demo tutor · built-in content</span></p><h3>'+hit.t+'</h3><p>'+esc(hit.b)+'</p><p><b>Guiding question:</b> '+esc(hit.g)+'</p><p><button class="jp-btn2" id="jp-h1">Show hint</button> <a class="jp-btn2" href="'+hit.link+'">Related practice / lab</a></p><p id="jp-hint" hidden>💡 '+hit.h.map(esc).join("<br>💡 ")+'</p><p>Verify reasoning against your textbook/NCERT — demo explanations are study aids, not verified solutions.</p></div>'
@@ -1102,14 +1109,14 @@ insights.push("Your recent accuracy is "+ra+"% vs "+oa+"% earlier — "+(ra>=oa?
 if(s.weak.length)insights.push("Weakest evidenced chapter: "+s.weak[0]+" ("+s.byCh[s.weak[0]].c+"/"+s.byCh[s.weak[0]].t+" correct). Revise the concept, then retry.");
 if(!insights.length)insights.push("Insights appear only from recorded evidence. Attempt 10+ questions to unlock trend analysis — no fake statistics, ever.");
 r.innerHTML=head("Evidence-based insights","Analytics+","Attempted, accuracy, speed, subject and chapter mastery, revision consistency and mock history — every number below comes from your on-device record.")
-+'<div class="jp-grid"><section class="jp-card"><h3>Overall</h3><p>Attempted <b>'+s.a.length+'</b> · Correct <b>'+s.c+'</b> · Accuracy <b>'+(s.acc===null?"—":s.acc+"%")+'</b> · Avg time <b>'+(s.a.length?Math.round(s.a.reduce(function(t,x){return t+(x.timeSec||0)},0)/s.a.length)+"s":"—")+'</b></p><p>Tests taken: <b>'+((s.p.tests||[]).length)+'</b> · Study sessions: <b>'+((s.p.studySessions||[]).length)+'</b></p></section>'
-+'<section class="jp-card"><h3>Insights</h3>'+insights.map(function(i){return "<p>• "+esc(i)+"</p>"}).join("")+'</section></div>'
++'<div class="jp-grid"><section class="jp-card"><h2>Overall</h2><p>Attempted <b>'+s.a.length+'</b> · Correct <b>'+s.c+'</b> · Accuracy <b>'+(s.acc===null?"—":s.acc+"%")+'</b> · Avg time <b>'+(s.a.length?Math.round(s.a.reduce(function(t,x){return t+(x.timeSec||0)},0)/s.a.length)+"s":"—")+'</b></p><p>Tests taken: <b>'+((s.p.tests||[]).length)+'</b> · Study sessions: <b>'+((s.p.studySessions||[]).length)+'</b></p></section>'
++'<section class="jp-card"><h2>Insights</h2>'+insights.map(function(i){return "<p>• "+esc(i)+"</p>"}).join("")+'</section></div>'
 +'<h2>Subject comparison</h2>'+["Physics","Chemistry","Maths"].map(function(sub){var v=s.bySub[sub];var pct=v&&v.t?Math.round(v.c/v.t*100):0;
-return '<div class="jp-card" style="margin:8px 0"><b>'+sub+'</b> — '+(v?v.c+"/"+v.t+" correct ("+pct+"%), avg "+Math.round(v.time/Math.max(1,v.t))+"s/question":"no attempts yet")+'<div class="jp-bar" role="img" aria-label="'+sub+' accuracy '+pct+' percent"><i style="width:'+pct+'%"></i></div></div>'}).join("")
-+'<h2>Chapter heatmap (text-labelled, not colour-only)</h2><div class="jp-scroll"><table class="jp"><thead><tr><th>Chapter</th><th>Correct</th><th>Accuracy</th><th>Signal</th></tr></thead><tbody>'
+return '<div class="jp-card" style="margin:8px 0"><b>'+sub+'</b> — '+(v?v.c+"/"+v.t+" correct ("+pct+"%), avg "+Math.round(v.time/Math.max(1,v.t))+"s/question":"no attempts yet")+'<div class="jp-bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="'+sub+' accuracy"><i style="width:'+pct+'%"></i></div></div>'}).join("")
++'<h2>Chapter heatmap (text-labelled, not colour-only)</h2><div class="jp-scroll"><table class="jp"><thead><tr><th scope="col">Chapter</th><th scope="col">Correct</th><th scope="col">Accuracy</th><th scope="col">Signal</th></tr></thead><tbody>'
 +(Object.keys(s.byCh).length?Object.keys(s.byCh).sort().map(function(k){var v=s.byCh[k],pct=Math.round(v.c/v.t*100);return '<tr><td>'+esc(k)+'</td><td>'+v.c+"/"+v.t+'</td><td>'+pct+'%</td><td>'+(pct>=75?"● Strong":pct>=50?"◐ Building":"○ Needs work")+'</td></tr>'}).join(""):'<tr><td colspan="4">No chapter data yet — attempt questions in Practice Arena.</td></tr>')
 +'</tbody></table></div><p><a class="jp-btn2" href="#/analytics">Classic Analytics</a></p>'}
-function vAudit(r){function tbl(rows){return '<div class="jp-scroll"><table class="jp"><tbody>'+rows.map(function(x){return '<tr><td><b>'+x[0]+'</b></td><td>'+x[1]+'</td></tr>'}).join("")+'</tbody></table></div>'}
+function vAudit(r){function tbl(rows){return '<div class="jp-scroll"><table class="jp"><tbody>'+rows.map(function(x){return '<tr><th scope="row">'+x[0]+'</th><td>'+x[1]+'</td></tr>'}).join("")+'</tbody></table></div>'}
 r.innerHTML=head("Phase 0 audit · honest status","Audit & Roadmap","What existed, what was improved, what was added, what remains — with no feature claimed complete unless it works here today.")
 +'<h2>A. Product report</h2>'+tbl([
 ["Before","Single self-contained index.html (~441 KB), hash routing, GitHub Pages + Netlify, no sign-up, on-device progress. 61 chapters (Physics 22 / Chemistry 22 / Maths 17), 199 original questions (MCQ + integer), 302 flashcards, 6 simulations, Mission Control, Syllabus Map, Hinglish Learn, Practice + Mistake Notebook, 75-Q Main mock, SRS revision, Planner, Analytics, Doubt Journal, official Resources, badges, Blueprint."],
@@ -1139,22 +1146,41 @@ r.innerHTML=head("Phase 0 audit · honest status","Audit & Roadmap","What existe
 ["Mock tests Main + Advanced","Completed (Advanced pattern configurable demo set)"],
 ["Analytics + insights","Completed (evidence-based only)"],
 ["Mobile-first + PWA hooks","Partially — responsive complete; offline cache at publish"],
-["WCAG 2.2 AA","Partially — focus, labels, contrast, reduced motion, non-colour signals; full screen-reader audit Planned"],
-["Automated test suite","Completed (in-browser) — <a href=\"#/tests\">run the self-tests</a>: SRS scheduler, answer evaluation for all question types, mock scoring, progress/streak maths, KaTeX fallback, data integrity (61 chapters, 183 topics, 259 questions, 28 simulations, 302 flashcards), integration and journey smoke checks, on isolated state. CI pipeline in repo: Planned"]])
+["WCAG 2.2 AA","Completed — full audit of every surface (classic app, Studio, Deep Lessons, Simulations+, Revision, mocks, Tests) on mobile + desktop, light + dark, with fixes shipped and automated accessibility checks in the test suite. Method, evidence and honest limitations are in the Accessibility statement below (section F). A live AI backend and CI pipeline remain Planned — neither is an accessibility item."],
+["Automated test suite","Completed (in-browser) — <a href=\"#/tests\">run the self-tests</a>: SRS scheduler, answer evaluation for all question types, mock scoring, progress/streak maths, KaTeX fallback, data integrity (61 chapters, 183 topics, 259 questions, 28 simulations, 302 flashcards), integration, journey smoke and WCAG accessibility checks (contrast ratios, accessible names, heading order, skip link, live regions, target sizes), on isolated state. CI pipeline in repo: Planned"]])
 +'<h2>D. Quality report</h2>'+tbl([
 ["Build","Static file, no build step — deploys to Netlify + GitHub Pages from main."],
-["Verification","Student journeys exercised: dashboard→learn→practice, practice→mistake→retry, revision due, mock palette→mark→submit→results, reload persistence. Deep Lessons journeys: Physics/Chemistry/Maths chapter open, TOC + prev/next, bookmark, note save + reload, mark topic/chapter complete, resume from Dashboard, lesson search, practice question and Formula Vault maths rendering, dark-theme equations, mobile no-overflow, CDN-blocked fallback readability. Responsive at phone/tablet/desktop widths. Adaptive SRS + tests phase: scheduler/queue/forecast/migration unit checks, grading previews, settings cap, reload persistence, mistake-retry scheduling, Dashboard due count and the full #/tests suite verified passing in-browser; exact counts shown on the test page."],
+["Verification","Accessibility audit (WCAG 2.2 AA): every route scanned in a real browser at 390px, 320px and desktop widths in light and dark themes — computed text contrast, accessible names, labels, heading order, landmarks, target sizes, overflow/reflow — plus keyboard-only journeys (skip link, lesson TOC, practice answering, SRS grading, simulation sliders, mock palette, submit dialog focus trap/Esc/return). Fixes: subject/status colours re-tokenised per theme to ≥4.5:1, control borders strengthened, skip-to-content link, per-route page titles, aria-live announcements (route, answer feedback, SRS grades, timer warnings, test results), focus preserved across re-renders and moved predictably on navigation, mock timer no longer re-renders the page every second, palette states in words (not colour alone), decorative icons hidden from assistive tech, canvas simulations announce their readouts, 320px horizontal overflow removed, large-text / high-contrast / reduce-motion settings. Automated accessibility checks run in #/tests. Student journeys exercised: dashboard→learn→practice, practice→mistake→retry, revision due, mock palette→mark→submit→results, reload persistence. Deep Lessons journeys: Physics/Chemistry/Maths chapter open, TOC + prev/next, bookmark, note save + reload, mark topic/chapter complete, resume from Dashboard, lesson search, practice question and Formula Vault maths rendering, dark-theme equations, mobile no-overflow, CDN-blocked fallback readability. Responsive at phone/tablet/desktop widths. Adaptive SRS + tests phase: scheduler/queue/forecast/migration unit checks, grading previews, settings cap, reload persistence, mistake-retry scheduling, Dashboard due count and the full #/tests suite verified passing in-browser; exact counts shown on the test page."],
 ["Performance targets","LCP ≤2.5s · INP ≤200ms · CLS ≤0.1 — single file, no heavy libraries, font-display swap, lazy view rendering."],
 ["Content quality","Original questions only, verified answers, difficulty + source + review labels. Invented questions are never labelled PYQs. Syllabus claims are labelled approximations until verified chapter-by-chapter against the official NTA/IIT syllabus."],
 ["Privacy","No sign-up, no tracking, progress only on the student's device, exportable."]])
-+'<h2>E. Remaining recommendations</h2><div class="jp-card"><p>Done this phase: the 4 planned simulations are live — standing waves & resonance, atomic orbitals & nodes, mirrors/lenses ray bench, rotatable 3D molecules (28 simulations total), each linked both ways with its Deep Lesson, with play/step and drag interactions that respect reduced-motion. Earlier phases: 42 more Advanced questions (259 total), Advanced Mock, adaptive SRS, Deep Lessons + KaTeX. Next: 1. CI pipeline in repo running the same checks on every push. 2. Full WCAG 2.2 AA screen-reader audit. 3. Optional secure backend for live AI tutor + cross-device sync — only with student consent and privacy review. 4. Verified PYQ bank with official source attribution.</p></div>'}
++'<h2>E. Remaining recommendations</h2><div class="jp-card"><p>Done this phase: full WCAG 2.2 AA accessibility audit + fixes across every surface (see the Accessibility statement below). Earlier phases: the 4 planned simulations (28 total), 42 more Advanced questions (259 total), Advanced Mock, adaptive SRS, Deep Lessons + KaTeX. Next: 1. CI pipeline in repo running the same checks on every push. 2. Optional secure backend for live AI tutor + cross-device sync — only with student consent and privacy review. 3. Verified PYQ bank with official source attribution.</p></div>'
+  +'<h2>F. Accessibility statement</h2><div class="jp-card">'
+  +'<p><b>Conformance target:</b> WCAG 2.2 level AA. JEEPathshala is designed and audited against that standard across the classic app, Studio, Deep Lessons, all 28 simulations, Revision, both mocks, Analytics, Planner, Mistake Lab, the tutor demo, Profile &amp; Settings and this audit.</p>'
+  +'<p><b>What was audited and fixed:</b> text contrast ≥4.5:1 (large text ≥3:1) in light and dark themes, including subject colours, chips, badges and chart labels; non-text contrast for control borders and focus indicators; correctness, palette states, mastery and SRS grades never shown by colour alone (icons + words); reflow at 320px and 200% zoom without horizontal scrolling; canvas/SVG alternatives with live text readouts; KaTeX equations carry plain-text labels with the rendered glyphs hidden from assistive tech; full keyboard operation (skip-to-content link, visible focus, logical order, dialog focus trap with Esc and focus return, drag interactions always have slider/button alternatives); touch targets at least 44px for primary controls (24px WCAG minimum everywhere); reduced motion honoured from your system and from Settings; per-route page titles; aria-live announcements for route changes, answer feedback, revision grades, timer warnings and test results; semantic landmarks, heading order, labelled forms and correct ARIA states (current page, pressed, expanded, progress values). Display settings for large text, high contrast and reduce motion live in <a href="#/studio/settings">Profile &amp; Settings</a> and save on your device.</p>'
+  +'<p><b>Known limitations, honestly:</b> simulation canvases announce numeric readouts and state, but a full spatial description of each diagram is limited — the objective, instructions and explanation text carry the concept. KaTeX screen-reader support depends on your screen reader; every equation also has a plain-text label as a fallback. Hinglish passages in Deep Lessons are language-tagged; Hinglish woven into classic-app sentences is not individually tagged. Inline links inside paragraphs follow the WCAG inline-target exception. This audit combined automated browser scans, computed-contrast checks and keyboard journeys; it was not a substitute for testing with every screen reader combination, and we keep improving.</p>'
+  +'<p><b>Feedback:</b> if any part of JEEPathshala is hard to use with your assistive technology, tell us through the project\'s GitHub repository (eminentrahul/jeepathshala issues) — describe the page, your device and screen reader, and what blocked you. Accessibility fixes are treated as bugs, not enhancements.</p></div>'}
 function vSettings(r){var st=jp2(),theme="system";try{theme=localStorage.getItem("jeepathshala-theme")||"system"}catch(e){}
 r.innerHTML=head("Profile","Profile & Settings","Theme, motivation preferences and your data — all on this device, exportable any time.")
-+'<div class="jp-grid"><section class="jp-card"><h3>Theme</h3><p>Light, dark, or follow your system. Choice persists.</p><p>'
++'<div class="jp-grid"><section class="jp-card"><h2>Theme</h2><p>Light, dark, or follow your system. Choice persists.</p><p>'
 +["light","dark","system"].map(function(t){return '<button class="jp-btn2" data-theme="'+t+'" aria-pressed="'+(theme===t)+'">'+t[0].toUpperCase()+t.slice(1)+'</button> '}).join("")+'</p></section>'
-+'<section class="jp-card"><h3>Gamification</h3><p>XP, streaks and badges reward consistency and mastery — never guessing. Prefer calm study? Turn motivation displays off.</p><button class="jp-btn2" id="jp-gam" aria-pressed="'+!!st.gamificationOff+'">'+(st.gamificationOff?"Gamification: OFF — tap to enable":"Gamification: ON — tap to disable")+'</button></section>'
-+'<section class="jp-card"><h3>Your data</h3><p>Progress, mistakes, bookmarks and settings live only in this browser. Download a backup:</p><button class="jp-btn" id="jp-export">Download backup (JSON)</button></section>'
-+'<section class="jp-card"><h3>Revision (adaptive SRS)</h3><p>Daily review cap, new-cards-per-day, target retention and SRS-only reset live with the queue itself.</p><a class="jp-btn2" href="#/studio/revision">Revision settings</a></section>'+'<section class="jp-card"><h3>Accessibility</h3><p>Keyboard navigation with visible focus, 44px touch targets, reduced-motion respected, correctness shown with ✓/✗ text (never colour alone), labelled charts and controls. Target: WCAG 2.2 AA — see Audit for honest status.</p></section></div>';
++'<section class="jp-card"><h2>Gamification</h2><p>XP, streaks and badges reward consistency and mastery — never guessing. Prefer calm study? Turn motivation displays off.</p><button class="jp-btn2" id="jp-gam" aria-pressed="'+!!st.gamificationOff+'">'+(st.gamificationOff?"Gamification: OFF — tap to enable":"Gamification: ON — tap to disable")+'</button></section>'
++'<section class="jp-card"><h2>Your data</h2><p>Progress, mistakes, bookmarks and settings live only in this browser. Download a backup:</p><button class="jp-btn" id="jp-export">Download backup (JSON)</button></section>'
++'<section class="jp-card"><h2>Revision (adaptive SRS)</h2><p>Daily review cap, new-cards-per-day, target retention and SRS-only reset live with the queue itself.</p><a class="jp-btn2" href="#/studio/revision">Revision settings</a></section>'+'<section class="jp-card"><h2>Accessibility</h2><p>Designed to WCAG 2.2 AA: keyboard navigation with visible focus and a skip link, 44px touch targets, '
+    +'correctness shown with ✓/✗ text (never colour alone), labelled charts, simulations and controls, and screen-reader announcements for answers, grades and route changes. '
+    +'These display choices save on this device:</p><p>'
+    +'<button class="jp-btn2" data-a11y="largeText" aria-pressed="false">Large text: OFF</button> '
+    +'<button class="jp-btn2" data-a11y="contrast" aria-pressed="false">High contrast: OFF</button> '
+    +'<button class="jp-btn2" data-a11y="reduceMotion" aria-pressed="false">Reduce motion: OFF</button></p>'
+    +'<p>Your system reduced-motion and theme preferences are always respected too. Full statement and known limitations: '
+    +'<a href="#/studio/audit">Audit &amp; Roadmap → Accessibility statement</a>.</p></section></div>';
+  r.querySelectorAll("[data-a11y]").forEach(function(b){
+    var key=b.dataset.a11y,label={largeText:"Large text",contrast:"High contrast",reduceMotion:"Reduce motion"}[key];
+    function paint(){var on=!!(window.JP_A11Y&&JP_A11Y.settings()[key]);
+      b.setAttribute("aria-pressed",on);b.textContent=label+": "+(on?"ON":"OFF")}
+    paint();
+    b.addEventListener("click",function(){if(window.JP_A11Y)JP_A11Y.setSetting(key,!JP_A11Y.settings()[key]);paint()});
+  });
 r.querySelectorAll("[data-theme]").forEach(function(b){b.addEventListener("click",function(){var t=b.dataset.theme;
 try{localStorage.setItem("jeepathshala-theme",t)}catch(e){}
 if(t==="system")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",t);render()})});
@@ -2209,9 +2235,9 @@ function startEnhancer(){
   });
 }
 /* ---------- diagrams (inline SVG, currentColor + accent) ---------- */
-function figSVG(kind){
+function figSVG(kind,label){
   var a="var(--accent)",t="var(--text)",d="var(--dim)";
-  var head='<svg viewBox="0 0 640 300" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg">';
+  var head='<svg viewBox="0 0 640 300" role="img" aria-label="'+esc(label||"Lesson diagram")+'" xmlns="http://www.w3.org/2000/svg">';
   var axis='<line x1="60" y1="250" x2="600" y2="250" stroke="'+d+'" stroke-width="2"/><line x1="60" y1="250" x2="60" y2="30" stroke="'+d+'" stroke-width="2"/>';
   var lbl=function(x,y,s,anchor){return '<text x="'+x+'" y="'+y+'" font-size="17" fill="'+t+'" text-anchor="'+(anchor||"middle")+'" font-family="Inter,system-ui">'+s+"</text>"};
   switch(kind){
@@ -2314,8 +2340,8 @@ function lessonsListHTML(st){
     var hay=(c.title+" "+c.branch+" "+c.subject+" "+c.formulas.join(" ")+" "+(c.deep?c.deep.t.map(function(t){return t[0]}).join(" "):"")).toLowerCase();
     return q.split(/\s+/).every(function(w){return hay.indexOf(w)>=0});
   });
-  if(!list.length)return '<div class="jp-card"><h3>No lessons match</h3><p>Try a chapter name, topic or formula — for example “rotation”, “buffer” or “integration”.</p></div>';
-  var out="";
+  if(!list.length)return '<p class="jp-sr-only" role="status">No lessons match your search.</p><div class="jp-card"><h2>No lessons match</h2><p>Try a chapter name, topic or formula — for example “rotation”, “buffer” or “integration”.</p></div>';
+  var out='<p class="jp-sr-only" role="status">Showing '+list.length+' of '+CHAPTERS.length+' chapters.</p>';
   ["Physics","Chemistry","Maths"].forEach(function(sub){
     var subList=list.filter(function(c){return c.subject===sub});
     if(!subList.length)return;
@@ -2334,8 +2360,8 @@ function vLessons(r){
   +'<h1 class="jp-h">Deep Lessons</h1>'
   +'<p class="jp-sub">Every one of the 61 chapters, deepened: intuition first, then concepts, a derivation or mechanism, graduated worked examples, formula summary with typeset maths, traps, Hinglish samjhaya and a self-check. Completion here tracks reading; mastery still needs practice evidence.</p>'
   +'<nav class="jl-nav" aria-label="Lesson navigation"><a class="jp-btn2" href="#/home">← Classic app</a><a class="jp-btn2" href="#/studio/overview">Studio Dashboard</a><a class="jp-btn2" href="#/syllabus">Syllabus Map</a><a class="jp-btn2" href="#/revise">Formula Vault &amp; Flashcards</a></nav>'
-  +(last?'<section class="jp-card"><h3>Continue learning</h3><p><b>'+esc(last.title)+"</b> ("+last.subject+") — "+chapterPct(st,last)+'% of topics marked done.</p><p><a class="jp-btn" href="#/lesson/'+last.id+(st.last.topic?"/"+st.last.topic:"")+'">Resume lesson</a></p></section>':"")
-  +'<section class="jp-card"><h3>Your lesson progress</h3><p><b>'+doneTopics+" / "+totalTopics+"</b> topics done · <b>"+doneChapters+" / 61</b> chapters fully read · <b>"+st.bookmarks.length+"</b> bookmarked.</p>"
+  +(last?'<section class="jp-card"><h2>Continue learning</h2><p><b>'+esc(last.title)+"</b> ("+last.subject+") — "+chapterPct(st,last)+'% of topics marked done.</p><p><a class="jp-btn" href="#/lesson/'+last.id+(st.last.topic?"/"+st.last.topic:"")+'">Resume lesson</a></p></section>':"")
+  +'<section class="jp-card"><h2>Your lesson progress</h2><p><b>'+doneTopics+" / "+totalTopics+"</b> topics done · <b>"+doneChapters+" / 61</b> chapters fully read · <b>"+st.bookmarks.length+"</b> bookmarked.</p>"
   +'<div class="jp-bar" role="progressbar" aria-valuenow="'+Math.round(doneTopics/Math.max(1,totalTopics)*100)+'" aria-valuemin="0" aria-valuemax="100" aria-label="Overall lesson completion"><i style="width:'+Math.round(doneTopics/Math.max(1,totalTopics)*100)+'%"></i></div></section>'
   +'<div class="jl-search"><label class="jp-l" for="jl-q" style="margin:0">Search lessons</label>'
   +'<input type="search" id="jl-q" placeholder="Search chapter, topic or formula…" value="'+esc(searchQ)+'" autocomplete="off">'
@@ -2356,7 +2382,7 @@ function prereqHTML(c){
 }
 function vChapter(r,id,topicSlug){
   var c=BYID[id];
-  if(!c){r.innerHTML='<div class="jp-card"><h3>Chapter not found</h3><p><a class="jp-btn" href="#/lessons">All deep lessons</a></p></div>';return}
+  if(!c){r.innerHTML='<div class="jp-card"><h1 class="jp-h">Chapter not found</h1><p><a class="jp-btn" href="#/lessons">All deep lessons</a></p></div>';return}
   var st=lstate(),d=c.deep;
   st.last={id:c.id,title:c.title,topic:topicSlug||(st.last&&st.last.id===c.id?st.last.topic:""),ts:Date.now()};lsave(st);
   var subjectChapters=CHAPTERS.filter(function(x){return x.subject===c.subject});
@@ -2387,7 +2413,7 @@ function vChapter(r,id,topicSlug){
   +'<article class="jl-body">'
   +'<section id="jl-objectives"><h2>Learning objectives</h2><p>Prerequisites: '+prereqHTML(c)+'.</p><ul class="jl-obj">'
   +(d?d.o.split(";").map(function(o){return "<li>"+rich(o.trim())+"</li>"}).join(""):"")
-  +'</ul><div class="jl-box jl-hinglish" '+(st.hinglish?"":"hidden")+'><h3>Hinglish samjhaya</h3><p>'+esc(c.hinglish)+'</p><p><b>Method:</b> '+esc(c.method)+"</p></div></section>";
+  +'</ul><div class="jl-box jl-hinglish" lang="hi-Latn" '+(st.hinglish?"":"hidden")+'><h3>Hinglish samjhaya</h3><p>'+esc(c.hinglish)+'</p><p><b>Method:</b> '+esc(c.method)+"</p></div></section>";
   if(d){
     html+=d.t.map(function(t,i){
       var done=(st.done[c.id]||[]).indexOf(i)>=0;
@@ -2397,7 +2423,7 @@ function vChapter(r,id,topicSlug){
       +"</div></section>";
     }).join("");
     if(d.fig){
-      html+='<figure class="jl-fig">'+figSVG(FIGKIND[d.fig]||"graph")+"<figcaption><b>Diagram.</b> "+esc(FIGCAP[d.fig]||"Sketch and label this before solving.")+"</figcaption></figure>";
+      html+='<figure class="jl-fig">'+figSVG(FIGKIND[d.fig]||"graph","Diagram: "+(FIGCAP[d.fig]||"Sketch and label this before solving."))+"<figcaption><b>Diagram.</b> "+esc(FIGCAP[d.fig]||"Sketch and label this before solving.")+"</figcaption></figure>";
     }
     html+='<section id="jl-derivation"><h2>Derivation / mechanism: '+rich(d.d[0])+'</h2><div class="jl-box"><ol class="jl-steps">'
       +d.d[1].map(function(s){return "<li>"+rich(s)+"</li>"}).join("")+"</ol></div></section>";
@@ -2447,8 +2473,10 @@ function vChapter(r,id,topicSlug){
   r.querySelectorAll("[data-scroll]").forEach(function(b){
     b.addEventListener("click",function(){
       var el=document.getElementById(b.dataset.scroll);if(!el)return;
-      var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var reduced=document.documentElement.classList.contains("jp-reduce-motion")||
+        (window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
       el.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+      var hd=el.querySelector("h2,h3")||el;hd.setAttribute("tabindex","-1");hd.focus({preventScroll:true});
       var st2=lstate();st2.last={id:c.id,title:c.title,topic:b.dataset.scroll.replace(/^jl-topic-/,""),ts:Date.now()};lsave(st2);
     });
   });
@@ -3014,7 +3042,7 @@ function renderRevision(r){
     "Again relearns today, Hard grows slowly, Good follows Day 1·3·7·14·30 then ease × interval, Easy earns a bonus. "+
     "Daily caps and backlog smoothing keep the queue humane"+(ex?"; intervals compress so cards come due before your exam date ("+esc(ex)+")":"")+".")
   +'<div class="jp-grid">'
-  +'<section class="jp-card"><h3>Today\'s Revision</h3><p><b>'+q.due.length+'</b> due now'
+  +'<section class="jp-card"><h2>Today\'s Revision</h2><p><b>'+q.due.length+'</b> due now'
   +(q.overdue?' (<b>'+q.overdue+'</b> overdue)':"")
   +' · <b>'+q.freshToday.length+'</b> new cards ready · session size <b>'+q.queue.length+'</b>'
   +(q.overflow?'<br>Backlog smoothing: <b>'+q.overflow+'</b> extra due cards are spread over the coming days at your daily cap — not dumped on you today.':"")
@@ -3027,7 +3055,7 @@ function renderRevision(r){
   +'<p><button class="jp-btn" id="srs-start">'+(q.queue.length?"Start Revision ("+q.queue.length+" cards)":"Nothing due — start new cards")+'</button> '
   +'<a class="jp-btn2" href="#/revise">Classic Formula Vault</a></p>'
   +'<p class="jp-meta">Keyboard: <span class="jp-kbd">Space</span> reveal · <span class="jp-kbd">1</span> Again · <span class="jp-kbd">2</span> Hard · <span class="jp-kbd">3</span> Good · <span class="jp-kbd">4</span> Easy</p></section>'
-  +'<section class="jp-card"><h3>Retention analytics</h3>'
+  +'<section class="jp-card"><h2>Retention analytics</h2>'
   +(an.reviews?'<p>Reviews done: <b>'+an.reviews+'</b> · Recall rate (Good+Easy): <b>'+an.recallPct+'%</b> · Lapse rate (Again): <b>'+an.lapsePct+'%</b></p>'
     +'<p>Revision streak: <b>'+an.streak+' day(s)</b> · Cards tracked: <b>'+an.tracked+'</b>'
     +(an.avgRetention!==null?' · Estimated retention today: <b>~'+an.avgRetention+'%</b> (model estimate, not a promise)':"")+'</p>'
@@ -3036,20 +3064,20 @@ function renderRevision(r){
       :'<p>No chapter has enough lapses yet to call it weak — keep grading honestly.</p>')
     :'<p>No reviews yet — your recall rate, lapse rate and weakest decks will appear here from real grades, never invented numbers. Grade your first cards to begin.</p>')
   +'</section>'
-  +'<section class="jp-card"><h3>Next 14 days forecast</h3>'
+  +'<section class="jp-card"><h2>Next 14 days forecast</h2><div role="list" aria-label="Reviews due per day for the next 14 days">'
   +fc.map(function(x){
       var label=x.day===today?"Today":x.day.slice(5);
-      return '<div class="jp-fc-row"><span>'+label+'</span><span class="jp-fc-bar" role="img" aria-label="'+x.count+' reviews due on '+x.day+'"><i style="width:'+Math.round(x.count/maxFc*100)+'%"></i></span><b>'+x.count+'</b></div>';
+      return '<div class="jp-fc-row" role="listitem"><span>'+label+'</span><span class="jp-fc-bar" role="img" aria-label="'+x.count+' reviews due on '+x.day+'"><i style="width:'+Math.round(x.count/maxFc*100)+'%"></i></span><b>'+x.count+'</b></div>';
     }).join("")
-  +'<p class="jp-meta">Scheduled reviews only (new cards excluded); backlog is smoothed at your daily cap of '+state.settings.dailyCap+'.</p></section>'
-  +'<section class="jp-card"><h3>Upcoming (7 days)</h3>'
+  +'</div><p class="jp-meta">Scheduled reviews only (new cards excluded); backlog is smoothed at your daily cap of '+state.settings.dailyCap+'.</p></section>'
+  +'<section class="jp-card"><h2>Upcoming (7 days)</h2>'
   +(upcoming.length?upcoming.map(function(c){
       return '<p>• <b>'+esc(state.items[c.id].due)+'</b> — '+esc(c.kind)+' · '+esc(c.chapterTitle)+' ('+esc(c.subject)+')</p>';
     }).join(""):'<p>Nothing scheduled in the next 7 days yet. Cards you grade will land here with their next due dates.</p>')
   +'</section></div>'
   +'<div id="srs-session" aria-live="polite"></div>'
   +'<h2>Revision settings</h2><div class="jp-grid">'
-  +'<section class="jp-card"><h3>Pace</h3>'
+  +'<section class="jp-card"><h2>Pace</h2>'
   +'<label class="jp-l" for="srs-cap">Daily review cap (anti-overload)</label>'
   +'<input class="jp-field" id="srs-cap" aria-label="Daily review cap" type="number" min="5" max="300" value="'+state.settings.dailyCap+'">'
   +'<label class="jp-l" for="srs-new">New cards per day</label>'
@@ -3058,7 +3086,7 @@ function renderRevision(r){
   +'<select class="jp-field" id="srs-ret" aria-label="Target retention">'+[85,90,95].map(function(v){
       return '<option value="'+v+'"'+(state.settings.retention===v?" selected":"")+'>'+v+"%</option>"}).join("")+'</select>'
   +'<p><button class="jp-btn" id="srs-save-settings">Save settings</button> <span id="srs-settings-msg" role="status"></span></p></section>'
-  +'<section class="jp-card"><h3>Reset revision only</h3><p>Clears adaptive SRS scheduling (ease, intervals, review log). Your questions, mistakes, lessons, XP and classic progress stay untouched.</p>'
+  +'<section class="jp-card"><h2>Reset revision only</h2><p>Clears adaptive SRS scheduling (ease, intervals, review log). Your questions, mistakes, lessons, XP and classic progress stay untouched.</p>'
   +'<p><button class="jp-btn2" id="srs-reset">Reset SRS…</button> <span id="srs-reset-msg" role="status"></span></p></section>'
   +'</div>';
   r.innerHTML=html;
@@ -3079,6 +3107,7 @@ function renderRevision(r){
     saveState(s2);
     renderRevision(r);
     var msg=r.querySelector("#srs-settings-msg");if(msg)msg.textContent="Saved ✓";
+    if(window.JP_A11Y)JP_A11Y.announce("Revision settings saved.");
   });
   var resetBtn=r.querySelector("#srs-reset");
   if(resetBtn)resetBtn.addEventListener("click",function(){
@@ -3118,7 +3147,7 @@ function renderCard(r){
   if(!session||session.idx>=session.ids.length){
     var graded=session?session.graded:[];
     var recall=graded.filter(function(g){return g==="good"||g==="easy"}).length;
-    box.innerHTML='<section class="jp-card"><h3>Session complete ✓</h3><p>You graded <b>'+graded.length+
+    box.innerHTML='<section class="jp-card"><h2>Session complete ✓</h2><p>You graded <b>'+graded.length+
       '</b> card(s)'+(graded.length?' · recall <b>'+Math.round(recall/graded.length*100)+'%</b> (Good+Easy)':"")+
       '. Next due dates are set adaptively — check the forecast above.</p>'+
       '<p><button class="jp-btn" id="srs-again-session">Review more</button> <a class="jp-btn2" href="#/studio/overview">Back to Dashboard</a></p></section>';
@@ -3171,15 +3200,22 @@ function gradeCurrent(r,grade){
     session.ids.push(cur.card.id);
   }
   session.idx++;session.revealed=false;
-  if(session.idx>=session.ids.length){renderRevision(r);return}
+  if(window.JP_A11Y)JP_A11Y.announce("Graded "+grade+". Next review "+intervalLabel(result.intervalDays)+
+    (session.idx<session.ids.length?". Card "+(session.idx+1)+" of "+session.ids.length+".":". Session complete."));
+  if(session.idx>=session.ids.length){renderRevision(r);
+    var again=r.querySelector("#srs-again-session");if(again)again.focus();return}
   renderCard(r);
+  var rv=r.querySelector("#srs-reveal");if(rv)rv.focus();
 }
 document.addEventListener("keydown",function(e){
   if(location.hash.indexOf("studio/revision")<0||!session)return;
   var tag=(e.target&&e.target.tagName)||"";
   if(tag==="INPUT"||tag==="SELECT"||tag==="TEXTAREA")return;
+  if(e.target&&e.target.isContentEditable)return;
+  if(e.code==="Space"&&(tag==="BUTTON"||tag==="A"))return; /* let Space activate the focused control */
   var r=document.getElementById("jp-studio");if(!r)return;
-  if(e.code==="Space"&&!session.revealed){e.preventDefault();session.revealed=true;renderCard(r)}
+  if(e.code==="Space"&&!session.revealed){e.preventDefault();session.revealed=true;renderCard(r);
+    var g=r.querySelector('[data-grade="good"]');if(g)g.focus()}
   else if(session.revealed&&["1","2","3","4"].indexOf(e.key)>=0){
     e.preventDefault();gradeCurrent(r,GRADES[+e.key-1]);
   }
@@ -3710,6 +3746,146 @@ t("Simulations","planned labs present: standing waves, orbitals, ray bench, 3D m
     assert(div.textContent.indexOf("Revision queue: 19 cards ready (0 due today).")>=0,div.textContent);
     assertEq(refreshHomeRevisionCount(div,{today:19,due:0}),0,"idempotent when already correct")});
 
+  /* --- accessibility (WCAG 2.2 AA) --- */
+  var A11Y="Accessibility (WCAG 2.2 AA)";
+  function a11y(){assert(window.JP_A11Y,"JP_A11Y layer exposed");return window.JP_A11Y}
+  t(A11Y,"document language, skip link and live announcer present",function(){
+    a11y();
+    assertEq(document.documentElement.lang,"en");
+    var skip=document.querySelector(".jp-skip-link");
+    assert(skip&&/skip to main content/i.test(skip.textContent),"skip link present");
+    var ann=document.getElementById("jp-announcer");
+    assert(ann&&ann.getAttribute("aria-live")==="polite","aria-live announcer present")});
+  t(A11Y,"light-theme token contrast ≥4.5:1 (text, dim, accent, subjects, status)",function(){
+    var cr=a11y().contrastRatio;
+    [["#101828","#F8FAFC"],["#475467","#FFFFFF"],["#475467","#EEF2F7"],["#2563EB","#FFFFFF"],
+     ["#FFFFFF","#2563EB"],["#0B7268","#FFFFFF"],["#7C3AED","#FFFFFF"],["#067647","#EEF2F7"],
+     ["#B42318","#EEF2F7"],["#B54708","#FFFFFF"],["#92400E","#FFFFFF"]]
+    .forEach(function(p){assert(cr(p[0],p[1])>=4.5,p[0]+" on "+p[1]+" = "+cr(p[0],p[1]).toFixed(2))})});
+  t(A11Y,"dark-theme token contrast ≥4.5:1 (text, dim, accent, subjects, status)",function(){
+    var cr=a11y().contrastRatio;
+    [["#F2F4F7","#101828"],["#C4CDD9","#1D2939"],["#C4CDD9","#263449"],["#84ADFF","#1D2939"],
+     ["#0B1526","#84ADFF"],["#2DD4BF","#1D2939"],["#C4B5FD","#1D2939"],["#32D583","#263449"],
+     ["#F97066","#263449"],["#F79009","#263449"],["#FDBA74","#1D2939"]]
+    .forEach(function(p){assert(cr(p[0],p[1])>=4.5,p[0]+" on "+p[1]+" = "+cr(p[0],p[1]).toFixed(2))})});
+  t(A11Y,"non-text contrast: control borders and focus ≥3:1 in both themes",function(){
+    var cr=a11y().contrastRatio;
+    assert(cr("#667085","#FFFFFF")>=3,"light border-strong");
+    assert(cr("#667085","#F8FAFC")>=3,"light border-strong on bg");
+    assert(cr("#98A2B3","#1D2939")>=3,"dark border-strong");
+    assert(cr("#98A2B3","#101828")>=3,"dark border-strong on bg");
+    assert(cr("#2563EB","#F8FAFC")>=3,"light focus");
+    assert(cr("#84ADFF","#101828")>=3,"dark focus")});
+  t(A11Y,"focus-visible, reduced-motion, reflow and target-size CSS shipped",function(){
+    var css=(document.getElementById("jp-a11y-css")||{}).textContent||"";
+    assert(css.indexOf(":focus-visible")>=0,"focus-visible style");
+    assert(css.indexOf("jp-reduce-motion")>=0,"reduce-motion setting style");
+    assert(css.indexOf("max-width:100%")>=0,"reflow guard");
+    assert(css.indexOf("input[type=checkbox]")>=0&&css.indexOf("24px")>=0,"checkbox target ≥24px");
+    assert(css.indexOf("forced-colors")>=0,"forced-colors support")});
+  t(A11Y,"per-route page titles resolve for classic, Studio, lessons, tests",function(){
+    var f=a11y().titleForRoute;
+    assert(f("#/home").indexOf("Mission Control")===0,"home title");
+    assert(f("#/studio/practice").indexOf("Advanced Practice")===0,"studio practice title");
+    assert(f("#/studio/revision").indexOf("Revision")===0,"revision title");
+    assert(f("#/lessons").indexOf("Deep Lessons")===0,"lessons title");
+    assert(f("#/tests").indexOf("Automated self-tests")===0,"tests title")});
+  t(A11Y,"mock palette states map colour to words (never colour alone)",function(){
+    var p=a11y().paletteState;
+    assertEq(p("rgb(21, 128, 61)"),"answered");
+    assertEq(p("rgb(220, 38, 38)"),"not answered");
+    assertEq(p("rgb(124, 58, 237)"),"marked for review");
+    assertEq(p("rgb(238, 242, 247)"),"not visited")});
+  t(A11Y,"display settings toggle classes and persist (restored after test)",function(){
+    var A=a11y(),before=A.settings();
+    try{
+      A.setSetting("largeText",true);
+      assert(document.documentElement.classList.contains("jp-large-text"),"large text class");
+      assertEq(A.settings().largeText,true,"persisted");
+      A.setSetting("contrast",true);
+      assert(document.documentElement.classList.contains("jp-contrast"),"contrast class");
+      A.setSetting("reduceMotion",true);
+      assert(A.reducedMotion(),"reduced motion honoured");
+    }finally{
+      ["largeText","contrast","reduceMotion"].forEach(function(k){A.setSetting(k,!!before[k])});
+    }});
+  t(A11Y,"Studio views: every button/link has an accessible name (detached scan)",function(){
+    var studio=window.JP_STUDIO,host=document.createElement("div");host.style.display="none";document.body.appendChild(host);
+    ["overview","practice","mock","mistakes","tutor","analytics","audit","settings"].forEach(function(name){
+      studio.views[name](host);
+      host.querySelectorAll("button,a[href]").forEach(function(el){
+        var n=(el.getAttribute("aria-label")||el.textContent||"").trim();
+        assert(n.length>0,name+" view has unnamed "+el.tagName);
+      });
+    });
+    renderRevision(host);
+    host.querySelectorAll("button,a[href]").forEach(function(el){
+      assert((el.getAttribute("aria-label")||el.textContent||"").trim().length>0,"revision unnamed control");
+    });host.remove()});
+  t(A11Y,"Studio + Revision inputs are labelled (detached scan)",function(){
+    var studio=window.JP_STUDIO,host=document.createElement("div");host.style.display="none";document.body.appendChild(host);
+    ["practice","mistakes","tutor"].forEach(function(name){
+      studio.views[name](host);
+      host.querySelectorAll("input,select,textarea").forEach(function(el){
+        var labelled=el.getAttribute("aria-label")||el.closest("label")||
+          (el.id&&host.querySelector('label[for="'+el.id+'"]'));
+        assert(labelled,name+" unlabelled input #"+el.id);
+      });
+    });
+    renderRevision(host);
+    host.querySelectorAll("input,select,textarea").forEach(function(el){
+      var labelled=el.getAttribute("aria-label")||el.closest("label")||
+        (el.id&&host.querySelector('label[for="'+el.id+'"]'));
+      assert(labelled,"revision unlabelled input #"+el.id);
+    });host.remove()});
+  t(A11Y,"heading order has no skipped levels in Studio views (detached scan)",function(){
+    var studio=window.JP_STUDIO,host=document.createElement("div");host.style.display="none";document.body.appendChild(host);
+    ["overview","practice","mock","mistakes","tutor","analytics","audit","settings"].forEach(function(name){
+      studio.views[name](host);
+      var prev=0,h1=0;
+      host.querySelectorAll("h1,h2,h3,h4").forEach(function(h){
+        var lvl=+h.tagName[1];if(lvl===1)h1++;
+        assert(lvl<=prev+1||prev===0,name+" heading skip h"+prev+"→h"+lvl+" ("+h.textContent.trim().slice(0,40)+")");
+        prev=lvl;
+      });
+      assertEq(h1,1,name+" single h1");
+    });host.remove()});
+  t(A11Y,"Simulations+ canvases expose role=img with a text alternative",function(){
+    var host=document.createElement("div");host.style.display="none";document.body.appendChild(host);
+    window.JP_STUDIO.views.sims(host);
+    var canvases=host.querySelectorAll("canvas");
+    assert(canvases.length>=22,"22 lab canvases, got "+canvases.length);
+    canvases.forEach(function(c){
+      assertEq(c.getAttribute("role"),"img","canvas role");
+      assert((c.getAttribute("aria-label")||"").length>3,"canvas aria-label");
+    });
+    var readouts=host.querySelectorAll('[role="status"]');
+    assert(readouts.length>=22,"live readouts per lab");host.remove()});
+  t(A11Y,"dialog enhancer focuses safely, traps and closes on Escape",function(){
+    var A=a11y();
+    var opener=document.createElement("button");opener.textContent="Open dialog";
+    document.body.appendChild(opener);opener.focus();
+    var dlg=document.createElement("div");
+    dlg.setAttribute("role","alertdialog");dlg.setAttribute("aria-label","Confirm test");
+    dlg.innerHTML='<button id="a11y-yes">Yes</button> <button id="a11y-no">Keep going</button>';
+    var closed=false;
+    dlg.querySelector("#a11y-no").addEventListener("click",function(){closed=true;dlg.remove()});
+    document.body.appendChild(dlg);
+    try{
+      A.enhanceDialog(dlg);
+      assertEq(document.activeElement.id,"a11y-no","safe default focused");
+      dlg.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}));
+      assert(closed,"Escape activates cancel");
+    }finally{dlg.remove();opener.remove()}
+  });
+  t(A11Y,"correctness and grades carry text/icons, not colour alone",function(){
+    var host=document.createElement("div");
+    window.JP_STUDIO.views.audit(host);
+    assert(host.innerHTML.indexOf("Accessibility statement")>=0,"statement published");
+    assert(host.innerHTML.indexOf("Known limitations")>=0,"limitations honest");
+    var rev=document.createElement("div");renderRevision(rev);
+    assert(rev.innerHTML.indexOf("Again")>=0&&rev.innerHTML.indexOf("Easy")>=0,"grade words present")});
+
   /* --- journey smoke (detached renders; no navigation, no data writes) --- */
   t("Journey smoke","Studio views render non-blank (Dashboard/Practice/Mock/Mistakes/Tutor/Analytics/Audit/Settings/Revision)",function(){
     var studio=window.JP_STUDIO;assert(studio&&studio.views,"studio views exposed");
@@ -3824,6 +4000,423 @@ window.JPSRS={
   retentionEstimate:retentionEstimate,addDays:addDays,todayISO:todayISO,KEY:SRS_KEY
 };
 window.JPTESTS={buildTests:buildTests,runTests:runTests};
+})();
+</script>
+<style id="jp-a11y-css">
+/* ===== Accessibility layer (WCAG 2.2 AA) ===== */
+html{scroll-padding-top:84px}
+.jp-sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.jp-skip-link{position:fixed;top:-80px;left:12px;z-index:200;background:var(--accent);color:var(--on-accent);
+  font:700 15px Inter,system-ui,sans-serif;padding:12px 18px;border-radius:0 0 12px 12px;text-decoration:none;
+  min-height:48px;display:inline-flex;align-items:center;transition:top .15s ease}
+.jp-skip-link:focus{top:0;outline:3px solid var(--text);outline-offset:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus,main[tabindex="-1"]:focus{
+  outline:3px solid var(--accent);outline-offset:4px;border-radius:6px}
+/* reflow: nothing wider than the viewport at 320px / 200% zoom */
+select,.field,input,textarea{max-width:100%}
+img,svg,canvas,video{max-width:100%}
+.jp-card p,.jp-card h2,.jp-card h3,.jp-sub,td,th{overflow-wrap:anywhere}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:.25em 0}
+.jp-tex-display{display:block;overflow-x:auto;overflow-y:hidden}
+/* non-text contrast: control boundaries identifiable in both themes */
+.jp-btn2,.jp-tab,.jp-opt,.jp-field,.jl-chip,.jp-grade,.jp-pal button{border-color:var(--border-strong)}
+#root input,#root select,#root textarea{border-color:var(--border-strong)}
+.jp-tag{border-color:var(--border-strong)}
+/* target sizes */
+input[type=checkbox],input[type=radio]{width:24px!important;height:24px;min-height:24px!important;
+  accent-color:var(--accent);vertical-align:middle;flex:none}
+label:has(>input[type=checkbox]),label:has(>input[type=radio]){display:inline-flex;align-items:center;gap:.45rem;min-height:44px}
+input[type=range]{min-height:44px}
+button[aria-label^="Go to question"]{min-width:44px;min-height:44px}
+.jp-strip a,.jp-srs-banner a{padding:10px 8px}
+.jp-sub a,.jp-card p a,td a,li a{display:inline-block;padding:8px 2px}
+.jl-toc button{min-height:44px}
+/* mock timer */
+.jp-mock-timer{font-size:20px;font-weight:800;margin:6px 0}
+/* footer landmark for Studio / Lessons / Tests (classic app has its own) */
+#jp-a11y-footer{display:none;max-width:1120px;margin:0 auto;padding:18px 16px 40px;color:var(--dim);font-size:14px}
+html.jp-studio #jp-a11y-footer,html.jp-lessons #jp-a11y-footer,html.jp-tests #jp-a11y-footer{display:block}
+#jp-a11y-footer a{color:var(--accent);font-weight:600;display:inline-block;padding:10px 4px}
+/* accessibility display settings */
+html.jp-large-text{font-size:18px}
+html.jp-large-text .jp-card p,html.jp-large-text table.jp,html.jp-large-text .jp-opt{font-size:16.5px}
+html.jp-large-text .jp-sub{font-size:17.5px}
+html.jp-large-text .jp-tag{font-size:12.5px}
+html.jp-large-text .jl-meta,html.jp-large-text .jp-meta{font-size:15px}
+html.jp-contrast{--dim:#344054;--border:#667085;--border-strong:#101828}
+html.jp-contrast a{text-decoration:underline;text-underline-offset:2px}
+@media (prefers-color-scheme:dark){html.jp-contrast:not([data-theme=light]){--dim:#EAECF0;--border:#98A2B3;--border-strong:#FFFFFF}}
+html[data-theme=dark].jp-contrast{--dim:#EAECF0;--border:#98A2B3;--border-strong:#FFFFFF}
+html.jp-reduce-motion *,html.jp-reduce-motion *::before,html.jp-reduce-motion *::after{
+  animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media (forced-colors:active){
+  :focus-visible{outline:3px solid Highlight}
+  .jp-bar i,.jp-fc-bar i{background:Highlight}
+  .jp-pal button.ans,.jp-tab[aria-current=page]{forced-color-adjust:none}
+}
+</style>
+<script>
+/* ===== Accessibility layer: skip link, announcements, route titles/focus,
+   focus preservation, palette states, colour remapping, dialog handling ===== */
+(function(){
+"use strict";
+var KEY="jeepathshala-a11y-v1";
+function settings(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return{}}}
+function applySettings(){
+  var st=settings(),h=document.documentElement;
+  h.classList.toggle("jp-large-text",!!st.largeText);
+  h.classList.toggle("jp-contrast",!!st.contrast);
+  h.classList.toggle("jp-reduce-motion",!!st.reduceMotion);
+}
+function setSetting(k,v){
+  var st=settings();st[k]=!!v;
+  try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+  applySettings();
+  announce(({largeText:"Large text",contrast:"High contrast",reduceMotion:"Reduce motion"}[k]||k)+(v?" on.":" off."));
+}
+function reducedMotion(){
+  return document.documentElement.classList.contains("jp-reduce-motion")||
+    !!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+}
+function isDark(){
+  var t=document.documentElement.getAttribute("data-theme");
+  if(t==="dark")return true; if(t==="light")return false;
+  return !!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+}
+/* announcer */
+var announcer=document.createElement("div");
+announcer.id="jp-announcer";announcer.className="jp-sr-only";
+announcer.setAttribute("role","status");announcer.setAttribute("aria-live","polite");
+var lastAnnounce="",lastAnnounceAt=0;
+function announce(msg){
+  if(!msg)return;
+  var now=Date.now();
+  if(msg===lastAnnounce&&now-lastAnnounceAt<2500)return;
+  lastAnnounce=msg;lastAnnounceAt=now;
+  announcer.textContent="";
+  setTimeout(function(){announcer.textContent=msg},40);
+}
+/* skip link */
+var skip=document.createElement("a");
+skip.className="jp-skip-link";skip.href="#jp-main-content";skip.textContent="Skip to main content";
+skip.addEventListener("click",function(e){
+  e.preventDefault();
+  var main=visibleMain();
+  if(main){main.setAttribute("tabindex","-1");main.focus({preventScroll:false});
+    main.scrollIntoView({block:"start"})}
+});
+function visibleMain(){
+  var mains=document.querySelectorAll("main");
+  for(var i=0;i<mains.length;i++){
+    var m=mains[i];
+    if(m.getClientRects().length&&getComputedStyle(m).display!=="none")return m;
+  }
+  return mains[0]||null;
+}
+var footer=document.createElement("footer");
+footer.id="jp-a11y-footer";
+footer.innerHTML="JEEPathshala — free IIT JEE preparation for every student. Independent platform, not affiliated with NTA or the IITs. "+
+  "Questions are original JEE-style practice, not official previous-year papers. Progress stays on your device. "+
+  '<a href="#/studio/audit">Accessibility statement</a> · <a href="#/studio/settings">Accessibility settings</a>';
+document.body.insertBefore(skip,document.body.firstChild);
+document.body.appendChild(announcer);
+document.body.appendChild(footer);
+applySettings();
+
+/* ---- contrast helper (also used by the test suite) ---- */
+function lum(hex){
+  var h=hex.replace("#","");if(h.length===3)h=h.split("").map(function(c){return c+c}).join("");
+  var rgb=[0,2,4].map(function(i){return parseInt(h.slice(i,i+2),16)/255});
+  var f=function(c){return c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4)};
+  return 0.2126*f(rgb[0])+0.7152*f(rgb[1])+0.0722*f(rgb[2]);
+}
+function contrastRatio(a,b){
+  var x=lum(a),y=lum(b);
+  return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);
+}
+/* classic mock palette: colour -> words */
+function paletteState(bg){
+  var map={"rgb(21, 128, 61)":"answered","rgb(220, 38, 38)":"not answered",
+           "rgb(124, 58, 237)":"marked for review"};
+  return map[bg]||"not visited";
+}
+/* subject/status inline colours from the classic app, remapped per theme */
+var COLOR_MAP={
+  "rgb(124, 58, 237)":{light:"#7C3AED",dark:"#C4B5FD"},   /* Physics violet */
+  "rgb(13, 148, 136)":{light:"#0B7268",dark:"#2DD4BF"},   /* Chemistry teal */
+  "rgb(217, 119, 6)":{light:"#92400E",dark:"#FDBA74"}     /* Maths amber */
+};
+var BG_MAP={
+  "rgb(13, 148, 136)":"#0B7268","rgb(217, 119, 6)":"#B45309","rgb(244, 63, 94)":"#E11D48"
+};
+function remapColors(root){
+  var dark=isDark();
+  root.querySelectorAll("[style]").forEach(function(el){
+    if(el.dataset.jpOrigColor===undefined&&el.style.color&&COLOR_MAP[el.style.color])
+      el.dataset.jpOrigColor=el.style.color;
+    if(el.dataset.jpOrigColor&&COLOR_MAP[el.dataset.jpOrigColor])
+      el.style.color=COLOR_MAP[el.dataset.jpOrigColor][dark?"dark":"light"];
+    if(el.dataset.jpOrigBg===undefined&&el.style.backgroundColor&&BG_MAP[el.style.backgroundColor]&&el.textContent.trim())
+      el.dataset.jpOrigBg=el.style.backgroundColor;
+    if(el.dataset.jpOrigBg&&BG_MAP[el.dataset.jpOrigBg])
+      el.style.backgroundColor=BG_MAP[el.dataset.jpOrigBg];
+  });
+}
+function enhance(root){
+  if(!root||!root.querySelectorAll)return;
+  /* decorative icons hidden from assistive tech */
+  root.querySelectorAll("svg").forEach(function(svg){
+    if(svg.getAttribute("aria-hidden")==="true")return;
+    if(svg.getAttribute("role")==="img"||svg.getAttribute("aria-label")||svg.querySelector("title"))return;
+    svg.setAttribute("aria-hidden","true");svg.setAttribute("focusable","false");
+  });
+  /* heading order: normalise levels for AT without replacing React-owned nodes */
+  var main=visibleMain();
+  if(main){
+    var prev=0,prevOrig=0;
+    main.querySelectorAll("h1,h2,h3,h4,h5,h6").forEach(function(h){
+      if(!h.getClientRects().length)return;
+      var orig=+h.tagName[1],lvl=orig;
+      if(prev===0)lvl=1;
+      else if(orig===prevOrig)lvl=prev;
+      else if(lvl===1)lvl=2;
+      if(lvl>prev+1)lvl=prev+1;
+      prevOrig=orig;
+      if(lvl!==+h.tagName[1])h.setAttribute("aria-level",lvl);
+      else h.removeAttribute("aria-level");
+      prev=lvl;
+    });
+  }
+  /* classic nav: current page, not a toggle */
+  document.querySelectorAll("#root nav button[aria-pressed]").forEach(function(b){
+    if(b.getAttribute("aria-pressed")==="true")b.setAttribute("aria-current","page");
+    else b.removeAttribute("aria-current");
+    b.removeAttribute("aria-pressed");
+  });
+  /* classic mock palette states in words */
+  document.querySelectorAll('button[aria-label^="Go to question"]').forEach(function(b){
+    var n=(b.getAttribute("aria-label").match(/Go to question (\d+)/)||[])[1];
+    if(!n)return;
+    var state=paletteState(getComputedStyle(b).backgroundColor);
+    var current=getComputedStyle(b).outlineStyle==="solid";
+    var label="Question "+n+(current?", current question":"")+", "+state;
+    if(b.getAttribute("aria-label")!==label)b.setAttribute("aria-label",label);
+    if(current)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current");
+  });
+  /* external links: destination context + new-tab warning */
+  root.querySelectorAll('a[target="_blank"]').forEach(function(a){
+    if(!/noopener/.test(a.rel))a.rel=(a.rel+" noopener noreferrer").trim();
+    if(a.dataset.jpExtLabel)return;
+    var text=a.textContent.trim();
+    var card=a.closest("section,article,li,div");
+    var heading=card?card.querySelector("h1,h2,h3,h4"):null;
+    var label=(heading&&heading.textContent.trim()&&text.length<40?
+      heading.textContent.trim()+" — "+text:text)+" (opens in new tab)";
+    a.setAttribute("aria-label",label);a.dataset.jpExtLabel="1";
+  });
+  /* safety nets: unnamed controls / unlabelled inputs */
+  root.querySelectorAll("button,a[href]").forEach(function(el){
+    if(el.getAttribute("aria-label")||el.textContent.trim())return;
+    if(el.title){el.setAttribute("aria-label",el.title);return}
+    var svg=el.querySelector("svg");
+    var cls=svg?(svg.getAttribute("class")||""):"";
+    var m=cls.match(/lucide-([a-z-]+)/);
+    if(m)el.setAttribute("aria-label",m[1].replace(/-/g," "));
+  });
+  root.querySelectorAll("input,select,textarea").forEach(function(el){
+    if(el.type==="hidden"||el.getAttribute("aria-label")||el.getAttribute("aria-labelledby"))return;
+    if(el.id&&document.querySelector('label[for="'+el.id+'"]'))return;
+    if(el.closest("label"))return;
+    if(el.placeholder)el.setAttribute("aria-label",el.placeholder);
+  });
+  /* classic search results: labelled region + count announcement */
+  var pop=document.querySelector("header .card.pop");
+  if(pop){
+    pop.setAttribute("role","region");pop.setAttribute("aria-label","Search results");
+    var qEl=document.querySelector("header input");
+    var q=qEl?qEl.value:"",n=pop.querySelectorAll("button").length;
+    var key=q+"|"+n;
+    if(key!==enhance._searchKey){enhance._searchKey=key;
+      if(q)announce(n+" search result"+(n===1?"":"s")+" for "+q+".")}
+  }
+  remapColors(root);
+}
+/* ---- dialog handling (focus trap, Esc, focus return) ---- */
+function enhanceDialog(dlg){
+  if(!dlg||dlg.dataset.jpEnhanced)return dlg;
+  dlg.dataset.jpEnhanced="1";
+  var opener=document.activeElement;
+  if(!dlg.getAttribute("role"))dlg.setAttribute("role","dialog");
+  if(!dlg.getAttribute("aria-modal"))dlg.setAttribute("aria-modal","true");
+  function focusables(){
+    return Array.prototype.filter.call(
+      dlg.querySelectorAll("button,a[href],input,select,textarea,[tabindex]"),
+      function(el){return !el.disabled&&el.getClientRects().length});
+  }
+  function cancelBtn(){
+    var f=focusables();
+    for(var i=0;i<f.length;i++)
+      if(/keep|cancel|close|no\b/i.test(f[i].textContent))return f[i];
+    return f[0]||null;
+  }
+  dlg.addEventListener("keydown",function(e){
+    if(e.key==="Escape"){e.preventDefault();var c=cancelBtn();if(c)c.click()}
+    else if(e.key==="Tab"){
+      var f=focusables();if(!f.length)return;
+      var first=f[0],last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+    }
+  });
+  var target=cancelBtn();
+  if(target)target.focus();
+  else{dlg.setAttribute("tabindex","-1");dlg.focus()}
+  var mo=new MutationObserver(function(){
+    if(!dlg.isConnected){mo.disconnect();
+      if(opener&&opener.isConnected&&document.activeElement===document.body)opener.focus()}
+  });
+  mo.observe(document.body,{childList:true,subtree:true});
+  return dlg;
+}
+/* ---- focus preservation across view re-renders ---- */
+var lastFocusEl=null,lastFocusKey=null,routeFocusPending=false;
+function focusKey(el){
+  if(el.id)return "#"+el.id;
+  var data=Object.keys(el.dataset||{}).sort().map(function(k){return k+"="+el.dataset[k]}).join("&");
+  return el.tagName+"|"+data+"|"+el.textContent.replace(/[☐☑★☆]/g,"").trim().slice(0,60);
+}
+document.addEventListener("focusin",function(e){
+  var el=e.target;
+  if(el&&el!==document.body&&el.closest&&el.closest("main,nav,header")){
+    lastFocusEl=el;lastFocusKey=focusKey(el);
+  }
+});
+function restoreFocus(){
+  if(routeFocusPending)return;
+  if(document.activeElement!==document.body)return;
+  if(!lastFocusEl||lastFocusEl.isConnected)return;
+  var el=null;
+  if(lastFocusKey&&lastFocusKey[0]==="#")el=document.getElementById(lastFocusKey.slice(1));
+  if(!el&&lastFocusKey){
+    var tag=lastFocusKey.split("|")[0];
+    var candidates=document.querySelectorAll(tag.toLowerCase());
+    for(var i=0;i<candidates.length;i++)
+      if(focusKey(candidates[i])===lastFocusKey){el=candidates[i];break}
+  }
+  if(el&&el.getClientRects().length){el.focus({preventScroll:true});lastFocusEl=el}
+}
+/* ---- route titles, announcements, focus ---- */
+var TITLES={
+  "home":"Mission Control","syllabus":"Syllabus Map","lab":"Visual Lab","practice":"Practice Arena",
+  "test":"Test Centre","revise":"Revision Engine","planner":"Study Planner","analytics":"Analytics",
+  "doubts":"Doubt Journal","resources":"Free Resources Hub","blueprint":"Blueprint — Full Architecture",
+  "lessons":"Deep Lessons","tests":"Automated self-tests",
+  "studio/overview":"Dashboard","studio/revision":"Revision","studio/practice":"Advanced Practice",
+  "studio/sims":"Simulations+","studio/mock":"Advanced Mock","studio/mistakes":"Mistake Lab",
+  "studio/tutor":"AI Tutor · Demo","studio/analytics":"Analytics+","studio/audit":"Audit & Roadmap",
+  "studio/settings":"Profile & Settings"
+};
+function titleForRoute(hash){
+  var h=(hash||location.hash).replace(/^#\/?/,"");
+  if(TITLES[h])return TITLES[h]+" · JEEPathshala";
+  if(h.indexOf("lesson/")===0||h.indexOf("learn/")===0){
+    var main=visibleMain(),h1=main?main.querySelector("h1"):null;
+    if(h1&&h1.textContent.trim())return h1.textContent.trim()+" · JEEPathshala";
+    return "Lesson · JEEPathshala";
+  }
+  if(h.indexOf("studio/")===0)return "Studio · JEEPathshala";
+  return "JEEPathshala — Free IIT JEE Preparation for Every Student";
+}
+var suppressFeedbackUntil=0;
+function onRoute(initial){
+  suppressFeedbackUntil=Date.now()+900;
+  document.title=titleForRoute(location.hash);
+  setTimeout(function(){
+    document.title=titleForRoute(location.hash);
+    enhance(document.body);
+    if(initial)return;
+    var main=visibleMain();if(!main)return;
+    var h1=main.querySelector("h1");
+    var name=h1?h1.textContent.trim():titleForRoute(location.hash).replace(" · JEEPathshala","");
+    announce(name);
+    var h=location.hash.replace(/^#\/?/,"");
+    var isTopicDeepLink=/^lesson\/[^/]+\/.+/.test(h);
+    if(h1&&!isTopicDeepLink&&!document.querySelector('[role="alertdialog"],[role="dialog"]')){
+      routeFocusPending=true;
+      h1.setAttribute("tabindex","-1");
+      h1.focus({preventScroll:true});
+      window.scrollTo(0,0);
+      setTimeout(function(){routeFocusPending=false},350);
+    }
+  },300);
+}
+window.addEventListener("hashchange",function(){onRoute(false)});
+/* ---- feedback announcements (classic app has no live regions) ---- */
+var feedbackSeen={};
+new MutationObserver(function(mutations){
+  if(Date.now()<suppressFeedbackUntil)return;
+  for(var i=0;i<mutations.length;i++){
+    var added=mutations[i].addedNodes;
+    for(var j=0;j<added.length;j++){
+      var node=added[j];
+      if(node.nodeType!==1||!node.textContent)continue;
+      if(node.closest&&node.closest('[aria-live],[role="status"],[role="alert"]'))continue;
+      var main=visibleMain();
+      if(!main||!main.contains(node))continue;
+      var text=node.textContent.trim().replace(/\s+/g," ");
+      if(text.length<4||text.length>1400)continue;
+      var first=text.split('. ')[0].slice(0,180);
+      if(!/(✓|✗|◐|🎉|\bcorrect\b|\bnot quite\b|\bwell done\b|session complete|time is up)/i.test(first))continue;
+      if(feedbackSeen[first]&&Date.now()-feedbackSeen[first]<4000)continue;
+      feedbackSeen[first]=Date.now();
+      announce(first);
+      return;
+    }
+  }
+}).observe(document.body,{childList:true,subtree:true});
+/* ---- timer warnings (classic mock / focus timer) ---- */
+var timerWarned={};
+setInterval(function(){
+  var main=visibleMain();if(!main)return;
+  var els=main.querySelectorAll("span,div,p,strong,b");
+  for(var i=0;i<els.length;i++){
+    var el=els[i];
+    if(el.children.length)continue;
+    var m=el.textContent.trim().match(/^(?:⏱\s*)?(\d{1,3}):([0-5]\d)$/);
+    if(!m)continue;
+    var mins=+m[1],secs=+m[2];
+    if((mins===10||mins===5||mins===1)&&secs<=3){
+      var key=location.hash+"|"+mins;
+      if(!timerWarned[key]){timerWarned[key]=1;
+        announce(mins+" minute"+(mins===1?"":"s")+" remaining on the timer.")}
+    }
+  }
+},4000);
+/* ---- main enhancement observer ---- */
+var scanTimer=null;
+new MutationObserver(function(){
+  if(scanTimer)return;
+  scanTimer=setTimeout(function(){
+    scanTimer=null;
+    try{enhance(document.body)}catch(e){}
+    try{restoreFocus()}catch(e){}
+    document.querySelectorAll('[role="alertdialog"],[role="dialog"]').forEach(function(d){
+      if(d.getClientRects().length)enhanceDialog(d);
+    });
+  },110);
+}).observe(document.body,{childList:true,subtree:true,attributes:true,
+  attributeFilter:["aria-pressed","style","class"]});
+new MutationObserver(function(){remapColors(document.body)})
+  .observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","class"]});
+enhance(document.body);
+onRoute(true);
+window.JP_A11Y={
+  announce:announce,settings:settings,setSetting:setSetting,applySettings:applySettings,
+  reducedMotion:reducedMotion,isDark:isDark,contrastRatio:contrastRatio,
+  paletteState:paletteState,titleForRoute:titleForRoute,enhanceDialog:enhanceDialog,
+  enhance:enhance,visibleMain:visibleMain,version:"wcag22aa-1"
+};
 })();
 </script>
 </body>
